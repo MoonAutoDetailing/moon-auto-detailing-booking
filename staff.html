@@ -1358,7 +1358,7 @@ function renderJob() {
       ? shotSection(J, "after", "3 · After photos", "Same angles as the before photos, once the job is finished.")
       : photoSection(J, "after", "3 · After photos", `Same angles as the before photos, once the job is finished${J.min_photos.after ? ` (at least ${J.min_photos.after})` : ""}.`)}
 
-    ${done ? `<div class="panel"><h3>${icon("check", 18)} Job completed</h3><p class="muted" style="margin:0;">Payment recorded and the customer has been emailed.</p></div>` : `
+    ${done ? `<div class="panel"><h3>${icon("check", 18)} Job completed</h3><p class="muted" style="margin:0;">Payment recorded. The customer gets a completion email if they have one on file.</p></div>` : `
     <form class="panel" id="completeForm">
       <h3>4 · Payment & complete</h3>
       <label class="field">Amount collected</label>
