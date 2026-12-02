@@ -175,7 +175,7 @@ test("completeBooking: a failed email rolls back to the previous status and remo
 });
 
 test("completeBooking: a client with no email completes without sending, and says so", async () => {
-  for (const email of [null, "", "   "]) {
+  for (const email of [null, "", "   ", "devin", "byrne@", "no email"]) {
     cycleCalls.length = 0;
     const sb = seedBooking("confirmed", email);
     let sent = 0;

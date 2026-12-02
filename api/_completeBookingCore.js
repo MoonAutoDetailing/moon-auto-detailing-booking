@@ -4,7 +4,7 @@
 // Order (unchanged from the original admin handler):
 //   booking → completed, job_payments row, completion email (rolls everything back on
 //   failure), CRM stage + review task, then maintenance-plan hook (never rolls back).
-// A customer with no email on file is completed without the email (result has emailSkipped);
+// A customer with no (valid) email on file is completed without the email (result has emailSkipped);
 // a customer WITH an email whose send fails still rolls everything back.
 // Bookings that are already completed or cancelled are refused, and a rollback restores the
 // booking's previous status instead of assuming "confirmed".
@@ -15,6 +15,7 @@ import { createFollowUpTaskIfMissing, reconcileCustomerLifecycle, syncCrmProfile
 
 export const ALLOWED_PAYMENT_METHODS = ["Cash", "PayPal", "Venmo", "Check"];
 const NOT_COMPLETABLE = ["completed", "complete", "done", "cancelled", "denied"];
+const VALID_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Validates payment fields from a request body. Returns { error } or { payment }. */
 export function parsePayment(body) {
@@ -69,7 +70,8 @@ export async function completeBooking(supabase, { bookingId, payment, recordedBy
     if (custErr) throw custErr;
     customerEmail = String(customer?.email ?? "").trim();
   }
-  const skipEmail = !customerEmail;
+  // Blank or placeholder text (e.g. a name typed into the email field) counts as no email.
+  const skipEmail = !VALID_EMAIL.test(customerEmail);
 
   const { data: updated, error: updateError } = await supabase
     .from("bookings")
