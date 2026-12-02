@@ -59,7 +59,7 @@ export default async function handler(req, res) {
         console.error("admin-complete-booking: crew record failed", crewErr);
       }
     }
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, email_skipped: !!result.emailSkipped });
   } catch (err) {
     console.error("admin-complete-booking error:", err);
     return res.status(500).json({ error: "Server error" });

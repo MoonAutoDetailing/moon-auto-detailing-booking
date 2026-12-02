@@ -4,6 +4,8 @@
 // Order (unchanged from the original admin handler):
 //   booking → completed, job_payments row, completion email (rolls everything back on
 //   failure), CRM stage + review task, then maintenance-plan hook (never rolls back).
+// A customer with no email on file is completed without the email (result has emailSkipped);
+// a customer WITH an email whose send fails still rolls everything back.
 // Bookings that are already completed or cancelled are refused, and a rollback restores the
 // booking's previous status instead of assuming "confirmed".
 
@@ -56,6 +58,19 @@ export async function completeBooking(supabase, { bookingId, payment, recordedBy
   }
   const previousStatus = current.status;
 
+  // No email on file → complete without the completion email (the UI tells the user).
+  let customerEmail = "";
+  if (current.customer_id) {
+    const { data: customer, error: custErr } = await supabase
+      .from("customers")
+      .select("email")
+      .eq("id", current.customer_id)
+      .maybeSingle();
+    if (custErr) throw custErr;
+    customerEmail = String(customer?.email ?? "").trim();
+  }
+  const skipEmail = !customerEmail;
+
   const { data: updated, error: updateError } = await supabase
     .from("bookings")
     .update({ status: "completed" })
@@ -93,8 +108,11 @@ export async function completeBooking(supabase, { bookingId, payment, recordedBy
     return { ok: false, status: 500, error: "Payment record failed; action rolled back" };
   }
 
-  // Send completion email (must succeed or roll back)
-  const emailResult = await sendEmail(bookingId);
+  // Send completion email (must succeed or roll back) — skipped only when there is no email.
+  const emailResult = skipEmail ? { success: true, skipped: true } : await sendEmail(bookingId);
+  if (skipEmail) {
+    console.log("COMPLETION_EMAIL_SKIPPED", { booking_id: bookingId, reason: "no_customer_email" });
+  }
   if (!emailResult?.success) {
     console.error("Completion email failed", emailResult?.error);
     if (paymentRow?.id) {
@@ -147,5 +165,5 @@ export async function completeBooking(supabase, { bookingId, payment, recordedBy
     recorded_by: recordedBy,
   });
 
-  return { ok: true };
+  return skipEmail ? { ok: true, emailSkipped: true } : { ok: true };
 }

@@ -51,3 +51,11 @@ test("records no crew when completion fails", async () => {
   assert.deepEqual(await crewFor("b3"), []);
   completeResult = { ok: true };
 });
+
+test("passes email_skipped through when the client has no email", async () => {
+  completeResult = { ok: true, emailSkipped: true };
+  const res = await call({ bookingId: "b4", amount_collected: 100, tip_amount: 0, payment_method: "Cash" });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { ok: true, email_skipped: true });
+  completeResult = { ok: true };
+});

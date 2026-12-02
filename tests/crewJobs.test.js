@@ -128,8 +128,12 @@ test("payment parsing", () => {
   assert.match(parsePayment({ amount_collected: 10, payment_method: "Zelle" }).error, /payment_method/);
 });
 
-function seedBooking(status = "confirmed") {
-  return createFakeSupabase({ bookings: [{ id: "b1", status, customer_id: "c1" }], job_payments: [] });
+function seedBooking(status = "confirmed", email = "client@example.com") {
+  return createFakeSupabase({
+    bookings: [{ id: "b1", status, customer_id: "c1" }],
+    customers: [{ id: "c1", email }],
+    job_payments: [],
+  });
 }
 const payment = { amount_collected: 150, tip_amount: 20, payment_method: "Cash", notes: null };
 
@@ -167,5 +171,27 @@ test("completeBooking: a failed email rolls back to the previous status and remo
   assert.equal(r.ok, false);
   assert.equal(r.status, 500);
   assert.equal(sb.tables.bookings[0].status, "reschedule_requested");
+  assert.equal(sb.tables.job_payments.length, 0);
+});
+
+test("completeBooking: a client with no email completes without sending, and says so", async () => {
+  for (const email of [null, "", "   "]) {
+    cycleCalls.length = 0;
+    const sb = seedBooking("confirmed", email);
+    let sent = 0;
+    const r = await completeBooking(sb, { bookingId: "b1", payment, sendEmail: async () => { sent++; return { success: true }; } });
+    assert.deepEqual(r, { ok: true, emailSkipped: true });
+    assert.equal(sent, 0);
+    assert.equal(sb.tables.bookings[0].status, "completed");
+    assert.equal(sb.tables.job_payments.length, 1);
+    assert.equal(cycleCalls.length, 1);
+  }
+});
+
+test("completeBooking: a client WITH an email still rolls back when the email fails", async () => {
+  const sb = seedBooking("confirmed", "client@example.com");
+  const r = await completeBooking(sb, { bookingId: "b1", payment, sendEmail: async () => ({ success: false, error: "bad address" }) });
+  assert.equal(r.ok, false);
+  assert.equal(sb.tables.bookings[0].status, "confirmed");
   assert.equal(sb.tables.job_payments.length, 0);
 });

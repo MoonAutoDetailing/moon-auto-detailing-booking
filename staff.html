@@ -350,6 +350,19 @@ function sheetConfirm(message, { okLabel = "Confirm", danger = false } = {}) {
   });
 }
 
+// One-button on-page notice (same look as sheetConfirm).
+function sheetNotice(message, { okLabel = "OK" } = {}) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement("div");
+    wrap.className = "sheet";
+    wrap.innerHTML = `<div class="sheet-card" role="alertdialog" aria-modal="true"><p>${esc(message)}</p>
+      <div class="sheet-actions"><button type="button" class="btn primary" data-yes>${esc(okLabel)}</button></div></div>`;
+    const done = () => { wrap.remove(); resolve(true); };
+    wrap.querySelector("[data-yes]").onclick = done;
+    document.body.appendChild(wrap);
+  });
+}
+
 function setTab(tab) {
   state.tab = tab;
   state.job = null;
@@ -1560,11 +1573,12 @@ async function submitComplete(e) {
   btn.disabled = true;
   btn.textContent = "Completing…";
   try {
-    await api("/api/staff-complete-job", {
+    const done = await api("/api/staff-complete-job", {
       method: "POST",
       body: { booking_id: J.id, checklist: J.checked, worked_by: workedBy, ...f },
     });
     toast("Job completed. Nice work!");
+    if (done?.email_skipped) sheetNotice("No email will be sent because client does not have an email.");
     await openJob(J.id);
   } catch (err) {
     const extra = err.data?.problems?.length ? ": " + err.data.problems.join("; ") : "";

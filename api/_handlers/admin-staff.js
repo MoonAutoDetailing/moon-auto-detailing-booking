@@ -10,6 +10,7 @@ import {
 } from "../_staffAuth.js";
 import { syncSafely } from "../_teamCoverage.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
+import { sendPayRateChangeEmail, payRateChangeKind } from "../../lib/email/sendPayRateChangeEmail.js";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -19,6 +20,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  * POST  { full_name, email, phone?, role, hourly_rate?, temp_password, pin? } → creates a login
  * PATCH { id, full_name?, email?, phone?, role?, hourly_rate?, active?, temp_password?, pin? }
  * A temp password forces the person to choose their own on next sign-in.
+ * A changed hourly_rate emails the person (raise / decrease); the PATCH response adds
+ * pay_email: "sent" | "failed" | "no_email". A failed email never undoes the rate change.
  */
 export default async function handler(req, res) {
   let actor;
@@ -86,7 +89,7 @@ export default async function handler(req, res) {
       if (!body.id) return res.status(400).json({ error: "Missing id" });
       const { data: target, error: tErr } = await sb
         .from("staff")
-        .select("id, role, active")
+        .select("id, role, active, hourly_rate")
         .eq("id", body.id)
         .maybeSingle();
       if (tErr) throw tErr;
@@ -137,7 +140,21 @@ export default async function handler(req, res) {
       }
       // Someone joining/leaving the working team changes how many people can take jobs.
       if (update.active !== undefined || update.role !== undefined) await syncSafely(sb, todayNY());
-      return res.status(200).json({ staff: data });
+
+      // Pay rate changed → email the person. The new rate is already saved either way.
+      let payEmail;
+      if (update.hourly_rate !== undefined && payRateChangeKind(target.hourly_rate, data.hourly_rate)) {
+        try {
+          const sent = await sendPayRateChangeEmail(data, target.hourly_rate, data.hourly_rate);
+          payEmail = sent.skipped === "no_email" ? "no_email" : sent.success ? "sent" : "failed";
+          console.log("PAY_RATE_CHANGE_EMAIL", { staff_id: data.id, kind: sent.kind, old_rate: target.hourly_rate, new_rate: data.hourly_rate, result: payEmail });
+          if (payEmail === "failed") console.error("PAY_RATE_CHANGE_EMAIL_FAILED", { staff_id: data.id, error: sent.error });
+        } catch (mailErr) {
+          payEmail = "failed";
+          console.error("PAY_RATE_CHANGE_EMAIL_FAILED", { staff_id: data.id, error: mailErr?.message || mailErr });
+        }
+      }
+      return res.status(200).json(payEmail ? { staff: data, pay_email: payEmail } : { staff: data });
     }
 
     return res.status(405).json({ error: "Method not allowed" });

@@ -80,7 +80,7 @@ export default async function handler(req, res) {
       console.error("staff-complete-job: completion record failed", recErr);
     }
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, email_skipped: !!result.emailSkipped });
   } catch (err) {
     console.error("staff-complete-job error:", err);
     return res.status(500).json({ error: "Server error" });
