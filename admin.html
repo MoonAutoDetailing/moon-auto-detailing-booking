@@ -2684,6 +2684,7 @@ style="
 <div id="toastContainer"></div>
 <script type="module">
 import { icon } from "/ui-icons.js";
+import { renderAddOnsView, createAdminAddOnPicker, buildBookingAddOnsPanel } from "/admin-add-ons.js";
 // ================= ADMIN LOGIN UI =================
 document.body.classList.add("ux");
 let ADMIN_SESSION = sessionStorage.getItem("moon_admin_session");
@@ -3837,9 +3838,10 @@ card.style.borderLeft = "4px solid var(--moon-primary)";
       <dt>Vehicle</dt><dd>${escC(vehicleText)}</dd>
       <dt>Address</dt><dd>${escC(b.service_address ?? "—")}</dd>
       <dt>Phone</dt><dd>${escC(customerPhone)}</dd>
-      <dt>Price</dt><dd>${money(b.base_price)} service + ${money(b.travel_fee ?? 0)} travel${(b.discount_code != null && (b.discount_amount == null || b.discount_amount > 0)) ? ` − ${money(b.discount_amount ?? 0)} (${escC(b.discount_code)})` : ""} = <strong>${money(b.total_price)}</strong></dd>
+      <dt>Price</dt><dd>${money(b.base_price)} service + ${Number(b.add_ons_total) > 0 ? `${money(b.add_ons_total)} add-ons + ` : ""}${money(b.travel_fee ?? 0)} travel${(b.discount_code != null && (b.discount_amount == null || b.discount_amount > 0)) ? ` − ${money(b.discount_amount ?? 0)} (${escC(b.discount_code)})` : ""} = <strong>${money(b.total_price)}</strong></dd>
     </dl>
     ${Array.isArray(b.job_payments) && b.job_payments.length ? `<div class="ux-note"><strong>Collected:</strong> ${money(b.job_payments.reduce((t, p) => t + Number(p.amount_collected || 0), 0))}${b.job_payments[0].payment_method ? " via " + escC(b.job_payments[0].payment_method) : ""}${b.job_payments.some(p => Number(p.tip_amount) > 0) ? ` · tip ${money(b.job_payments.reduce((t, p) => t + Number(p.tip_amount || 0), 0))}` : ""}</div>` : ""}
+    ${b.add_ons_quote_pending ? `<div class="ux-note" style="border-color:#ffc65c;"><strong>Quote needed:</strong> this booking has add-ons waiting on a price. Open "Add-ons &amp; customer photos" below.</div>` : ""}
     ${(b.customer_notes != null && String(b.customer_notes).trim() !== "") ? `<div class="ux-note"><strong>Customer note:</strong> ${escC(String(b.customer_notes).trim())}</div>` : ""}
     ${b.booked_by_staff?.full_name ? `<div class="ux-note"><strong>Booked by:</strong> ${escC(b.booked_by_staff.full_name)} (crew app)</div>` : ""}
     ${inProgress ? `<div class="ux-note"><strong>In progress:</strong> started${job.started_by_staff?.full_name ? " by " + escC(job.started_by_staff.full_name) : ""} at ${escC(new Date(job.started_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))} — photos and checklist under "Crew notes, ceramic &amp; job photos" below.</div>` : ""}
@@ -3887,6 +3889,22 @@ moreBox.className = "ux-more";
 moreBox.innerHTML = `<summary>Crew notes, ceramic & job photos${b.crew_notes ? " · has notes" : ""}</summary>`;
 moreBox.appendChild(buildCrewQcPanel(b));
 card.querySelector(".booking-content").appendChild(moreBox);
+
+// ===== Add-ons & customer photos: edit add-ons, set quote prices, see request photos =====
+const addOnCount = Array.isArray(b.booking_add_ons) ? b.booking_add_ons.length : 0;
+const addOnsBox = document.createElement("details");
+addOnsBox.className = "ux-more";
+addOnsBox.innerHTML = `<summary>Add-ons &amp; customer photos${addOnCount ? ` · ${addOnCount}` : ""}${b.add_ons_quote_pending ? " · quote needed" : ""}</summary>`;
+const addOnsPanel = buildBookingAddOnsPanel(b, {
+  adminFetch,
+  esc: adminBookEscapeHtml,
+  banner: showAdminBanner,
+  confirm: uxConfirm,
+  onSaved: () => loadAdminData()
+});
+addOnsBox.appendChild(addOnsPanel);
+addOnsBox.addEventListener("toggle", () => { if (addOnsBox.open) addOnsPanel.load(); });
+card.querySelector(".booking-content").appendChild(addOnsBox);
 
 const header = card.querySelector(".booking-header");
 
@@ -4213,6 +4231,7 @@ const NAV_GROUPS = [
     { key: "team", label: "Team", icon: "users" },
     { key: "checklists", label: "Job checklists", icon: "checklist" },
     { key: "discount-codes", label: "Discount codes", icon: "tag" },
+    { key: "add-ons", label: "Add-ons", icon: "sparkle" },
     { key: "availability", label: "Availability", icon: "sliders" }
   ] }
 ];
@@ -4653,6 +4672,11 @@ function renderBookCustomerView() {
           <select id="bookServiceSelect"><option value="">Loading services...</option></select>
         </div>
         <div class="admin-book-summary" id="bookSelectedService">No service selected.</div>
+        <div id="bookAddOnsWrap" hidden>
+          <h4 style="margin:14px 0 0;">Add-ons</h4>
+          <p class="admin-book-muted" style="margin:2px 0 0;">Add-ons marked Off are hidden from customers but can still be added here. Their time is added to the booking.</p>
+          <div id="bookAddOns"></div>
+        </div>
       </div>
 
       <div class="admin-book-card">
@@ -4757,9 +4781,14 @@ function renderBookCustomerView() {
     return Number.isFinite(value) && value > 0 ? Math.round(value * 100) / 100 : null;
   }
 
+  function bookAddOnMinutes() {
+    return state.addOnPicker && state.service ? state.addOnPicker.result().minutes : 0;
+  }
+
+  // Service time plus add-on time.
   function getServiceDurationMinutes() {
     const duration = Number(state.service?.duration_minutes);
-    return Number.isFinite(duration) && duration > 0 ? duration : null;
+    return Number.isFinite(duration) && duration > 0 ? duration + bookAddOnMinutes() : null;
   }
 
   function getManualStartDate() {
@@ -4782,7 +4811,7 @@ function renderBookCustomerView() {
     }
     if (!state.selectedSlot) return null;
     const start = new Date(state.selectedSlot);
-    const duration = Number(state.slotDurationMinutes || state.service?.duration_minutes);
+    const duration = Number(state.slotDurationMinutes || getServiceDurationMinutes());
     if (Number.isNaN(start.getTime()) || !Number.isFinite(duration) || duration <= 0) return null;
     return {
       start,
@@ -4834,6 +4863,10 @@ function renderBookCustomerView() {
     $("bookSelectedService").innerHTML = state.service
       ? `<strong>Selected service:</strong> ${adminBookEscapeHtml(serviceLabel(state.service))}`
       : "No service selected.";
+    const addOnResult = state.addOnPicker && state.service ? state.addOnPicker.result() : null;
+    const addOnText = addOnResult && addOnResult.lines.length
+      ? `${addOnResult.lines.map(l => l.name + (l.price == null ? " (quote)" : "")).join(", ")} · $${addOnResult.total.toFixed(2)}${addOnResult.quotePending ? " + quote" : ""} · +${addOnResult.minutes} min`
+      : "none";
     $("bookSelectedTime").innerHTML = selectedTime
       ? `<strong>Selected time:</strong> ${adminBookEscapeHtml(formatDateTime(selectedTime.start))} to ${adminBookEscapeHtml(formatDateTime(selectedTime.end))}${selectedTime.manual ? '<br><span class="admin-book-muted">Manual admin time override</span>' : ""}`
       : "No time selected.";
@@ -4842,6 +4875,7 @@ function renderBookCustomerView() {
       <div><strong>Vehicle:</strong> ${adminBookEscapeHtml(state.vehicle ? vehicleLabel(state.vehicle) : "—")}</div>
       <div><strong>Service:</strong> ${adminBookEscapeHtml(state.service ? serviceLabel(state.service) : "—")}</div>
       <div><strong>Pricing:</strong> ${adminBookEscapeHtml(customPriceText)}</div>
+      <div><strong>Add-ons:</strong> ${adminBookEscapeHtml(addOnText)}</div>
       <div><strong>Address:</strong> ${adminBookEscapeHtml($("bookServiceAddress").value || "—")}</div>
       <div><strong>Time:</strong> ${adminBookEscapeHtml(selectedTime ? `${formatDateTime(selectedTime.start)} to ${formatDateTime(selectedTime.end)}` : "—")}</div>
     `;
@@ -5144,9 +5178,47 @@ function renderBookCustomerView() {
     state.service = state.services.find(s => s.service_variant_id === $("bookServiceSelect").value) || null;
     state.selectedSlot = null;
     state.slots = [];
+    syncBookAddOns();
     updateSummaries();
     renderSlots();
   };
+
+  // Add-ons: picker under the service; a change in add-on time clears the loaded slots.
+  let bookAddOnMinutesSeen = 0;
+  function syncBookAddOns() {
+    if (!state.addOnPicker) return;
+    state.addOnPicker.setService(state.service ? {
+      category: state.service.category,
+      level: state.service.level,
+      vehicleSize: state.service.vehicle_size
+    } : null);
+    $("bookAddOnsWrap").hidden = !state.service || !$("bookAddOns").innerHTML.trim();
+  }
+  async function loadBookAddOns() {
+    try {
+      const res = await adminFetch("/api/admin-add-ons");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Add-ons load failed");
+      state.addOnPicker = createAdminAddOnPicker($("bookAddOns"), {
+        catalog: data.add_ons || [],
+        esc: adminBookEscapeHtml,
+        onChange: (r) => {
+          if (r.minutes !== bookAddOnMinutesSeen) {
+            bookAddOnMinutesSeen = r.minutes;
+            if (state.slots.length || state.selectedSlot) {
+              state.slots = [];
+              state.selectedSlot = null;
+              renderSlots();
+            }
+          }
+          updateSummaries();
+        }
+      });
+      syncBookAddOns();
+    } catch (err) {
+      console.error("ADMIN_BOOK_ADD_ONS_LOAD_FAILED", err);
+    }
+  }
 
   $("bookLoadSlotsBtn").onclick = async () => {
     if (!state.service) {
@@ -5166,7 +5238,8 @@ function renderBookCustomerView() {
     try {
       const params = new URLSearchParams({
         day,
-        duration_minutes: String(state.service.duration_minutes),
+        duration_minutes: String(getServiceDurationMinutes()),
+        add_on_minutes: String(bookAddOnMinutes()),
         service_address: address,
         service_variant_id: state.service.service_variant_id
       });
@@ -5175,7 +5248,7 @@ function renderBookCustomerView() {
       if (!res.ok) throw new Error(data.message || data.error || "Availability load failed");
       state.slots = data.slots || [];
       state.selectedSlot = null;
-      state.slotDurationMinutes = data.solo_effective_duration_minutes || state.service.duration_minutes;
+      state.slotDurationMinutes = data.solo_effective_duration_minutes || getServiceDurationMinutes();
       renderSlots();
       updateSummaries();
       if (!state.slots.length) showAdminBanner(data.message || "No available slots for that date.", "error");
@@ -5228,6 +5301,15 @@ function renderBookCustomerView() {
     };
     const notes = $("bookCustomerNotes").value.trim();
     if (notes) body.customer_notes = notes;
+    if (state.addOnPicker) {
+      const addOnResult = state.addOnPicker.result();
+      if (!addOnResult.ok) {
+        showAdminBanner(addOnResult.errors[0], "error");
+        return;
+      }
+      const picks = state.addOnPicker.selections();
+      if (picks.length) body.add_ons = picks;
+    }
     const customBasePrice = getCustomBasePrice();
     if ($("bookUseCustomPrice").checked) {
       body.custom_price_enabled = true;
@@ -5273,6 +5355,7 @@ function renderBookCustomerView() {
   renderSlots();
   waitForAdminBookPlaces();
   loadServices();
+  loadBookAddOns();
 }
 
 function renderView(viewName) {
@@ -5303,6 +5386,11 @@ function renderView(viewName) {
 
   if (viewName === "book-customer") {
     renderBookCustomerView();
+    return;
+  }
+
+  if (viewName === "add-ons") {
+    renderAddOnsView(viewContainer, { adminFetch, icon, esc: adminBookEscapeHtml, banner: showAdminBanner });
     return;
   }
 

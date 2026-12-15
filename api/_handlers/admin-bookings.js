@@ -49,6 +49,10 @@ if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
   customer_notes,
   job_flag,
   crew_notes,
+  add_ons_total,
+  add_ons_minutes,
+  add_ons_quote_pending,
+  booking_add_ons ( add_on_key, name, pricing_type, quantity, sections, price, starting_price, minutes ),
   booked_by_staff:booked_by ( full_name ),
   job:job_completions ( started_at, completed_at, started_by_staff:started_by ( full_name ) ),
 
