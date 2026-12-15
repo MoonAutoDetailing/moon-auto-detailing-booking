@@ -20,6 +20,12 @@ const escDefault = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => 
 
 const STYLE = `
 .aao-pick { display: grid; gap: 6px; margin-top: 8px; }
+.aao-group { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.aao-group.open { border-color: #7fb8e6; }
+.aao-group .t { flex: 1; font-weight: 600; }
+.aao-group .s { font-size: 12.5px; opacity: .8; }
+.aao-group svg { transition: transform .15s; opacity: .7; }
+.aao-group.open svg { transform: rotate(180deg); }
 .aao-row { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 10px; }
 .aao-row.on { border-color: #7fb8e6; background: rgba(127,184,230,0.08); }
 .aao-row label.aao-head { display: flex; gap: 10px; align-items: center; cursor: pointer; }
@@ -242,6 +248,7 @@ export function createAdminAddOnPicker(mount, { catalog = [], esc = escDefault, 
   injectStyle();
   let service = null;
   let picks = [];
+  const openSides = new Set(); // groups start closed
   const pick = (k) => picks.find((p) => p.key === k);
   const list = () => (service ? eligibleAddOns(catalog, service.category, service.level, { includeInactive: true }) : []);
   const result = () => service
@@ -255,7 +262,7 @@ export function createAdminAddOnPicker(mount, { catalog = [], esc = escDefault, 
       return;
     }
     const r = result();
-    mount.innerHTML = `<div class="aao-pick">${items.map((a) => {
+    const rowHtml = (a) => {
       const p = pick(a.key);
       const locked = !p && a.requires_key && !pick(a.requires_key);
       let sub = "";
@@ -269,6 +276,19 @@ export function createAdminAddOnPicker(mount, { catalog = [], esc = escDefault, 
         <label class="aao-head"><input type="checkbox" data-tog="${esc(a.key)}" ${p ? "checked" : ""} ${locked ? "disabled" : ""}>
           <span class="aao-name">${esc(a.name)}${a.active ? "" : '<span class="aao-tag off">Off</span>'}${locked ? `<small>Needs ${esc(catalog.find((x) => x.key === a.requires_key)?.name || "another add-on")} first</small>` : ""}</span>
           <span class="aao-price">${esc(priceLabel(a, service.vehicleSize))}</span></label>${sub}</div>`;
+    };
+    const groups = [["exterior", "Exterior add-ons"], ["interior", "Interior add-ons"]]
+      .map(([side, title]) => [side, title, items.filter((a) => a.side === side)])
+      .filter(([, , list]) => list.length);
+    mount.innerHTML = `<div class="aao-pick">${groups.map(([side, title, list]) => {
+      const open = openSides.has(side);
+      const picked = r.lines.filter((l) => list.some((a) => a.key === l.add_on_key));
+      const sum = picked.length
+        ? `${picked.length} added · ${money(picked.reduce((s, l) => s + (l.price == null ? 0 : Number(l.price)), 0))}${picked.some((l) => l.price == null) ? " + quote" : ""}`
+        : `${list.length} available`;
+      return `<button type="button" class="aao-group${open ? " open" : ""}" data-side="${side}" aria-expanded="${open}"><span class="t">${title}</span><span class="s">${esc(sum)}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        ${open ? list.map(rowHtml).join("") : ""}`;
     }).join("")}</div>
     ${r.lines.length ? `<div class="aao-total">Add-ons: <strong>${money(r.total)}</strong>${r.quotePending ? " + quote" : ""} · +${r.minutes} min${r.ok ? "" : ` · <span style="color:#ffc65c">${esc(r.errors[0])}</span>`}</div>` : ""}`;
   }
@@ -291,6 +311,11 @@ export function createAdminAddOnPicker(mount, { catalog = [], esc = escDefault, 
   mount.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t) return;
+    if (t.dataset.side) {
+      openSides.has(t.dataset.side) ? openSides.delete(t.dataset.side) : openSides.add(t.dataset.side);
+      e.preventDefault();
+      return render();
+    }
     if (t.dataset.sec) {
       const p = pick(t.dataset.sec);
       const set = new Set(p.sections || []);

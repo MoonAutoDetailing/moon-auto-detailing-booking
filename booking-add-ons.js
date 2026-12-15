@@ -47,7 +47,13 @@ const STYLE = `
 .ao { margin-top: 18px; text-align: left; }
 .ao h4 { margin: 0 0 4px; font-size: 16px; text-align: center; }
 .ao .ao-sub { margin: 0 0 12px; font-size: 13px; color: #666; text-align: center; }
-.ao-group { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5b8fbf; margin: 14px 0 6px; }
+.ao-group { display: flex; align-items: center; gap: 10px; width: 100%; margin: 10px 0 6px; padding: 13px 14px; border-radius: 12px; border: 1px solid #d1d5db; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ao-group.is-open { border-color: #7fb8e6; }
+.ao-group .ao-gt { flex: 1; font-size: 15px; font-weight: 600; }
+.ao-group .ao-gs { font-size: 13px; color: #5b8fbf; font-weight: 600; }
+.ao-group .ao-chev { flex: none; transition: transform .15s; color: #6b7280; }
+.ao-group.is-open .ao-chev { transform: rotate(180deg); }
+.ao-group-body { padding-left: 4px; }
 .ao-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
 .ao-item.is-on { border-color: #7fb8e6; box-shadow: 0 0 0 1px #7fb8e6 inset; }
 .ao-item.is-locked { opacity: .55; }
@@ -136,6 +142,7 @@ export function createAddOnPicker({ mount, onChange = () => {}, onUpgrade = null
   let uploading = 0;
   let photoTargetKey = null;
   let error = "";
+  const openGroups = new Set(); // add-on groups start closed; the customer opens them
 
   const isQuoteVisit = () => service?.category === QUOTE_SERVICE_CATEGORY;
   const visible = () => (service ? eligibleAddOns(catalog, service.category, service.level) : []);
@@ -315,8 +322,19 @@ export function createAddOnPicker({ mount, onChange = () => {}, onUpgrade = null
     mount.hidden = false;
     const r = result();
     const groups = [["exterior", "Exterior add-ons"], ["interior", "Interior add-ons"]]
-      .map(([side, title]) => [title, list.filter((a) => a.side === side)])
-      .filter(([, items]) => items.length);
+      .map(([side, title]) => [side, title, list.filter((a) => a.side === side)])
+      .filter(([, , items]) => items.length);
+    const groupBlock = ([side, title, items]) => {
+      const open = openGroups.has(side);
+      const picked = r.lines.filter((l) => items.some((a) => a.key === l.add_on_key));
+      const sub = picked.length
+        ? `${picked.length} added · ${money(picked.reduce((s, l) => s + (l.price == null ? 0 : Number(l.price)), 0))}${picked.some((l) => l.price == null) ? " + quote" : ""}`
+        : `${items.length} available`;
+      return `<button type="button" class="ao-group${open ? " is-open" : ""}" data-ao-group="${side}" aria-expanded="${open}">
+          <span class="ao-gt">${title}</span><span class="ao-gs">${esc(sub)}</span>
+          <svg class="ao-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+        </button>${open ? `<div class="ao-group-body">${items.map(itemBlock).join("")}</div>` : ""}`;
+    };
     const savings = upgradeSavings({
       lines: r.lines, level: service.level, upgradePriceDifference: service.upgradeDifference, includedInLevel2Keys: includedInLevel2()
     });
@@ -330,7 +348,7 @@ export function createAddOnPicker({ mount, onChange = () => {}, onUpgrade = null
     mount.innerHTML = `<div class="ao">
       <h4>Add-ons <span style="font-weight:400;color:#666;">(optional)</span></h4>
       <p class="ao-sub">Prices are for a ${esc(service.vehicleSize)} vehicle.</p>
-      ${groups.map(([title, items]) => `<div class="ao-group">${title}</div>${items.map(itemBlock).join("")}`).join("")}
+      ${groups.map(groupBlock).join("")}
       ${summary}
       ${error ? `<div class="ao-err">${esc(error)}</div>` : ""}
     </div>`;
@@ -339,6 +357,10 @@ export function createAddOnPicker({ mount, onChange = () => {}, onUpgrade = null
   mount.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t || !mount.contains(t)) return;
+    if (t.dataset.aoGroup) {
+      openGroups.has(t.dataset.aoGroup) ? openGroups.delete(t.dataset.aoGroup) : openGroups.add(t.dataset.aoGroup);
+      return render();
+    }
     if (t.dataset.aoToggle) return toggle(t.dataset.aoToggle);
     if (t.dataset.aoSec) {
       const p = pick(t.dataset.aoSec);
@@ -393,6 +415,13 @@ export function createAddOnPicker({ mount, onChange = () => {}, onUpgrade = null
     validate() {
       if (!service || service.disabled) return;
       const r = result();
+      // Open any group with picks so the customer can see what still needs fixing.
+      const before = openGroups.size;
+      for (const l of r.lines) {
+        const a = catalog.find((x) => x.key === l.add_on_key);
+        if (a) openGroups.add(a.side);
+      }
+      if (openGroups.size !== before) render();
       if (!r.ok) throw new Error(r.errors[0]);
       if (uploading > 0) throw new Error("Please wait for your photos to finish uploading.");
       for (const req of photoRequirements()) {
