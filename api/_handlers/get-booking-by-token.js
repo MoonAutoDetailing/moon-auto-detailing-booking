@@ -31,6 +31,7 @@ export default async function handler(req, res) {
     status,
     service_variant_id,
     service_address,
+    add_ons_minutes,
     customers:customer_id (
       full_name,
       email,

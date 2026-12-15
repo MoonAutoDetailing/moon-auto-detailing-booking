@@ -2163,6 +2163,7 @@ View Maintenance Plans </a>
 </div>
             <div id="serviceMeta" class="muted"></div>
             <div id="serviceClarity" class="service-clarity" style="display:none;"></div>
+            <div id="addOnsPanel" hidden></div>
           </div><!-- /.step-panel -->
           <div class="wizard-step-actions">
             <button type="button" class="wizard-nav-btn wizard-nav-btn--back" data-wizard-back>Back</button>
@@ -2368,6 +2369,8 @@ const OFF_SEASON_VIEW = window.MAD_OFF_SEASON_VIEW === true;
                                                                                                     //DEBUG SWITCH!!                                                                           
 
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+    import { createAddOnPicker } from "/booking-add-ons.js";
+    import { QUOTE_SERVICE_CATEGORY, serviceTakesAddOns } from "/lib/addOns.js";
     const DEBUG = true;   //SWITCH HERE
 
     // =========================
@@ -2456,6 +2459,30 @@ elEnd.addEventListener("paste", (e) => e.preventDefault());
 // RESCHEDULE MODE STATE
 // =========================
 let RESCHEDULE_BOOKING_ID = null;
+// Add-on minutes already on the booking being rescheduled (they move with it).
+let RESCHEDULE_ADD_ON_MINUTES = 0;
+
+// =========================
+// ADD-ONS
+// =========================
+// Customers pick add-ons on new bookings only: not on reschedules, maintenance sign-ups or
+// member bookings.
+const ADD_ONS_ENABLED = !RESCHEDULE_MODE && !SUBSCRIPTION_MODE && !MEMBER_TOKEN;
+let addOnPicker = null;
+let lastAddOnMinutes = 0;
+
+function addOnMinutes() {
+  if (RESCHEDULE_MODE) return RESCHEDULE_ADD_ON_MINUTES;
+  return addOnPicker ? addOnPicker.minutes() : 0;
+}
+function addOnTotal() {
+  return addOnPicker && ADD_ONS_ENABLED ? addOnPicker.total() : 0;
+}
+// Service time plus add-on time; what the availability engine and end time use.
+function serviceDurationWithAddOns() {
+  const base = Number(selectedVariant?.duration_minutes);
+  return Number.isFinite(base) ? base + addOnMinutes() : NaN;
+}
 
 
     
@@ -2737,6 +2764,7 @@ let selectedStartISO = null;
         } else if (stepIndex === 2) {
           requireNonEmpty("Service type", elServiceCategory.value);
           requireNonEmpty("Service", elServiceVariant.value);
+          if (addOnPicker) addOnPicker.validate();
         } else if (stepIndex === 3) {
           const serviceAddress = requireNonEmpty("Service address", elServiceAddress.value);
           if (serviceAddress && !hasValidServiceAddress) {
@@ -3347,7 +3375,7 @@ function isBookingWithinBusinessRules(startLocal, endLocal) {
    function getEffectiveDurationMinutesForSelectedSlot() {
   if (!selectedStartISO || !selectedVariant?.duration_minutes) return null;
   const dayKey = new Date(selectedStartISO).toDateString();
-  const base = Number(selectedVariant.duration_minutes);
+  const base = serviceDurationWithAddOns();
   const solo = metaByDay[dayKey]?._soloEffectiveDurationMinutes;
   return Number.isFinite(solo) ? solo : base;
 }
@@ -3363,7 +3391,7 @@ function isBookingWithinBusinessRules(startLocal, endLocal) {
     return;
   }
   const startLocal = new Date(selectedStartISO);
-  const durationMinutes = getEffectiveDurationMinutesForSelectedSlot() ?? Number(selectedVariant.duration_minutes);
+  const durationMinutes = getEffectiveDurationMinutesForSelectedSlot() ?? serviceDurationWithAddOns();
   const endLocal = new Date(startLocal.getTime() + durationMinutes * 60_000);
   elStart.value = formatTimeDisplay(startLocal);
   elEnd.value = formatTimeDisplay(endLocal);
@@ -3405,6 +3433,7 @@ function computeScheduledEnd(startLocal, durationMinutes) {
 
     function uiCategoryLabel(dbCategory) {
       if (dbCategory === "Exterior Detail") return "Exterior Wash";
+      if (dbCategory === QUOTE_SERVICE_CATEGORY) return "Paint Correction Quote";
       return dbCategory;
     }
 
@@ -3429,6 +3458,9 @@ function computeScheduledEnd(startLocal, durationMinutes) {
       },
       "Monthly Detail": {
         1: "Monthly maintenance clean to keep your vehicle consistently fresh."
+      },
+      [QUOTE_SERVICE_CATEGORY]: {
+        1: "Free visit: we look at your paint in person and give you a custom paint correction quote. Only the travel fee applies. Two photos with flash are required."
       }
     };
 
@@ -3450,6 +3482,7 @@ function computeScheduledEnd(startLocal, durationMinutes) {
     ];
 
     function updateServiceClarity() {
+      syncAddOnService();
       if (!selectedVariant) {
         elServiceClarity.style.display = "none";
         elServiceClarity.textContent = "";
@@ -3480,6 +3513,7 @@ function computeScheduledEnd(startLocal, durationMinutes) {
             const cat = v.service?.category ?? "Unknown Category";
             if (!SUBSCRIPTION_MODE && cat === "Monthly Detail") return false;
             if (SUBSCRIPTION_MODE && cat === "Monthly Detail") return false;
+            if (SUBSCRIPTION_MODE && cat === QUOTE_SERVICE_CATEGORY) return false;
             return true;
           })
           .map(v => (v.service?.category ?? "Unknown Category"))
@@ -3549,7 +3583,9 @@ function computeScheduledEnd(startLocal, durationMinutes) {
             }
           }
           const popularTag = isMostPopularVariant(v) ? " — Most popular" : "";
-          const label = `${uiCategoryLabel(cat)} — Level ${lvl} (${v.vehicle_size}) — ${v.duration_minutes} min — $${displayPrice}${popularTag}`;
+          const label = cat === QUOTE_SERVICE_CATEGORY
+            ? `Paint correction quote visit (${v.vehicle_size}) — ${v.duration_minutes} min — Free`
+            : `${uiCategoryLabel(cat)} — Level ${lvl} (${v.vehicle_size}) — ${v.duration_minutes} min — $${displayPrice}${popularTag}`;
           return { id: v.id, label };
         });
 
@@ -3706,6 +3742,74 @@ elStart.value = "";
 });
 
 
+    // =========================
+    // ADD-ON PICKER
+    // =========================
+    // Level 2 price for the same package and size, minus this one: drives the upgrade nudge.
+    function level2Variant(variant) {
+      if (!variant?.service || Number(variant.service.level) !== 1) return null;
+      return variantsCache.find(v =>
+        v.vehicle_size === variant.vehicle_size &&
+        v.service?.category === variant.service.category &&
+        Number(v.service?.level) === 2
+      ) || null;
+    }
+
+    function syncAddOnService() {
+      if (!addOnPicker) return;
+      if (!ADD_ONS_ENABLED || !selectedVariant?.service) {
+        addOnPicker.setService(null);
+        return;
+      }
+      const cat = selectedVariant.service.category;
+      const l2 = level2Variant(selectedVariant);
+      addOnPicker.setService({
+        category: cat,
+        level: Number(selectedVariant.service.level),
+        vehicleSize: selectedVariant.vehicle_size,
+        upgradeDifference: l2 ? Number(l2.price) - Number(selectedVariant.price) : null,
+        disabled: !serviceTakesAddOns(cat) && cat !== QUOTE_SERVICE_CATEGORY
+      });
+    }
+
+    function onAddOnsChanged(state) {
+      // Price changed: a discount preview is stale. Time changed: slots must be re-fetched.
+      if (appliedDiscountCode) clearAppliedDiscount();
+      if (state.minutes !== lastAddOnMinutes) {
+        lastAddOnMinutes = state.minutes;
+        selectedStartISO = null;
+        elStart.value = "";
+        recalcEndTimePreview();
+        if (hasValidServiceAddress) scheduleCalendarReload();
+      }
+    }
+
+    async function initAddOns() {
+      const mount = document.getElementById("addOnsPanel");
+      if (!ADD_ONS_ENABLED || !mount) return;
+      addOnPicker = createAddOnPicker({
+        mount,
+        onChange: onAddOnsChanged,
+        onUpgrade: () => {
+          const l2 = level2Variant(selectedVariant);
+          if (!l2) return;
+          elServiceVariant.value = l2.id;
+          elServiceVariant.dispatchEvent(new Event("change"));
+        },
+        log
+      });
+      try {
+        const res = await fetch("/api/get-add-ons");
+        const data = await res.json();
+        addOnPicker.setCatalog(res.ok ? (data.add_ons || []) : []);
+        log("Loaded add-ons", { count: (data.add_ons || []).length });
+      } catch (err) {
+        log("Add-ons load failed", { message: err?.message });
+        addOnPicker.setCatalog([]);
+      }
+      syncAddOnService();
+    }
+
     // Core booking flow (no read-after-write after inserts)
 async function hasBookingConflict(requestedStartISO, requestedEndISO) {
   const { count, error } = await supabase
@@ -3746,6 +3850,7 @@ const data = await resp.json();
 
     const b = data.booking;
     RESCHEDULE_BOOKING_ID = b.id;
+    RESCHEDULE_ADD_ON_MINUTES = Math.max(0, Number(b.add_ons_minutes) || 0);
 
     // ✅ Allow reschedule page ONLY when booking is in reschedule mode
 if (b.status !== "reschedule_requested") {
@@ -3852,8 +3957,8 @@ if (selectedVariant?.id) {
   const lvl = selectedVariant.service?.level ?? "";
   const popularTag = isMostPopularVariant(selectedVariant) ? " — Most popular" : "";
   elServiceMeta.textContent =
-    (lvl ? `${uiCategoryLabel(cat)} Level ${lvl} — ${selectedVariant.duration_minutes} minutes`
-        : `${uiCategoryLabel(cat)} — ${selectedVariant.duration_minutes} minutes`) + popularTag;
+    (lvl ? `${uiCategoryLabel(cat)} Level ${lvl} — ${serviceDurationWithAddOns()} minutes`
+        : `${uiCategoryLabel(cat)} — ${serviceDurationWithAddOns()} minutes`) + popularTag;
   updateServiceClarity();
 }
       await loadCalendar();
@@ -3885,7 +3990,7 @@ const startLocal = new Date(selectedStartISO);
 const rescheduleDayKey = startLocal.toDateString();
 const rescheduleEffectiveMinutes = (metaByDay[rescheduleDayKey]?._soloEffectiveDurationMinutes != null && Number.isFinite(metaByDay[rescheduleDayKey]._soloEffectiveDurationMinutes))
   ? metaByDay[rescheduleDayKey]._soloEffectiveDurationMinutes
-  : Number(selectedVariant.duration_minutes);
+  : serviceDurationWithAddOns();
 const endLocal = new Date(startLocal.getTime() + rescheduleEffectiveMinutes * 60000);
 
 const response = await fetch("/api/submit-reschedule", {
@@ -3951,7 +4056,8 @@ if (manageToken) {
         if (startLocal < now) {
           throw new Error("You cannot book a time in the past.");
         }
-        const durationMinutes = Number(selectedVariant?.duration_minutes);
+        if (addOnPicker) addOnPicker.validate();
+        const durationMinutes = serviceDurationWithAddOns();
         if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
           throw new Error("Invalid service duration. Please re-select your service.");
         }
@@ -4004,7 +4110,9 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         const slotMeta = metaByDay[dayKey]?.[scheduled_start];
         const travel_fee = slotMeta?.travel_fee ?? 0;
         const base_price = selectedVariant.price ?? 0;
-        let total_price = base_price + travel_fee;
+        const addOnState = addOnPicker && ADD_ONS_ENABLED ? addOnPicker.state() : null;
+        const add_ons_total = addOnState ? addOnState.total : 0;
+        let total_price = base_price + add_ons_total + travel_fee;
         let draftDiscountCode = null;
         let draftDiscountPercent = null;
         let draftDiscountAmount = null;
@@ -4014,7 +4122,8 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               code: appliedDiscountCode,
-              base_price,
+              // Codes come off the service and its add-ons.
+              base_price: base_price + add_ons_total,
               travel_fee,
               subscription_mode: SUBSCRIPTION_MODE
             })
@@ -4057,6 +4166,15 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           travel_fee,
           total_price
         };
+        if (addOnState && (addOnState.lines.length || addOnState.photos.length)) {
+          draft.add_ons = addOnState.selections;
+          draft.add_on_lines = addOnState.lines;
+          draft.add_ons_total = add_ons_total;
+          draft.add_ons_quote_pending = addOnState.quotePending;
+          draft.has_starting_price = addOnState.hasStartingPrice;
+          draft.photo_draft_id = addOnState.photo_draft_id;
+          draft.photos = addOnState.photos;
+        }
         if (soloAddedMinutes != null) draft.solo_added_minutes = soloAddedMinutes;
         if (draftDiscountCode != null) {
           draft.discount_code = draftDiscountCode;
@@ -4103,7 +4221,7 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
       const prettyEnd = endLocal.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       const basePrice = Number(draft.base_price ?? 0);
       const travelFee = Number(draft.travel_fee ?? 0);
-      const total = Number(draft.total_price ?? basePrice + travelFee);
+      const total = Number(draft.total_price ?? basePrice + Number(draft.add_ons_total || 0) + travelFee);
       const hasDiscount = draft.discount_code != null && (draft.discount_amount != null ? draft.discount_amount > 0 : draft.discount_percent != null);
       const fmt = (n) => `$${Number(n).toFixed(2)}`;
       const vehicleLine = [draft.vehicle_year, draft.vehicle_make, draft.vehicle_model].filter(Boolean).join(" ") || "—";
@@ -4112,6 +4230,15 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         : "";
       const discountBlock = hasDiscount
         ? `<div class="review-modal-pricing-row"><span>Discount (${escapeHtml(draft.discount_code)})</span><span>-${fmt(draft.discount_amount ?? 0)}</span></div>`
+        : "";
+      const addOnRows = (draft.add_on_lines || []).map(l => {
+        const qty = l.pricing_type === "per_unit" && Number(l.quantity) > 1 ? ` × ${l.quantity}` : "";
+        const secs = l.pricing_type === "per_section" && l.sections?.length ? ` (${l.sections.length} section${l.sections.length === 1 ? "" : "s"})` : "";
+        const price = l.price == null ? "Quote" : `${l.starting_price ? "from " : ""}${fmt(l.price)}`;
+        return `<div class="review-modal-pricing-row"><span>${escapeHtml(l.name + qty + secs)}</span><span>${price}</span></div>`;
+      }).join("");
+      const startingNoticeBlock = draft.has_starting_price
+        ? `<p class="review-modal-line" style="font-size:13px;color:#92400e;background:#fef3c7;border-radius:8px;padding:8px 10px;margin-top:8px;">Some prices are starting prices${draft.add_ons_quote_pending ? " and quote items are priced after we review your request" : ""}. The final price depends on your vehicle’s condition. We review your photos and will tell you before your appointment if it changes.</p>`
         : "";
       const soloNoticeBlock = (draft.solo_added_minutes != null && Number(draft.solo_added_minutes) > 0)
         ? `<div class="review-modal-block review-modal-solo-notice" style="background:#fef3c7; color:#92400e; border-radius:8px; padding:10px 14px;">
@@ -4142,9 +4269,11 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           <div class="review-modal-block-title">Pricing</div>
           <div class="review-modal-block-body">
             <div class="review-modal-pricing-row"><span>Service</span><span>${fmt(basePrice)}</span></div>
+            ${addOnRows}
             <div class="review-modal-pricing-row"><span>Travel fee</span><span>${fmt(travelFee)}</span></div>
             ${discountBlock}
-            <div class="review-modal-pricing-row review-modal-total"><span>Total</span><span>${fmt(total)}</span></div>
+            <div class="review-modal-pricing-row review-modal-total"><span>${draft.has_starting_price ? "Estimated total" : "Total"}</span><span>${fmt(total)}${draft.add_ons_quote_pending ? " + quote" : ""}</span></div>
+            ${startingNoticeBlock}
           </div>
         </div>
       `;
@@ -4264,6 +4393,11 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         if (draft.customer_notes != null && draft.customer_notes !== "") {
           createBody.customer_notes = draft.customer_notes;
         }
+        if (draft.add_ons?.length) createBody.add_ons = draft.add_ons;
+        if (draft.photos?.length) {
+          createBody.photo_draft_id = draft.photo_draft_id;
+          createBody.photos = draft.photos;
+        }
         const resp = await fetch("/api/create-booking", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -4276,6 +4410,12 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           if (resp.status === 409) {
             closeReviewModal();
             setStatus("bad", "That time was just booked. Please select another time.");
+            return;
+          }
+          if (resp.status === 400 && (json.addOnsInvalid === true || json.photosMissing === true)) {
+            closeReviewModal();
+            showWizardStep(2);
+            setStatus("bad", json.message || "Please check your add-ons and photos.");
             return;
           }
           if (resp.status === 400 && json.discountInvalid === true) {
@@ -4342,7 +4482,11 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           prettyEnd,
           manage_token: bookingRow.manage_token,
           service_variant_id: draft.service_variant_id,
-          customer_notes: draft.customer_notes ?? null
+          customer_notes: draft.customer_notes ?? null,
+          add_on_lines: draft.add_on_lines ?? [],
+          add_ons_total: draft.add_ons_total ?? 0,
+          add_ons_quote_pending: draft.add_ons_quote_pending ?? false,
+          has_starting_price: draft.has_starting_price ?? false
         };
         sessionStorage.setItem("moon_booking_confirmation", JSON.stringify(confirmationPayload));
         window.location.href = "/booking-confirmed.html";
@@ -4393,7 +4537,7 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         document.getElementById("discountFeedback").style.color = "#b00020";
         return;
       }
-      const base_price = selectedVariant?.price ?? 0;
+      const base_price = (selectedVariant?.price ?? 0) + addOnTotal();
       const dayKey = selectedStartISO ? new Date(selectedStartISO).toDateString() : "";
       const travel_fee = (dayKey && metaByDay[dayKey]?.[selectedStartISO]?.travel_fee) ?? 0;
       const res = await fetch("/api/validate-discount-code", {
@@ -4727,7 +4871,7 @@ for (let d = 0; d < 7; d++) {
 
   try {
     const dayParam = day.toISOString().slice(0, 10);
-    const durationMinutes = Number(selectedVariant.duration_minutes);
+    const durationMinutes = serviceDurationWithAddOns();
     const serviceAddress = (elServiceAddress.value || "").trim();
     const variantId = selectedVariant.id;
 
@@ -4747,7 +4891,7 @@ console.log("Availability request params", {
 console.log("Sending service address:", serviceAddress);
 
 const resp = await fetch(
-  `/api/get-availability?day=${dayParam}&duration_minutes=${durationMinutes}&service_address=${encodeURIComponent(serviceAddress)}${variantParam}`
+  `/api/get-availability?day=${dayParam}&duration_minutes=${durationMinutes}&add_on_minutes=${addOnMinutes()}&service_address=${encodeURIComponent(serviceAddress)}${variantParam}`
 );
 const data = await resp.json();
 
@@ -5063,6 +5207,7 @@ async function bootApp() {
   try {
     await loadSubscriptionPrices();
     await loadServiceVariants();
+    await initAddOns();
 
     if (RESCHEDULE_MODE) {
       await loadRescheduleBooking();

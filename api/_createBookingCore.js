@@ -8,6 +8,7 @@ import { getActiveDiscountCode, normalizeDiscountCode } from "./_discountCode.js
 import { applyDiscountToPricing } from "../lib/discount.js";
 import { isSoloMode } from "./_staffingOverrides.js";
 import { computeSoloEffectiveDuration } from "./_soloModeDuration.js";
+import { resolveBookingAddOns, saveBookingAddOns, photoRequirementsFor, checkRequestPhotos, saveBookingPhotos } from "./_addOns.js";
 
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
 const BUSINESS_TZ = "America/New_York";
@@ -130,6 +131,9 @@ export async function createBookingCore({
   allowSubscription = true,
   allowAvailabilityOverride = false,
   adminPriceOverride = null,
+  // Admin may add an add-on that is switched off and book without the customer's photos.
+  allowInactiveAddOns = false,
+  requirePhotos = true,
   // Pre-validated maintenance cycle booking: { subscription, cycle, price: { base_price, price_mode } }.
   // Only create-member-booking / admin cycle booking pass this; the browser can't.
   memberCycle = null
@@ -180,14 +184,44 @@ export async function createBookingCore({
     adminPriceOverride = { base_price: overrideBasePrice };
   }
 
+  // Add-ons: priced and timed here (never trust the browser's numbers).
+  const addOnPicks = Array.isArray(body.add_ons) ? body.add_ons.filter(Boolean) : [];
+  if (addOnPicks.length && memberCycle) {
+    return { ok: false, statusCode: 400, body: { ok: false, addOnsInvalid: true, message: "Add-ons can't be added to maintenance plan bookings." } };
+  }
+  const addOns = await resolveBookingAddOns(supabase, {
+    variantRow,
+    selections: addOnPicks,
+    allowInactive: allowInactiveAddOns
+  });
+  if (!addOns.ok) {
+    console.log("BOOKING_ADD_ONS_REJECTED", { service_variant_id, errors: addOns.errors });
+    return { ok: false, statusCode: 400, body: { ok: false, addOnsInvalid: true, message: addOns.errors[0] } };
+  }
+
+  // Photos the customer uploaded with the request (spot removal, pet hair, mold, scratches,
+  // paint correction quote). Checked before the booking is written.
+  const photoRequirements = photoRequirementsFor(variantRow, addOns);
+  const photoCheck = await checkRequestPhotos(supabase, {
+    draftId: body.photo_draft_id,
+    photos: body.photos,
+    requirements: requirePhotos ? photoRequirements : photoRequirements.map((r) => ({ ...r, min: 0 }))
+  });
+  if (!photoCheck.ok) {
+    return { ok: false, statusCode: 400, body: { ok: false, photosMissing: true, message: photoCheck.message } };
+  }
+
   let effectiveScheduledEnd = scheduled_end;
   const dayStr = scheduled_start.slice(0, 10);
+  const durationWithAddOns = variantRow.duration_minutes != null
+    ? Number(variantRow.duration_minutes) + addOns.minutes
+    : null;
   if (!allowAvailabilityOverride && await isSoloMode(supabase, dayStr) && variantRow.duration_minutes != null) {
     const category = variantRow.service?.category ?? null;
     const level = variantRow.service?.level ?? null;
     const vehicleSize = variantRow.vehicle_size ?? null;
     const soloResult = computeSoloEffectiveDuration(
-      variantRow.duration_minutes,
+      durationWithAddOns,
       category,
       level,
       vehicleSize
@@ -195,6 +229,9 @@ export async function createBookingCore({
     const startDate = new Date(scheduled_start);
     const endDate = new Date(startDate.getTime() + soloResult.effective_duration_minutes * 60000);
     effectiveScheduledEnd = endDate.toISOString();
+  } else if (addOns.minutes > 0 && durationWithAddOns != null) {
+    // Add-on time lengthens the job; the end time is derived here, not taken from the browser.
+    effectiveScheduledEnd = new Date(new Date(scheduled_start).getTime() + durationWithAddOns * 60000).toISOString();
   }
 
   if (!allowAvailabilityOverride) {
@@ -260,7 +297,9 @@ export async function createBookingCore({
 
   const pushbackFee = memberCycle ? pushbackFeeFor(memberCycle.cycle, base_price) : null;
 
-  let total_price = base_price + travel_fee + (pushbackFee?.pushback_fee_amount || 0);
+  // Discount codes come off the service and its add-ons; the travel fee is never discounted.
+  const serviceSubtotal = Math.round((base_price + addOns.total) * 100) / 100;
+  let total_price = serviceSubtotal + travel_fee + (pushbackFee?.pushback_fee_amount || 0);
   let discount_code = null;
   let discount_percent = null;
   let discount_amount = null;
@@ -290,7 +329,7 @@ export async function createBookingCore({
         }
       };
     }
-    const applied = applyDiscountToPricing(base_price, travel_fee, discount.percent_off);
+    const applied = applyDiscountToPricing(serviceSubtotal, travel_fee, discount.percent_off);
     discount_code = discount.code;
     discount_percent = discount.percent_off;
     discount_amount = applied.discount_amount;
@@ -314,6 +353,11 @@ export async function createBookingCore({
   };
   if (customer_notes != null) {
     insertPayload.customer_notes = customer_notes;
+  }
+  if (addOns.lines.length) {
+    insertPayload.add_ons_total = addOns.total;
+    insertPayload.add_ons_minutes = addOns.minutes;
+    insertPayload.add_ons_quote_pending = addOns.quotePending;
   }
   if (discount_code != null) {
     insertPayload.discount_code = discount_code;
@@ -339,6 +383,18 @@ export async function createBookingCore({
   }
 
   const bookingId = booking.id;
+
+  if (addOns.lines.length || photoCheck.rows.length) {
+    try {
+      await saveBookingAddOns(supabase, bookingId, addOns.lines);
+      await saveBookingPhotos(supabase, bookingId, photoCheck.rows);
+    } catch (saveErr) {
+      console.error("BOOKING_ADD_ONS_SAVE_FAILED", { bookingId, error: saveErr });
+      const { error: delErr } = await supabase.from("bookings").delete().eq("id", bookingId);
+      if (delErr) console.error("BOOKING_CLEANUP_FAILED", { bookingId, error: delErr });
+      return { ok: false, statusCode: 500, body: { ok: false, message: "Booking creation failed. Please try again." } };
+    }
+  }
 
   if (memberCycle) {
     const linked = await linkBookingToCycle(supabase, {

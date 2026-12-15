@@ -145,7 +145,9 @@ export default async function handler(req, res) {
       allowDiscount: false,
       allowSubscription: false,
       allowAvailabilityOverride: adminManualTime,
-      adminPriceOverride: priceOverrideResult.override
+      adminPriceOverride: priceOverrideResult.override,
+      allowInactiveAddOns: true,
+      requirePhotos: false
     });
 
     if (!result.ok) {

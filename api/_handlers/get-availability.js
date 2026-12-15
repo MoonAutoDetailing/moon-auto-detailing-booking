@@ -536,6 +536,10 @@ function getNextBooking(bookingsByStart, end) {
 export default async function handler(req, res) {
   try {
     const { day, duration_minutes, service_address, service_variant_id } = req.query;
+    // Add-on time is already inside duration_minutes; it is sent separately too so Solo Mode
+    // can stretch the service and its add-ons together.
+    const addOnMinutesRaw = Math.floor(Number(req.query.add_on_minutes));
+    const addOnMinutes = Number.isFinite(addOnMinutesRaw) && addOnMinutesRaw > 0 ? Math.min(addOnMinutesRaw, 600) : 0;
     console.log("API received address:", service_address);
 
 const candidateAddress =
@@ -568,7 +572,7 @@ const candidateAddress =
         const level = variantRow.service?.level ?? null;
         const vehicleSize = variantRow.vehicle_size ?? null;
         const soloResult = computeSoloEffectiveDuration(
-          variantRow.duration_minutes,
+          Number(variantRow.duration_minutes) + addOnMinutes,
           category,
           level,
           vehicleSize

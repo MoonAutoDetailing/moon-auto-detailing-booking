@@ -99,7 +99,7 @@ export default async function handler(req, res) {
 
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")
-      .select("id, status, service_variant_id, google_event_id, scheduled_start, scheduled_end")
+      .select("id, status, service_variant_id, google_event_id, scheduled_start, scheduled_end, add_ons_minutes")
       .eq("id", bookingId)
       .single();
 
@@ -124,10 +124,12 @@ export default async function handler(req, res) {
       return res.status(500).json({ ok: false, error: "Failed to load service variant duration" });
     }
 
-    const durationMinutes = Number(variant.duration_minutes);
-    if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
+    const serviceMinutes = Number(variant.duration_minutes);
+    if (!Number.isFinite(serviceMinutes) || serviceMinutes <= 0) {
       return res.status(400).json({ ok: false, error: "Service variant is missing a valid duration" });
     }
+    // Add-ons stay with the booking when it moves, so their time moves with it.
+    const durationMinutes = serviceMinutes + Math.max(0, Number(booking.add_ons_minutes) || 0);
 
     const scheduledStartIso = scheduledStart.toISOString();
     const scheduledEndIso = new Date(scheduledStart.getTime() + durationMinutes * 60000).toISOString();
