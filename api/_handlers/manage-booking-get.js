@@ -46,6 +46,8 @@ export default async function handler(req, res) {
         discount_percent,
         discount_amount,
         customer_notes,
+        add_ons_quote_pending,
+        booking_add_ons ( name, pricing_type, quantity, sections, price, starting_price ),
         customers:customer_id (
           full_name,
           phone
@@ -78,7 +80,7 @@ export default async function handler(req, res) {
     const vehicle = booking.vehicles;
 
     const serviceLabel = service
-      ? `${service.category} Detail Level ${service.level}`
+      ? (service.category === "Paint Correction Quote" ? "Paint Correction Quote Visit" : `${service.category} Detail Level ${service.level}`)
       : "Service";
 
     const vehicleLabel = vehicle
@@ -104,7 +106,16 @@ export default async function handler(req, res) {
   discount_code: booking.discount_code ?? null,
   discount_percent: booking.discount_percent ?? null,
   discount_amount: booking.discount_amount ?? null,
-  customer_notes: booking.customer_notes ?? null
+  customer_notes: booking.customer_notes ?? null,
+  add_ons: (booking.booking_add_ons || []).map((l) => ({
+    name: l.name,
+    pricing_type: l.pricing_type,
+    quantity: l.quantity,
+    sections_count: (l.sections || []).length,
+    price: l.price,
+    starting_price: l.starting_price
+  })),
+  add_ons_quote_pending: !!booking.add_ons_quote_pending
 });
 
   } catch (err) {

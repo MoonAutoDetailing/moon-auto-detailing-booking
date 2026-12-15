@@ -593,7 +593,7 @@ function jobCard(j) {
     <div class="name">${esc(j.customer_name)}</div>
     <div class="line">${esc(serviceName(j))}${j.vehicle ? " · " + esc(j.vehicle) : ""}</div>
     <div class="line">${esc(j.service_address || "")}</div>
-    <div style="margin-top:6px;">${status}${ceramic}${j.crew_notes ? `<span class="chip warn">Crew note</span>` : ""}</div>`;
+    <div style="margin-top:6px;">${status}${ceramic}${j.crew_notes ? `<span class="chip warn">Crew note</span>` : ""}${j.add_ons?.length ? `<span class="chip">+${j.add_ons.length} add-on${j.add_ons.length === 1 ? "" : "s"}</span>` : ""}</div>`;
   btn.onclick = () => openJob(j.id);
   return btn;
 }
@@ -1341,6 +1341,7 @@ function renderJob() {
         ${phone ? `<a class="btn small" href="tel:${esc(phone)}">${icon("phone", 15)} Call</a><a class="btn small" href="sms:${esc(phone)}">${icon("message", 15)} Text</a>` : ""}
       </div>
     </div>
+    ${j.add_ons?.length ? `<div class="panel"><h3>Add-ons</h3><ul style="margin:0;padding-left:18px;line-height:1.5;">${j.add_ons.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>${j.add_ons_minutes ? `<div class="muted" style="font-size:13px;margin-top:4px;">Adds about ${j.add_ons_minutes} min to the job</div>` : ""}</div>` : ""}
     ${j.crew_notes ? `<div class="panel"><h3>Crew notes</h3><div class="note crew">${esc(j.crew_notes)}</div></div>` : ""}
     ${j.customer_notes ? `<div class="panel"><h3>Customer notes</h3><div class="note">${esc(j.customer_notes)}</div></div>` : ""}
 

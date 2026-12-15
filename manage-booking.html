@@ -55,6 +55,7 @@ body { font-family: "Poppins", system-ui, sans-serif; margin: 0; background: #00
       <div class="box"><div class="label">Customer</div><div id="name"></div></div>
       <div class="box"><div class="label">Service</div><div id="service"></div></div>
       <div class="box"><div class="label">Service price</div><div id="basePrice"></div></div>
+      <div id="addOnsBox" class="box hidden"><div class="label">Add-ons</div><div id="addOns"></div><div id="addOnsNotice" style="margin-top:6px; color:#92400e; font-size:13px;"></div></div>
       <div class="box"><div class="label">Travel fee</div><div id="travelFee"></div></div>
       <div id="discountBox" class="box hidden"><div class="label">Discount</div><div id="discountDetail"></div></div>
       <div class="box"><div class="label">Total (cash only)</div><div id="price"></div><div id="cashNotice" style="margin-top:6px; color:#6b7280; font-size:13px;"></div></div>
@@ -96,6 +97,25 @@ if (!token) {
     }
 
     const b = await res.json();
+    function renderAddOnRows(list) {
+      return (list || []).map((l) => {
+        const qty = l.pricing_type === "per_unit" && Number(l.quantity) > 1 ? ` × ${l.quantity}` : "";
+        const n = l.sections_count ?? (l.sections ? l.sections.length : 0);
+        const secs = l.pricing_type === "per_section" && n ? ` (${n} section${n === 1 ? "" : "s"})` : "";
+        const price = l.price == null ? "Quote — we'll send you a price" : (l.starting_price ? "starting at " : "") + formatCurrency(l.price);
+        const row = document.createElement("div");
+        row.textContent = `${l.name}${qty}${secs}: ${price}`;
+        return row;
+      });
+    }
+    
+    const addOnsBox = document.getElementById("addOnsBox");
+    if (Array.isArray(b.add_ons) && b.add_ons.length) {
+      addOnsBox.classList.remove("hidden");
+      document.getElementById("addOns").replaceChildren(...renderAddOnRows(b.add_ons));
+      const flexible = b.add_ons.some((l) => l.starting_price || l.price == null);
+      document.getElementById("addOnsNotice").textContent = flexible ? "Some prices are starting prices or quotes. The final price depends on your vehicle's condition. We review your photos and will let you know before your appointment if anything changes." : "";
+    }
 
     document.getElementById("name").textContent = b.customer_name;
     document.getElementById("service").textContent = b.service;

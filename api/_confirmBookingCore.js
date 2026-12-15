@@ -3,6 +3,7 @@ import { google } from "googleapis";
 import twilio from "twilio";
 import { sendBookingConfirmedEmailCore } from "../lib/email/sendBookingConfirmedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "./_crmWorkflow.js";
+import { loadBookingAddOns, loadAddOnCatalog, addOnCalendarBlock } from "./_addOns.js";
 
 export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }) {
   if (!bookingId) {
@@ -113,7 +114,20 @@ export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }
 
   const calendar = google.calendar({ version: "v3", auth });
 
-  const formattedService = `${service.category} Detail Level ${service.level}`;
+  const formattedService = service.category === "Paint Correction Quote"
+    ? "Paint Correction Quote Visit"
+    : `${service.category} Detail Level ${service.level}`;
+
+  // Add-ons go at the end of the event description (admin edits replace that block).
+  let addOnLines = [];
+  let addOnCatalog = [];
+  if (Number(booking.add_ons_minutes) > 0 || Number(booking.add_ons_total) > 0 || booking.add_ons_quote_pending) {
+    try {
+      [addOnLines, addOnCatalog] = await Promise.all([loadBookingAddOns(supabase, bookingId), loadAddOnCatalog(supabase)]);
+    } catch (addOnErr) {
+      console.error("CONFIRM_ADD_ONS_LOAD_FAILED", { bookingId, error: addOnErr?.message || addOnErr });
+    }
+  }
 
   const formattedVehicle = [
     vehicle?.vehicle_year,
@@ -136,7 +150,8 @@ export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }
     `Vehicle: ${formattedVehicle}${formattedLicense}`,
     `Service: ${formattedService}`,
     totalPriceLine,
-    notesLine
+    notesLine,
+    addOnCalendarBlock(addOnLines, addOnCatalog)
   ].filter(Boolean).join("\n");
 
   let googleEventId = null;
@@ -260,7 +275,8 @@ export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }
       totalPrice: booking.total_price ?? null,
       discountCode: booking.discount_code ?? null,
       discountPercent: booking.discount_percent ?? null,
-      discountAmount: booking.discount_amount ?? null
+      discountAmount: booking.discount_amount ?? null,
+      addOns: addOnLines
     });
 
     if (!emailResult?.success) {

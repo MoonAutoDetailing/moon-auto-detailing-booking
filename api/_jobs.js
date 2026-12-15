@@ -3,6 +3,7 @@
 // separately so tests can cover the rules without a database.
 
 import { DateTime } from "luxon";
+import { describeLine } from "../lib/addOns.js";
 
 const BUSINESS_TZ = "America/New_York";
 export const PHOTO_BUCKET = "job-media";
@@ -133,7 +134,8 @@ export function isPathForJob(path, bookingId, kind) {
 
 export const JOB_SELECT = `
   id, scheduled_start, scheduled_end, status, service_address, customer_notes, crew_notes, job_flag,
-  total_price, travel_fee,
+  total_price, travel_fee, add_ons_minutes,
+  booking_add_ons ( add_on_key, name, pricing_type, quantity, sections ),
   customers:customer_id ( full_name, phone ),
   vehicles:vehicle_id ( vehicle_year, vehicle_make, vehicle_model, vehicle_size, license_plate ),
   service_variants:service_variant_id ( duration_minutes, services:service_id ( category, level ) )
@@ -160,6 +162,9 @@ export function crewJobView(b, extras = {}) {
     customer_notes: b.customer_notes || null,
     crew_notes: b.crew_notes || null,
     job_flag: b.job_flag || null,
+    // Add-ons the customer booked: the crew needs what to do, not what it cost.
+    add_ons: (b.booking_add_ons || []).map((l) => describeLine(l)),
+    add_ons_minutes: Number(b.add_ons_minutes) || 0,
     amount_to_collect: b.total_price != null ? Number(b.total_price) : null,
     ...extras,
   };

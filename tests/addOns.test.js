@@ -178,3 +178,16 @@ test("calendar description keeps one add-on block at the end", () => {
   assert.equal(replaceAddOnBlock(desc, ""), "Customer: A\nTotal: $1");
   assert.equal(describeLine({ name: "Headlights", pricing_type: "per_unit", quantity: 3 }), "Headlights × 3");
 });
+
+test("the crew sees what add-ons to do, not what they cost", async () => {
+  const { crewJobView } = await import("../api/_jobs.js");
+  const view = crewJobView({
+    id: "b1", add_ons_minutes: 45,
+    booking_add_ons: [
+      { add_on_key: "carpet_shampoo", name: "Carpet shampoo", pricing_type: "per_section", quantity: 2, sections: ["front_driver", "trunk"], price: 50 },
+      { add_on_key: "headlight_restoration", name: "Headlight restoration", pricing_type: "per_unit", quantity: 2, sections: [] }
+    ]
+  });
+  assert.deepEqual(view.add_ons, ["Carpet shampoo (Front driver, Trunk)", "Headlight restoration × 2"]);
+  assert.equal(view.add_ons_minutes, 45);
+});

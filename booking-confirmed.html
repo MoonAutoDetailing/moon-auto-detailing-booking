@@ -76,6 +76,13 @@
           <div id="c_travel_fee" class="val">—</div>
         </div>
       </div>
+      <div class="row" id="c_addons_row" style="display:none;">
+        <div class="box" style="grid-column: 1 / -1;">
+          <div class="label">Add-ons</div>
+          <div id="c_addons" class="val"></div>
+          <div id="c_addons_notice" style="margin-top:6px; color:#92400e; font-size:13px;"></div>
+        </div>
+      </div>
       <div class="row" id="c_discount_row" style="display:none;">
         <div class="box" style="grid-column: 1 / -1;">
           <div class="label">Discount</div>
@@ -152,6 +159,23 @@ if (!raw) {
     document.getElementById("c_service").textContent = p.serviceLabel || "—";
     document.getElementById("c_base_price").textContent = basePrice != null ? formatCurrency(basePrice) : "—";
     document.getElementById("c_travel_fee").textContent = formatCurrency(travelFee);
+    function renderAddOnRows(list) {
+      return (list || []).map((l) => {
+        const qty = l.pricing_type === "per_unit" && Number(l.quantity) > 1 ? ` × ${l.quantity}` : "";
+        const n = l.sections_count ?? (l.sections ? l.sections.length : 0);
+        const secs = l.pricing_type === "per_section" && n ? ` (${n} section${n === 1 ? "" : "s"})` : "";
+        const price = l.price == null ? "Quote — we'll send you a price" : (l.starting_price ? "starting at " : "") + formatCurrency(l.price);
+        const row = document.createElement("div");
+        row.textContent = `${l.name}${qty}${secs}: ${price}`;
+        return row;
+      });
+    }
+    
+    if (Array.isArray(p.add_on_lines) && p.add_on_lines.length) {
+      document.getElementById("c_addons_row").style.display = "";
+      document.getElementById("c_addons").replaceChildren(...renderAddOnRows(p.add_on_lines));
+      document.getElementById("c_addons_notice").textContent = p.has_starting_price ? "Some prices are starting prices or quotes. The final price depends on your vehicle's condition. We review your photos and will let you know before your appointment if anything changes." : "";
+    }
     const discountRow = document.getElementById("c_discount_row");
     const hasStoredTotal = p.total_price != null;
     const showDiscount = hasStoredTotal && p.discount_code != null && (p.discount_amount != null ? p.discount_amount > 0 : p.discount_percent != null);
