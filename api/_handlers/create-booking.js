@@ -3,6 +3,8 @@ import { createBookingCore } from "../_createBookingCore.js";
 import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
 import { sendAdminNewBookingAlertEmailCore } from "../../lib/email/sendAdminNewBookingAlertEmail.js";
 import { isSeasonClosed, SEASON_CLOSED_MESSAGE } from "../_seasonStatus.js";
+import { findOrCreatePublicCustomer, validatePublicCustomer, PublicCustomerError } from "../_publicCustomer.js";
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -31,8 +33,19 @@ export default async function handler(req, res) {
       return res.status(403).json({ ok: false, seasonClosed: true, message: SEASON_CLOSED_MESSAGE });
     }
 
+    // The page sends the customer's details; the server finds or creates the customer and
+    // adds the vehicle. Ids from the browser are never trusted.
+    const { customer, vehicle, customer_id: _ignoredCustomerId, vehicle_id: _ignoredVehicleId, ...rest } = req.body || {};
+    try {
+      validatePublicCustomer(customer, vehicle);
+    } catch (err) {
+      if (err instanceof PublicCustomerError) return res.status(400).json({ ok: false, message: err.message });
+      throw err;
+    }
+    const { customer_id, vehicle_id } = await findOrCreatePublicCustomer(getServiceClient(), customer, vehicle);
+
     const result = await createBookingCore({
-      body: req.body || {},
+      body: { ...rest, customer_id, vehicle_id },
       status: "pending",
       allowDiscount: true
     });
@@ -57,7 +70,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       bookingId: booking.id,
-      manage_token: booking.manage_token
+      manage_token: booking.manage_token,
+      customer_id,
+      vehicle_id
     });
   } catch (err) {
     console.error("create-booking error:", err);

@@ -3939,66 +3939,17 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         const draft = reviewDraft;
         const email = draft.email;
 
-        const customerLookupClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-          auth: { persistSession: false },
-          global: { headers: { "x-customer-email": email } }
-        });
-
-        const { data: existingCustomers, error: selErr } = await customerLookupClient
-          .from("customers")
-          .select("id,email")
-          .eq("email", email)
-          .limit(1);
-
-        if (selErr) {
-          log("Customer select error (RLS?)", selErr);
-          throw new Error("Customer lookup failed (likely RLS). See log.");
-        }
-
-        let customer_id;
-        if (existingCustomers && existingCustomers.length === 1) {
-          customer_id = existingCustomers[0].id;
-          log("Found existing customer", { customer_id, email });
-        } else {
-          customer_id = crypto.randomUUID();
-          const { error: insCustErr } = await supabase
-            .from("customers")
-            .insert([{ id: customer_id, full_name: draft.full_name, email, phone: draft.phone, address: draft.address }]);
-
-          if (insCustErr) {
-            log("Customer insert error", insCustErr);
-            throw new Error("Customer creation failed. See log.");
-          }
-          log("Created new customer (no select after insert)", { customer_id, email });
-        }
-
-        const vehicle_id = crypto.randomUUID();
+        // Customer and vehicle are found/created by /api/create-booking (server-side).
         const vehicle_year = draft.vehicle_year != null && draft.vehicle_year !== "" ? Number(draft.vehicle_year) : null;
-        const vehicle_make = (draft.vehicle_make || "").trim() || null;
-        const vehicle_model = (draft.vehicle_model || "").trim() || null;
-        const license_plate = (draft.license_plate || "").trim() || null;
-
-        const { error: insVehErr } = await supabase
-          .from("vehicles")
-          .insert([{
-            id: vehicle_id,
-            customer_id,
+        const createBody = {
+          customer: { full_name: draft.full_name, email, phone: draft.phone, address: draft.address },
+          vehicle: {
             vehicle_size: draft.vehicle_size,
             vehicle_year,
-            vehicle_make,
-            vehicle_model,
-            license_plate
-          }]);
-
-        if (insVehErr) {
-          log("Vehicle insert error", insVehErr);
-          throw new Error("Vehicle creation failed. See log.");
-        }
-        log("Created vehicle (no select after insert)", { vehicle_id });
-
-        const createBody = {
-          customer_id,
-          vehicle_id,
+            vehicle_make: (draft.vehicle_make || "").trim() || null,
+            vehicle_model: (draft.vehicle_model || "").trim() || null,
+            license_plate: (draft.license_plate || "").trim() || null
+          },
           scheduled_start: draft.scheduled_start,
           scheduled_end: draft.scheduled_end,
           service_address: draft.service_address,
@@ -4047,6 +3998,8 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         }
 
         const bookingRow = { id: json.bookingId, manage_token: json.manage_token };
+        const customer_id = json.customer_id;
+        const vehicle_id = json.vehicle_id;
         if (!bookingRow.id || !bookingRow.manage_token) {
           throw new Error("Booking creation failed. Please try again.");
         }
