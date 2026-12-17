@@ -1,4 +1,5 @@
 import { onAdminReschedule } from "../_subscriptions/cycleState.js";
+import { checkAvailability } from "../_availability.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { sendBookingRescheduledEmailCore } from "../../lib/email/sendBookingRescheduledEmail.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
@@ -111,6 +112,22 @@ export default async function handler(req, res) {
     const scheduledStartIso = scheduledStart.toISOString();
     const scheduledEndIso = new Date(scheduledStart.getTime() + durationMinutes * 60000).toISOString();
     let warning;
+
+    // Admins may place a job anywhere (no hours or weekday rules), but are warned first when
+    // the new time runs into a calendar event or another booking. force: true moves it anyway.
+    if (body.force !== true) {
+      const free = await checkAvailability(scheduledStartIso, scheduledEndIso, {
+        excludeBookingId: booking.id,
+        excludeEventId: booking.google_event_id || null
+      });
+      if (!free) {
+        return res.status(409).json({
+          ok: false,
+          conflict: true,
+          error: "That time runs into a calendar event or another booking."
+        });
+      }
+    }
 
     if (booking.status === "confirmed" && booking.google_event_id) {
       try {

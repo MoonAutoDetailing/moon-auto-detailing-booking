@@ -1,11 +1,10 @@
 import crypto from "crypto";
-import { checkAvailability } from "./_availability.js";
+import { validateBookingSlot, effectiveDurationMinutes } from "./_validateBookingSlot.js";
+import { businessDayOf, parseInstant } from "./_bookingRules.js";
 import getTravelMinutes from "./_routing/getTravelMinutes.js";
 import { linkBookingToCycle, pushbackFeeFor } from "./_subscriptions/cycleState.js";
 import { getActiveDiscountCode, normalizeDiscountCode } from "./_discountCode.js";
 import { applyDiscountToPricing } from "../lib/discount.js";
-import { isSoloMode } from "./_staffingOverrides.js";
-import { computeSoloEffectiveDuration } from "./_soloModeDuration.js";
 import { resolveBookingAddOns, saveBookingAddOns, photoRequirementsFor, checkRequestPhotos, saveBookingPhotos } from "./_addOns.js";
 import { getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeFromMinutes } from "./_businessRules.js";
 import { getCalendarClient, CALENDAR_READONLY } from "./_googleCalendar.js";
@@ -86,7 +85,8 @@ export async function createBookingCore({
     ? String(customer_notesRaw).trim()
     : null;
 
-  if (!customer_id || !vehicle_id || !scheduled_start || !scheduled_end || !service_address || !service_variant_id) {
+  // scheduled_end is only read for admin manual times; everywhere else it is worked out here.
+  if (!customer_id || !vehicle_id || !scheduled_start || (allowAvailabilityOverride && !scheduled_end) || !service_address || !service_variant_id) {
     return {
       ok: false,
       statusCode: 400,
@@ -142,35 +142,13 @@ export async function createBookingCore({
     return { ok: false, statusCode: 400, body: { ok: false, photosMissing: true, message: photoCheck.message } };
   }
 
-  let effectiveScheduledEnd = scheduled_end;
-  const dayStr = scheduled_start.slice(0, 10);
-  const durationWithAddOns = variantRow.duration_minutes != null
-    ? Number(variantRow.duration_minutes) + addOns.minutes
-    : null;
-  if (!allowAvailabilityOverride && await isSoloMode(supabase, dayStr) && variantRow.duration_minutes != null) {
-    const category = variantRow.service?.category ?? null;
-    const level = variantRow.service?.level ?? null;
-    const vehicleSize = variantRow.vehicle_size ?? null;
-    const soloResult = computeSoloEffectiveDuration(
-      durationWithAddOns,
-      category,
-      level,
-      vehicleSize
-    );
-    const startDate = new Date(scheduled_start);
-    const endDate = new Date(startDate.getTime() + soloResult.effective_duration_minutes * 60000);
-    effectiveScheduledEnd = endDate.toISOString();
-  } else if (addOns.minutes > 0 && durationWithAddOns != null) {
-    // Add-on time lengthens the job; the end time is derived here, not taken from the browser.
-    effectiveScheduledEnd = new Date(new Date(scheduled_start).getTime() + durationWithAddOns * 60000).toISOString();
+  const startDate = parseInstant(scheduled_start);
+  if (!startDate) {
+    return { ok: false, statusCode: 400, body: { ok: false, message: "That time isn't valid. Please pick a time on the calendar." } };
   }
-
-  if (!allowAvailabilityOverride) {
-    const isAvailable = await checkAvailability(scheduled_start, effectiveScheduledEnd);
-    if (!isAvailable) {
-      return { ok: false, statusCode: 409, body: { ok: false, message: "Time slot no longer available." } };
-    }
-  }
+  const dayStr = businessDayOf(startDate);
+  let effectiveScheduledEnd;
+  let travel_minutes;
 
   let base_price = Number(variantRow.price);
   if (adminPriceOverride != null) {
@@ -181,48 +159,75 @@ export async function createBookingCore({
   // Sign-up bookings (subscription_mode) are the first service and are charged full price;
   // member pricing starts once the plan is active.
 
-  const dayDate = getDayStartUtcForBusinessTZ(dayStr);
-  const dayEnd = addMinutes(dayDate, 1440);
-  const { openUtcHour, closeUtcHour } = getBusinessUtcHours(dayStr);
+  if (!allowAvailabilityOverride) {
+    // The job length comes from the service, its add-ons and Solo Mode, never the browser,
+    // and the slot must pass the same rules as the booking calendar.
+    const minutes = await effectiveDurationMinutes(supabase, variantRow, addOns.minutes, dayStr);
+    if (minutes == null) {
+      return { ok: false, statusCode: 400, body: { ok: false, message: "This service can't be booked online. Please contact us." } };
+    }
+    const slot = await validateBookingSlot(supabase, {
+      start: startDate,
+      durationMinutes: minutes,
+      serviceAddress: service_address
+    });
+    if (!slot.ok) {
+      return { ok: false, statusCode: slot.statusCode, body: { ok: false, message: slot.message } };
+    }
+    effectiveScheduledEnd = slot.end.toISOString();
+    travel_minutes = slot.travelMinutes;
+  } else {
+    // Admin manual time: the admin chose the time (and its end) on purpose; only the travel
+    // fee is worked out here.
+    effectiveScheduledEnd = scheduled_end;
+    const durationWithAddOns = variantRow.duration_minutes != null
+      ? Number(variantRow.duration_minutes) + addOns.minutes
+      : null;
+    if (addOns.minutes > 0 && durationWithAddOns != null) {
+      effectiveScheduledEnd = new Date(startDate.getTime() + durationWithAddOns * 60000).toISOString();
+    }
 
-  const { data: dayBookings } = await supabase
-    .from("bookings")
-    .select("scheduled_start, scheduled_end, service_address, status")
-    .in("status", ["confirmed", "pending", "completed"])
-    .gte("scheduled_start", dayDate.toISOString())
-    .lte("scheduled_start", dayEnd.toISOString());
-  const blockingBookings = (dayBookings || []).filter(b => ["confirmed", "pending", "completed"].includes(b.status));
+    const dayDate = getDayStartUtcForBusinessTZ(dayStr);
+    const dayEnd = addMinutes(dayDate, 1440);
+    const { openUtcHour, closeUtcHour } = getBusinessUtcHours(dayStr);
 
-  const calendarBlocks = await fetchCalendarBlocksForDay(dayDate, openUtcHour, closeUtcHour);
-  const calendarAsBookings = calendarBlocks.map(b => ({
-    scheduled_start: b.start.toISOString(),
-    scheduled_end: b.end.toISOString(),
-    service_address: (b.location && b.location.trim().length > 5) ? b.location.trim() : (BASE_ADDRESS || "")
-  }));
-  const travelBookings = [...blockingBookings, ...calendarAsBookings].sort(
-    (a, b) => new Date(a.scheduled_end) - new Date(b.scheduled_end)
-  );
-  const bookingStart = new Date(scheduled_start);
-  const prev = getPrevBooking(travelBookings, bookingStart);
-  const origin = prev ? (prev.service_address || "").trim() : (BASE_ADDRESS || "");
-  const serviceAddressTrim = (service_address || "").trim();
+    const { data: dayBookings } = await supabase
+      .from("bookings")
+      .select("scheduled_start, scheduled_end, service_address, status")
+      .in("status", ["confirmed", "pending", "completed"])
+      .gte("scheduled_start", dayDate.toISOString())
+      .lte("scheduled_start", dayEnd.toISOString());
+    const blockingBookings = (dayBookings || []).filter(b => ["confirmed", "pending", "completed"].includes(b.status));
 
-  const memoryCache = { geocodeCache: new Map(), routeCache: new Map() };
-  let travel_minutes;
-  try {
-    travel_minutes = await getTravelMinutes(origin || BASE_ADDRESS, serviceAddressTrim, memoryCache, { strict: true });
-  } catch (routingErr) {
-    return {
-      ok: false,
-      statusCode: 400,
-      body: {
+    const calendarBlocks = await fetchCalendarBlocksForDay(dayDate, openUtcHour, closeUtcHour);
+    const calendarAsBookings = calendarBlocks.map(b => ({
+      scheduled_start: b.start.toISOString(),
+      scheduled_end: b.end.toISOString(),
+      service_address: (b.location && b.location.trim().length > 5) ? b.location.trim() : (BASE_ADDRESS || "")
+    }));
+    const travelBookings = [...blockingBookings, ...calendarAsBookings].sort(
+      (a, b) => new Date(a.scheduled_end) - new Date(b.scheduled_end)
+    );
+    const prev = getPrevBooking(travelBookings, startDate);
+    const origin = prev ? (prev.service_address || "").trim() : (BASE_ADDRESS || "");
+    const serviceAddressTrim = (service_address || "").trim();
+
+    const memoryCache = { geocodeCache: new Map(), routeCache: new Map() };
+    try {
+      travel_minutes = await getTravelMinutes(origin || BASE_ADDRESS, serviceAddressTrim, memoryCache, { strict: true });
+    } catch (routingErr) {
+      return {
         ok: false,
-        message: "We couldn't verify travel time for this address. Please double-check the address or try again."
-      }
-    };
-  }
-  if (travel_minutes > 60) {
-    return { ok: false, statusCode: 409, body: { ok: false, message: "This address is outside our service radius for that time." } };
+        statusCode: 400,
+        body: {
+          ok: false,
+          message: "We couldn't verify travel time for this address. Please double-check the address or try again."
+        }
+      };
+    }
+    if (travel_minutes > 60) {
+      return { ok: false, statusCode: 409, body: { ok: false, message: "This address is outside our service radius for that time." } };
+    }
   }
   const travel_fee = travelFeeFromMinutes(travel_minutes);
 
@@ -273,7 +278,7 @@ export async function createBookingCore({
     vehicle_id,
     service_variant_id,
     service_address,
-    scheduled_start,
+    scheduled_start: startDate.toISOString(),
     scheduled_end: effectiveScheduledEnd,
     status,
     manage_token,

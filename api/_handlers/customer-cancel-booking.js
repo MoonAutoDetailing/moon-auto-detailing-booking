@@ -51,6 +51,12 @@ export default async function handler(req, res) {
       return res.status(200).json({ message: "Booking already cancelled" });
     }
 
+    // Only an open booking can be cancelled online (denied, completed and no-show stay as they are).
+    if (!["pending", "confirmed", "reschedule_requested"].includes(booking.status)) {
+      console.log("[MANAGE_BOOKING] customer_cancel_blocked_status booking_id=" + booking.id + " status=" + booking.status);
+      return res.status(409).json({ ok: false, code: "NOT_CANCELLABLE", message: "This booking can't be cancelled online. Please call or text Darren at (518) 496-3691." });
+    }
+
     // =========================
     // 2) Delete Google Calendar event (if exists)
     // =========================

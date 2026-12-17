@@ -49,13 +49,19 @@ export default async function handler(req, res) {
 
     if (error || !booking) {
       console.error("RESCHEDULE LOOKUP FAILED", {
-        token,
         tokenType: typeof token,
         tokenLength: token ? String(token).length : null,
         error,
         hasBooking: !!booking
       });
       return res.status(404).json({ message: "Booking not found" });
+    }
+
+    // Only an open booking can be moved online. A cancelled, denied, completed or no-show
+    // booking must not come back to life through its old link.
+    if (!["pending", "confirmed", "reschedule_requested"].includes(booking.status)) {
+      console.log("[MANAGE_BOOKING] customer_reschedule_blocked_status booking_id=" + booking.id + " status=" + booking.status);
+      return res.status(409).json({ ok: false, code: "NOT_RESCHEDULABLE", message: "This booking can't be rescheduled online. Please call or text Darren at (518) 496-3691." });
     }
 
     const hoursUntilService = (new Date(booking.scheduled_start).getTime() - Date.now()) / (1000 * 60 * 60);

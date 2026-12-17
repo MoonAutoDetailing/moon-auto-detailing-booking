@@ -89,8 +89,12 @@ export default async function handler(req, res) {
       .select("services:service_id(category)")
       .eq("id", service_variant_id)
       .maybeSingle();
-    const subscription_category =
-      normalizePlanCategory(body.subscription_category) || normalizePlanCategory(variantRow?.services?.category);
+    // Plan category sets the member price tier, so it comes from the booked service only;
+    // body.subscription_category is ignored.
+    const subscription_category = normalizePlanCategory(variantRow?.services?.category);
+    if (!subscription_category) {
+      return res.status(400).json({ ok: false, message: "This service can't be used to start a plan." });
+    }
 
     const { data: subscription, error: insertErr } = await supabase
       .from("subscriptions")

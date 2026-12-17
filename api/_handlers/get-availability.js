@@ -5,11 +5,12 @@ import { computeSoloEffectiveDuration } from "../_soloModeDuration.js";
 import { ALLOWED_WEEKDAYS, getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeTier } from "../_businessRules.js";
 import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
+import { SLOT_MINUTES, MAX_HORIZON_DAYS, isValidDayString, normalizeBlocksToBusinessHours, passesFragmentRule } from "../_bookingRules.js";
 
 const supabase = getServiceClient();
 
-const SLOT_MINUTES = 10;
-const MIN_BOOKABLE_GAP_MINUTES = 120;
+// Shared with the server-side booking check, so what customers see is what can be saved.
+const MAX_ADDRESS_LENGTH = 300;
 
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
 if (!BASE_ADDRESS) {
@@ -96,51 +97,6 @@ function expandBlocksToRanges(blocks) {
     start: new Date(b.start),
     end: new Date(b.end)
   }));
-}
-
-function normalizeBlocksToBusinessHours(dayDate, blocks, openUtcHour, closeUtcHour) {
-  const open = new Date(dayDate);
-  open.setUTCHours(openUtcHour, 0, 0, 0);
-
-  const close = new Date(dayDate);
-  close.setUTCHours(closeUtcHour, 0, 0, 0);
-
-  const clipped = (blocks || [])
-    .map(b => {
-      const s = new Date(b.start);
-      const e = new Date(b.end);
-
-      // discard invalid
-      if (!Number.isFinite(s.getTime()) || !Number.isFinite(e.getTime())) return null;
-
-      // clamp to business hours
-      const start = new Date(Math.max(s.getTime(), open.getTime()));
-      const end = new Date(Math.min(e.getTime(), close.getTime()));
-
-      // discard if outside or zero-length after clamp
-      if (end <= start) return null;
-      return { start, end };
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.start - b.start);
-
-  // merge overlaps/adjacent
-  const merged = [];
-  for (const b of clipped) {
-    const last = merged[merged.length - 1];
-    if (!last) {
-      merged.push(b);
-      continue;
-    }
-    if (b.start <= last.end) {
-      // overlap/adjacent
-      last.end = new Date(Math.max(last.end.getTime(), b.end.getTime()));
-    } else {
-      merged.push(b);
-    }
-  }
-
-  return merged;
 }
 
 function getBusinessCloseDate(dayDate, closeUtcHour) {
@@ -237,46 +193,6 @@ const hasBlockOnThisDay = expandedBlocks.some(b =>
   }
 
   return exposed;
-}
-
-function passesFragmentRule(start, serviceDurationMinutes, expandedBlocks, dayDate, openUtcHour, closeUtcHour) {
-  const businessOpen = new Date(dayDate);
-  businessOpen.setUTCHours(openUtcHour, 0, 0, 0);
-
-  const serviceClose = new Date(dayDate);
-  serviceClose.setUTCHours(closeUtcHour, 0, 0, 0);
-
-  const serviceEnd = addMinutes(start, serviceDurationMinutes);
-
-  if (serviceEnd > serviceClose) {
-    return false;
-  }
-
-  let previousBoundary = businessOpen;
-
-  for (const b of expandedBlocks) {
-    if (b.end <= start && b.end > previousBoundary) {
-      previousBoundary = b.end;
-    }
-  }
-
-  let nextBoundary = serviceClose;
-
-  for (const b of expandedBlocks) {
-    if (b.start >= start && b.start < nextBoundary) {
-      nextBoundary = b.start;
-    }
-  }
-
-    const gapAfter = (nextBoundary - serviceEnd) / 60000;
-
-  const isEndOfDay = nextBoundary.getTime() === serviceClose.getTime();
-
-  if (!isEndOfDay && gapAfter > 0 && gapAfter < MIN_BOOKABLE_GAP_MINUTES) {
-    return false;
-  }
-
-  return true;
 }
 
 // --------------------------------------------------
@@ -447,6 +363,12 @@ function getNextBooking(bookingsByStart, end) {
 export default async function handler(req, res) {
   try {
     const { day, duration_minutes, service_address, service_variant_id } = req.query;
+    if (!isValidDayString(day)) {
+      return res.status(400).json({ error: "invalid_day", message: "day must be a date like 2027-04-06." });
+    }
+    if (service_address != null && String(service_address).length > MAX_ADDRESS_LENGTH) {
+      return res.status(400).json({ error: "invalid_address", message: "Service address is too long." });
+    }
     // Add-on time is already inside duration_minutes; it is sent separately too so Solo Mode
     // can stretch the service and its add-ons together.
     const addOnMinutesRaw = Math.floor(Number(req.query.add_on_minutes));
@@ -461,6 +383,11 @@ const candidateAddress =
 
     const { openUtcHour, closeUtcHour } = getBusinessUtcHours(day);
     const dayDate = getDayStartUtcForBusinessTZ(day); // NY midnight expressed as a UTC Date
+
+    // Past the booking horizon nothing can be saved, so show nothing (and skip the Maps calls).
+    if (dayDate.getTime() > Date.now() + MAX_HORIZON_DAYS * 86400000) {
+      return res.json({ slots: [] });
+    }
 
     const { allowed: dateAllowed, timeRangeFilter } = await getDateEligibility(day, ALLOWED_WEEKDAYS);
     if (!dateAllowed) {

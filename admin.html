@@ -3297,16 +3297,25 @@ function createAdminReschedulePanel(b, card) {
         throw new Error("Choose a valid new date/time.");
       }
 
-      const res = await adminFetch("/api/admin-reschedule-booking", {
+      const sendReschedule = (force) => adminFetch("/api/admin-reschedule-booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           booking_id: b.id,
           scheduled_start: newStart.toISOString(),
-          send_customer_email: emailCheckbox.checked
+          send_customer_email: emailCheckbox.checked,
+          ...(force ? { force: true } : {})
         })
       });
-      const data = await res.json().catch(() => ({}));
+      let res = await sendReschedule(false);
+      let data = await res.json().catch(() => ({}));
+      if (res.status === 409 && data.conflict) {
+        if (!confirm(`${data.error} Move it anyway?`)) {
+          throw new Error("Reschedule not saved.");
+        }
+        res = await sendReschedule(true);
+        data = await res.json().catch(() => ({}));
+      }
 
       if (!res.ok || !data.ok) {
         throw new Error(data.error || data.message || "Admin reschedule failed");
