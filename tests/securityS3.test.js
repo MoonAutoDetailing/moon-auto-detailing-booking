@@ -161,6 +161,11 @@ test("bookings that hold their slot block it, except the one being moved", async
 
 const slot = (start, extra = {}) => validateBookingSlot(sb, { start, durationMinutes: 120, serviceAddress: "9 Job St, Kinderhook, NY", ...extra });
 
+test("8:00 AM on an empty day passes (the calendar offers it)", async () => {
+  travel = () => 25;
+  assert.equal((await slot(at(TUE, 8))).ok, true);
+});
+
 test("a normal weekday slot passes and reports the drive-in time", async () => {
   const r = await slot(at(TUE, 9));
   assert.equal(r.ok, true);
@@ -193,6 +198,12 @@ test("the crew must be able to drive on to the next job in time", async () => {
   // With two hours between them, a 30-minute drive is fine.
   sb = createFakeSupabase({ bookings: [{ id: "x", status: "confirmed", scheduled_start: iso(TUE, 13), scheduled_end: iso(TUE, 15), service_address: "5 Other St, Chatham, NY" }] });
   assert.equal((await slot(at(TUE, 9))).ok, true);
+});
+
+test("an evening personal event right after closing doesn't cancel the last slot", async () => {
+  calEvents = [{ id: "dinner", start: { dateTime: iso(TUE, 18) }, end: { dateTime: iso(TUE, 19) }, location: "12 Restaurant Row, Hudson, NY" }];
+  travel = () => 30;
+  assert.equal((await slot(at(TUE, 16))).ok, true); // 4-6 PM
 });
 
 test("an address over 60 minutes away is refused; a routing failure is a 400", async () => {

@@ -196,12 +196,12 @@ export function passesFragmentRule(start, serviceDurationMinutes, expandedBlocks
 }
 
 /**
- * Travel gate: the crew must be able to drive in from the previous stop (or from base at
- * opening time) and on to the next stop. Minutes come from Google routing.
+ * Travel gate: the crew must be able to drive in from the previous job and on to the next one.
+ * Minutes come from Google routing. The first job of the day is not held to "leave base at
+ * opening time": the calendar offers 8:00 AM on an empty day, so the server accepts it too.
  */
-export function passesTravelGate({ start, end, open, prevEnd, minsIn, nextStart, minsOut }) {
-  const arriveFrom = prevEnd || open;
-  if (addMinutes(arriveFrom, Number(minsIn) || 0) > start) return false;
+export function passesTravelGate({ start, end, prevEnd, minsIn, nextStart, minsOut }) {
+  if (prevEnd && addMinutes(prevEnd, Number(minsIn) || 0) > start) return false;
   if (nextStart && addMinutes(end, Number(minsOut) || 0) > nextStart) return false;
   return true;
 }

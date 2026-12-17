@@ -104,7 +104,7 @@ export async function validateBookingSlot(supabase, {
   if (!free) return { ok: false, statusCode: 409, message: SLOT_TAKEN };
 
   // 3) The day's other jobs, for the 120-minute rule and the travel gate.
-  const { dayStart, open } = businessOpenClose(dayStr);
+  const { dayStart, open, close } = businessOpenClose(dayStr);
   const { openUtcHour, closeUtcHour } = getBusinessUtcHours(dayStr);
   const dayEnd = new Date(dayStart.getTime() + 1440 * 60000);
   let q = supabase
@@ -153,13 +153,15 @@ export async function validateBookingSlot(supabase, {
   if (!Number.isFinite(Number(minsIn))) return { ok: false, statusCode: 400, message: TRAVEL_FAILED };
   if (minsIn > 60) return { ok: false, statusCode: 409, message: OUTSIDE_RADIUS };
 
+  // Drive checks only count jobs inside business hours, like the calendar does on open days
+  // (an evening personal event doesn't cancel the last slot). The fee still uses `prev`.
+  const inHours = (j) => j && new Date(j.scheduled_start) < close && new Date(j.scheduled_end) > open;
   const gate = passesTravelGate({
     start,
     end,
-    open,
-    prevEnd: prev ? new Date(prev.scheduled_end) : null,
+    prevEnd: inHours(prev) ? new Date(prev.scheduled_end) : null,
     minsIn,
-    nextStart: next ? new Date(next.scheduled_start) : null,
+    nextStart: inHours(next) ? new Date(next.scheduled_start) : null,
     minsOut
   });
   if (!gate) return { ok: false, statusCode: 409, message: SLOT_TAKEN };

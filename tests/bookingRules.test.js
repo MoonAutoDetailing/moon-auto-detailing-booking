@@ -86,15 +86,15 @@ test("120-minute rule: a job may not strand a short gap before the next block", 
   assert.equal(passesFragmentRule(d("2027-01-05T20:30:00Z"), 60, b, new Date(dayDate), openUtcHour, closeUtcHour), true);
 });
 
-test("travel gate: drive in from base at opening, from the previous job, and on to the next", () => {
-  const open = d("2027-01-05T13:00:00Z");
+test("travel gate: drive in from the previous job and on to the next", () => {
   const start = d("2027-01-05T13:20:00Z");
   const end = d("2027-01-05T15:20:00Z");
-  assert.equal(passesTravelGate({ start, end, open, prevEnd: null, minsIn: 20 }), true);
-  assert.equal(passesTravelGate({ start, end, open, prevEnd: null, minsIn: 30 }), false);
-  assert.equal(passesTravelGate({ start, end, open, prevEnd: d("2027-01-05T13:00:00Z"), minsIn: 25 }), false);
-  assert.equal(passesTravelGate({ start, end, open, prevEnd: null, minsIn: 10, nextStart: d("2027-01-05T15:40:00Z"), minsOut: 20 }), true);
-  assert.equal(passesTravelGate({ start, end, open, prevEnd: null, minsIn: 10, nextStart: d("2027-01-05T15:40:00Z"), minsOut: 30 }), false);
+  // First job of the day: not held to leaving base at opening (8:00 AM is offered on empty days).
+  assert.equal(passesTravelGate({ start: d("2027-01-05T13:00:00Z"), end, prevEnd: null, minsIn: 30 }), true);
+  assert.equal(passesTravelGate({ start, end, prevEnd: d("2027-01-05T13:00:00Z"), minsIn: 20 }), true);
+  assert.equal(passesTravelGate({ start, end, prevEnd: d("2027-01-05T13:00:00Z"), minsIn: 25 }), false);
+  assert.equal(passesTravelGate({ start, end, prevEnd: null, minsIn: 10, nextStart: d("2027-01-05T15:40:00Z"), minsOut: 20 }), true);
+  assert.equal(passesTravelGate({ start, end, prevEnd: null, minsIn: 10, nextStart: d("2027-01-05T15:40:00Z"), minsOut: 30 }), false);
 });
 
 test("previous and next job lookups", () => {
