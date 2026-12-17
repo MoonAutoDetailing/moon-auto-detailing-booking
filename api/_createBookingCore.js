@@ -1,6 +1,5 @@
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
-import { google } from "googleapis";
 import { checkAvailability } from "./_availability.js";
 import getTravelMinutes from "./_routing/getTravelMinutes.js";
 import { linkBookingToCycle, pushbackFeeFor } from "./_subscriptions/cycleState.js";
@@ -10,6 +9,7 @@ import { isSoloMode } from "./_staffingOverrides.js";
 import { computeSoloEffectiveDuration } from "./_soloModeDuration.js";
 import { resolveBookingAddOns, saveBookingAddOns, photoRequirementsFor, checkRequestPhotos, saveBookingPhotos } from "./_addOns.js";
 import { getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeFromMinutes } from "./_businessRules.js";
+import { getCalendarClient, CALENDAR_READONLY } from "./_googleCalendar.js";
 
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
 function requireEnv(name) {
@@ -23,14 +23,7 @@ const addMinutes = (d, m) => new Date(d.getTime() + m * 60000);
 async function fetchCalendarBlocksForDay(dayDate, openUtcHour, closeUtcHour) {
   const dayEnd = addMinutes(dayDate, 1440);
   const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
-  const saJson = requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON");
-  const creds = JSON.parse(Buffer.from(saJson, "base64").toString("utf-8"));
-  const auth = new google.auth.JWT({
-    email: creds.client_email,
-    key: creds.private_key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/calendar.readonly"]
-  });
-  const calendar = google.calendar({ version: "v3", auth });
+  const calendar = getCalendarClient(CALENDAR_READONLY);
   const resp = await calendar.events.list({
     calendarId,
     timeMin: dayDate.toISOString(),

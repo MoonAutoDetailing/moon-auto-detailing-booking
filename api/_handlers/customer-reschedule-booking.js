@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
-import { google } from "googleapis";
 import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
 import { formatServiceName } from "../../lib/email/_shared.js";
+import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 
 
 function requireEnv(name) {
@@ -137,20 +137,7 @@ export default async function handler(req, res) {
     // 2) Remove calendar event
     // =========================
     if (booking.google_event_id) {
-      const decoded = Buffer.from(
-        requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON"),
-        "base64"
-      ).toString("utf-8");
-
-      const creds = JSON.parse(decoded);
-
-      const auth = new google.auth.JWT({
-        email: creds.client_email,
-        key: creds.private_key.replace(/\\n/g, "\n"),
-        scopes: ["https://www.googleapis.com/auth/calendar"]
-      });
-
-      const calendar = google.calendar({ version: "v3", auth });
+      const calendar = getCalendarClient(CALENDAR_READWRITE);
 
       try {
         await calendar.events.delete({

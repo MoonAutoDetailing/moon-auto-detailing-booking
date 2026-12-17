@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
-import { google } from "googleapis";
 import twilio from "twilio";
 import { sendBookingConfirmedEmailCore } from "../lib/email/sendBookingConfirmedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "./_crmWorkflow.js";
 import { loadBookingAddOns, loadAddOnCatalog, addOnCalendarBlock } from "./_addOns.js";
+import { getCalendarClient, CALENDAR_READWRITE } from "./_googleCalendar.js";
 
 export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }) {
   if (!bookingId) {
@@ -103,16 +103,7 @@ export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }
   }
 
   const calendarId = process.env.GOOGLE_CALENDAR_ID.trim();
-  const decoded = Buffer.from(process.env.GOOGLE_SERVICE_ACCOUNT_JSON, "base64").toString("utf-8");
-  const creds = JSON.parse(decoded);
-
-  const auth = new google.auth.JWT({
-    email: creds.client_email,
-    key: creds.private_key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/calendar"]
-  });
-
-  const calendar = google.calendar({ version: "v3", auth });
+  const calendar = getCalendarClient(CALENDAR_READWRITE);
 
   const formattedService = service.category === "Paint Correction Quote"
     ? "Paint Correction Quote Visit"

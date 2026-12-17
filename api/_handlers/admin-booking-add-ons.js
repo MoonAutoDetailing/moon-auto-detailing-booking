@@ -1,4 +1,3 @@
-import { google } from "googleapis";
 import verifyAdmin from "../_verifyAdmin.js";
 import { serviceClient, parseBody } from "../_staffAuth.js";
 import { checkAvailability } from "../_availability.js";
@@ -11,6 +10,7 @@ import {
   addOnCalendarBlock,
   replaceAddOnBlock
 } from "../_addOns.js";
+import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 
 /**
  * Add-ons on one booking, from admin.
@@ -31,13 +31,7 @@ function requireEnv(name) {
 }
 
 function calendarClient() {
-  const creds = JSON.parse(Buffer.from(requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON"), "base64").toString("utf-8"));
-  const auth = new google.auth.JWT({
-    email: creds.client_email,
-    key: creds.private_key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/calendar"]
-  });
-  return google.calendar({ version: "v3", auth });
+  return getCalendarClient(CALENDAR_READWRITE);
 }
 
 async function loadBooking(sb, bookingId) {

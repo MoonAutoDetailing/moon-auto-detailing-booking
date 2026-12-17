@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
-import { google } from "googleapis";
 import verifyAdmin from "../_verifyAdmin.js";
 import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
+import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 
 
 
@@ -54,20 +54,7 @@ export default async function handler(req, res) {
     }
 
     // 4️⃣ Google Auth
-    const decoded = Buffer.from(
-      process.env.GOOGLE_SERVICE_ACCOUNT_JSON,
-      "base64"
-    ).toString("utf-8");
-
-    const creds = JSON.parse(decoded);
-
-    const auth = new google.auth.JWT({
-      email: creds.client_email,
-      key: creds.private_key.replace(/\\n/g, "\n"),
-      scopes: ["https://www.googleapis.com/auth/calendar"]
-    });
-
-    const calendar = google.calendar({ version: "v3", auth });
+    const calendar = getCalendarClient(CALENDAR_READWRITE);
 
     // 5️⃣ Delete Event (HARD FAILURE)
 await calendar.events.delete({

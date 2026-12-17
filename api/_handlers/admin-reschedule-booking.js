@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { onAdminReschedule } from "../_subscriptions/cycleState.js";
-import { google } from "googleapis";
 import verifyAdmin from "../_verifyAdmin.js";
 import { sendBookingRescheduledEmailCore } from "../../lib/email/sendBookingRescheduledEmail.js";
+import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 
 const ALLOWED_STATUSES = ["pending", "confirmed"];
 const FORBIDDEN_FIELDS = [
@@ -34,20 +34,6 @@ function requireEnv(name) {
   const v = process.env[name];
   if (!v) throw new Error(`Missing env ${name}`);
   return v;
-}
-
-function getCalendarClient() {
-  const decoded = Buffer.from(
-    requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON"),
-    "base64"
-  ).toString("utf-8");
-  const creds = JSON.parse(decoded);
-  const auth = new google.auth.JWT({
-    email: creds.client_email,
-    key: creds.private_key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/calendar"]
-  });
-  return google.calendar({ version: "v3", auth });
 }
 
 function isBookingOverlapError(err) {
@@ -137,7 +123,7 @@ export default async function handler(req, res) {
 
     if (booking.status === "confirmed" && booking.google_event_id) {
       try {
-        const calendar = getCalendarClient();
+        const calendar = getCalendarClient(CALENDAR_READWRITE);
         await calendar.events.patch({
           calendarId: requireEnv("GOOGLE_CALENDAR_ID").trim(),
           eventId: booking.google_event_id,

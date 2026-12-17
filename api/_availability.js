@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { google } from "googleapis";
+import { getCalendarClient, CALENDAR_READONLY } from "./_googleCalendar.js";
 
 function requireEnv(name) {
   const v = process.env[name];
@@ -19,15 +19,7 @@ export async function checkAvailability(startIso, endIso) {
   );
 
   const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
-  const saJson = requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON");
-  const decoded = Buffer.from(saJson, "base64").toString("utf-8");
-  const creds = JSON.parse(decoded);
-  const auth = new google.auth.JWT({
-    email: creds.client_email,
-    key: creds.private_key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/calendar.readonly"]
-  });
-  const calendar = google.calendar({ version: "v3", auth });
+  const calendar = getCalendarClient(CALENDAR_READONLY);
 
   const resp = await calendar.events.list({
     calendarId,

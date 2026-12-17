@@ -1,10 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
-import { google } from "googleapis";
 import getTravelMinutes from "../_routing/getTravelMinutes.js";
 import { getDateEligibility } from "../_availabilityOverrides.js";
 import { isSoloMode } from "../_staffingOverrides.js";
 import { computeSoloEffectiveDuration } from "../_soloModeDuration.js";
 import { ALLOWED_WEEKDAYS, getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeTier } from "../_businessRules.js";
+import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -32,17 +32,7 @@ async function fetchCalendarBlocks(dayDate, openUtcHour, closeUtcHour) {
   const dayEnd = addMinutes(dayStart, 1440);
 
   const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
-  const saJson = requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON");
-  const decoded = Buffer.from(saJson, "base64").toString("utf-8");
-  const creds = JSON.parse(decoded);
-
-  const auth = new google.auth.JWT({
-  email: creds.client_email,
-  key: creds.private_key.replace(/\\n/g, "\n"),
-  scopes: ["https://www.googleapis.com/auth/calendar.readonly"],
-});
-
-  const calendar = google.calendar({ version: "v3", auth });
+  const calendar = getCalendarClient(CALENDAR_READONLY);
 
   const resp = await calendar.events.list({
     calendarId,

@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { onBookingCancelled } from "../_subscriptions/cycleState.js";
-import { google } from "googleapis";
 import verifyAdmin from "../_verifyAdmin.js";
 import { ensureCancellationFollowUpTask, reconcileCustomerLifecycle } from "../_crmWorkflow.js";
+import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 
 function requireEnv(name) {
   const v = process.env[name];
@@ -13,17 +13,7 @@ function requireEnv(name) {
 async function deleteGoogleEvent(booking) {
   if (!booking.google_event_id) return;
 
-  const decoded = Buffer.from(
-    requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON"),
-    "base64"
-  ).toString("utf-8");
-  const creds = JSON.parse(decoded);
-  const auth = new google.auth.JWT({
-    email: creds.client_email,
-    key: creds.private_key.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/calendar"]
-  });
-  const calendar = google.calendar({ version: "v3", auth });
+  const calendar = getCalendarClient(CALENDAR_READWRITE);
 
   await calendar.events.delete({
     calendarId: requireEnv("GOOGLE_CALENDAR_ID").trim(),

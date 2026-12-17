@@ -1,6 +1,6 @@
 console.log("list-calendar-blocks: file loaded");
-import { google } from "googleapis";
 import { createClient } from "@supabase/supabase-js";
+import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
 
 
 /**
@@ -32,18 +32,7 @@ export default async function handler(req, res) {
     if (!timeMin || !timeMax) return res.status(400).json({ error: "timeMin and timeMax are required" });
 
     const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
-    const saJson = requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON");
-const decoded = Buffer.from(saJson, "base64").toString("utf-8");
-const creds = JSON.parse(decoded);
-
-
-    const auth = new google.auth.JWT({
-      email: creds.client_email,
-      key: creds.private_key,
-      scopes: ["https://www.googleapis.com/auth/calendar.readonly"],
-    });
-
-    const calendar = google.calendar({ version: "v3", auth });
+    const calendar = getCalendarClient(CALENDAR_READONLY);
     const supabase = createClient(
   requireEnv("SUPABASE_URL"),
   requireEnv("SUPABASE_SERVICE_ROLE_KEY")
