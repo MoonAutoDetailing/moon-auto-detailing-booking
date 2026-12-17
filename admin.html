@@ -239,84 +239,9 @@ border-radius: 8px;
     margin-top: 40px;
   }
 }
-     #viewButtons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 8px;
-  margin-top: 0;
-  margin-bottom: 0;
-}
 /* ===== TOP BAR ===== */
-#topBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-
-#viewButtons {
-  margin: 0;
-}
-
-.topBar-row1 {
-  display: flex;
-  align-items: center;
-}
-.topBar-primary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-#viewButtons .moon-tab {
-  padding: 8px 14px;
-  font-size: 14px;
-  min-height: 38px;
-}
 
 /* Menu button: hamburger icon, small utility trigger */
-.admin-menu-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 10px;
-  background: rgba(255,255,255,0.08);
-  color: white;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-.admin-menu-btn:hover {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.35);
-}
-.admin-menu-icon {
-  width: 18px;
-  height: 2px;
-  background: currentColor;
-  border-radius: 1px;
-  position: relative;
-  display: block;
-}
-.admin-menu-icon::before,
-.admin-menu-icon::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: currentColor;
-  border-radius: 1px;
-}
-.admin-menu-icon::before { top: -5px; }
-.admin-menu-icon::after { top: 5px; }
 
 /* Fixed top-right utility stack — legacy; header actions used instead */
 .admin-top-utility {
@@ -329,71 +254,6 @@ border-radius: 8px;
   position: relative;
 }
 
-.admin-menu-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  z-index: 120;
-}
-
-.admin-menu-backdrop:not([hidden]) {
-  display: block;
-}
-
-.admin-tools-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(280px, 86vw);
-  height: 100vh;
-  max-height: 100dvh;
-  z-index: 130;
-  display: flex;
-  flex-direction: column;
-  background: rgba(12, 20, 32, 0.98);
-  border-left: 1px solid rgba(127, 184, 230, 0.2);
-  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.45);
-  transform: translateX(105%);
-  transition: transform 0.2s ease;
-  pointer-events: none;
-}
-
-.admin-tools-drawer.open {
-  transform: translateX(0);
-  pointer-events: auto;
-}
-
-.admin-tools-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.admin-menu-close {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.admin-tools-drawer-body {
-  overflow-y: auto;
-  padding: 8px 10px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 .admin-menu-section-label {
   margin: 4px 2px 2px;
   font-size: 10px;
@@ -401,40 +261,6 @@ border-radius: 8px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.48);
-}
-
-.admin-tools-drawer-body .admin-menu-item {
-  display: block;
-  width: 100%;
-  min-height: 36px;
-  padding: 8px 10px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 13px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.admin-tools-drawer-body .admin-menu-item:hover {
-  background: rgba(127, 184, 230, 0.12);
-}
-
-#adminMenuDropdown {
-  display: block;
-  position: static;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-#adminMenuDropdown.open {
-  display: block;
 }
 
 .mobile-top-chip {
@@ -465,9 +291,6 @@ a.mobile-top-chip {
 }
 
 /* One nav model: History / Subscriptions / Discount Codes only in menu */
-#viewButtons button.admin-nav-secondary {
-  display: none;
-}
 
 /* Admin Portal Gateway */
 #adminGatewaySection {
@@ -1157,14 +980,6 @@ a.mobile-top-chip {
   body { padding: 10px; overflow-x: hidden; }
   #pageOverlay { padding: 0; }
   #bookingAdminSection.open { padding-top: 0; }
-  .booking-app-header {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-  }
   .app-header-brand .app-eyebrow {
     display: none;
   }
@@ -1188,49 +1003,8 @@ a.mobile-top-chip {
     width: auto;
     flex: 0 0 auto;
   }
-  #topBar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 0;
-    margin-bottom: 8px;
-    padding: 6px 8px;
-  }
-  #topBarRow1 {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .admin-menu-btn {
-    min-width: 36px;
-    min-height: 36px;
-    width: 36px;
-    height: 36px;
-  }
   .admin-gateway-grid { grid-template-columns: 1fr; }
   .admin-gateway-option { min-height: 150px; }
-  #topBarPrimary {
-    display: flex;
-    justify-content: flex-end;
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  #topBarPrimary #viewButtons {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 6px;
-  }
-  #topBarPrimary #viewButtons .moon-tab {
-    min-height: 34px;
-    padding: 5px 9px;
-    font-size: 11px;
-    flex-shrink: 0;
-  }
   .moon-tab { margin-bottom: 0; }
   .card { padding: 9px 10px; margin-top: 6px; }
   .card.expanded { padding: 10px 12px; }
@@ -1271,7 +1045,6 @@ a.mobile-top-chip {
     max-width: 280px;
     box-sizing: border-box;
   }
-  #viewButtons button.admin-nav-secondary { display: none; }
 }
 
 /* Availability calendar: today highlight (distinct from selected/open/blocked/solo) */
@@ -1432,14 +1205,6 @@ body {
 
 #bookingAdminSection.open {
   padding-top: 18px;
-}
-
-#topBar {
-  padding: 12px;
-  border: 1px solid rgba(127,184,230,0.18);
-  border-radius: 20px;
-  background: rgba(13,22,34,0.72);
-  box-shadow: 0 18px 50px rgba(0,0,0,0.28);
 }
 
 .admin-top-utility {
@@ -1608,10 +1373,6 @@ body {
   background: rgba(255, 255, 255, 0.08);
 }
 
-.booking-view-toolbar {
-  margin-bottom: 10px;
-}
-
 .card .booking-header {
   display: grid;
   gap: 4px;
@@ -1623,35 +1384,6 @@ body {
   --act-radius: 8px;
   --text-meta: rgba(255, 255, 255, 0.58);
   --sep: rgba(255, 255, 255, 0.08);
-}
-
-#viewButtons .moon-tab {
-  min-height: var(--act-h);
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.82);
-  box-shadow: none;
-  margin-right: 0;
-}
-
-#viewButtons .moon-tab.active,
-#viewButtons .moon-tab[data-view="pending"].active {
-  background: var(--moon-primary);
-  color: #07111d;
-  font-weight: 700;
-  box-shadow: none;
-}
-
-#viewButtons .moon-tab:hover {
-  background: rgba(127, 184, 230, 0.18);
-}
-
-#viewButtons .moon-tab.active:hover {
-  background: var(--moon-primary-dark);
-  color: #fff;
 }
 
 .secondary-btn,
@@ -1770,11 +1502,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.12);
-}
-
-#topBar {
-  padding: 8px 10px;
-  border-radius: 12px;
 }
 
 .app-header {
@@ -1916,12 +1643,6 @@ body {
   border-radius: 16px;
 }
 
-.booking-app-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
 @media (max-width: 640px) {
   .act-primary,
   .act-secondary,
@@ -2052,7 +1773,6 @@ body.ux #viewContainer {
   padding: 16px 16px calc(var(--ux-tabbar-h) + 24px + env(safe-area-inset-bottom));
   max-width: 1100px; margin: 0 auto; box-sizing: border-box;
 }
-body.ux #topBar, body.ux #adminToolsDrawer, body.ux #adminMenuBackdrop, body.ux .booking-app-header { display: none !important; }
 body.ux #pageOverlay { max-width: none; padding: 0; margin: 0; }
 body.ux .ux-layout > #viewContainer { width: 100%; }
 body.ux .ux-day, body.ux .ux-seg, body.ux .ux-stats, body.ux .ux-banner { max-width: 860px; margin-left: auto; margin-right: auto; }
@@ -2532,26 +2252,6 @@ style="
       </div>
     </header>
 
-    <div id="topBar" class="booking-view-toolbar">
-      <div id="topBarRow1" class="topBar-row1">
-        <button id="adminMenuBtn" type="button" class="admin-menu-btn" aria-label="Open tools menu">
-          <span class="admin-menu-icon" aria-hidden="true"></span>
-        </button>
-      </div>
-      <div id="topBarPrimary" class="topBar-primary">
-        <div id="viewButtons"></div>
-      </div>
-    </div>
-
-    <div id="adminMenuBackdrop" class="admin-menu-backdrop" hidden aria-hidden="true"></div>
-    <aside id="adminToolsDrawer" class="admin-tools-drawer" aria-hidden="true" aria-label="Admin tools">
-      <div class="admin-tools-drawer-head">
-        <strong>Tools &amp; Views</strong>
-        <button type="button" id="adminMenuCloseBtn" class="admin-menu-close" aria-label="Close menu">×</button>
-      </div>
-      <div id="adminMenuDropdown" class="admin-tools-drawer-body" role="menu"></div>
-    </aside>
-
     <div class="ux-layout">
       <nav id="uxSidebar" class="ux-sidebar" aria-label="Sections"></nav>
       <div id="viewContainer"></div>
@@ -2940,7 +2640,6 @@ async function logoutAndReloginToPortal() {
   currentView = null;
   refreshInFlight = false;
   viewContainer.innerHTML = "";
-  viewButtons.innerHTML = "";
 
   const input = document.getElementById("loginPassword");
   const err = document.getElementById("loginError");
@@ -3162,7 +2861,6 @@ const historyPageSize = 20;
 let filteredHistory = [];
 
 
-const viewButtons = document.getElementById("viewButtons");
 const viewContainer = document.getElementById("viewContainer");
      document.getElementById("refreshNow").onclick = async () => {
   if (!ADMIN_SESSION) return;
@@ -3512,44 +3210,6 @@ cachedViews.upcoming.push(b);
      bookings.forEach(b => knownBookingIds.add(b.id));
 }
 
-function renderSection(title, bookings, startCollapsed = false) {
-  const section = document.createElement("div");
-  section.className = "admin-section" + (startCollapsed ? " collapsed" : "");
-
-  const header = document.createElement("div");
-  header.className = "admin-section-header";
-  header.setAttribute("role", "button");
-  header.setAttribute("aria-expanded", startCollapsed ? "false" : "true");
-  header.innerHTML = `<span>${title} (${bookings.length})</span><span class="chevron" aria-hidden="true">▼</span>`;
-  header.onclick = () => {
-    section.classList.toggle("collapsed");
-    header.setAttribute("aria-expanded", section.classList.contains("collapsed") ? "false" : "true");
-  };
-  section.appendChild(header);
-
-  const body = document.createElement("div");
-  body.className = "admin-section-body";
-
-  const groups = {};
-  bookings.forEach(b => {
-    const dayKey = new Date(b.scheduled_start).toDateString();
-    if (!groups[dayKey]) groups[dayKey] = [];
-    groups[dayKey].push(b);
-  });
-
-  Object.entries(groups).forEach(([day, items]) => {
-    const dayGroup = document.createElement("div");
-    dayGroup.className = "day-group";
-    const dayHeader = document.createElement("h3");
-    dayHeader.textContent = formatDay(new Date(day));
-    dayGroup.appendChild(dayHeader);
-    items.forEach(b => dayGroup.appendChild(buildCard(b)));
-    body.appendChild(dayGroup);
-  });
-
-  section.appendChild(body);
-  viewContainer.appendChild(section);
-}
 
 function createAdminReschedulePanel(b, card) {
   const panel = document.createElement("div");
@@ -4176,25 +3836,6 @@ if (b.google_event_id) {
 }
 
 /* ===================== STATUS UPDATE ===================== */
-async function updateStatus(id, status, card) {
-if (status === "cancelled") {
-const res = await adminFetch("/api/admin-cancel-booking", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ bookingId: id })
-});
-const data = await res.json();
-if (!res.ok || !data.ok) {
-showAdminBanner(data.error || "Failed to cancel booking.", "error");
-return;
-}
-card.remove();
-return;
-}
-// Other status changes go through their dedicated admin endpoints
-// (confirm-booking, admin-deny-booking, admin-complete-booking, ...).
-showAdminBanner("Unsupported status change: " + status, "error");
-}
 // ===================== DASHBOARD RENDERING =====================
 
 // ===================== APP SHELL: navigation =====================
@@ -4343,7 +3984,6 @@ function renderDashboard() {
 }
 
 function renderButtons() {
-  viewButtons.innerHTML = "";
   // Bookings badge = everything waiting on a manager: requests to confirm + finished jobs not completed.
   const pendingCount = (cachedViews.pending || []).length + (cachedViews.overdue || []).length;
   const badge = (key) => key === "bookings" && pendingCount ? `<span class="ux-badge">${pendingCount}</span>` : "";
@@ -4484,27 +4124,7 @@ function renderBookingsView() {
   else renderBookingList(upcoming, "No upcoming confirmed jobs.");
 }
 
-function openAdminMenu() {
-  document.getElementById("adminToolsDrawer")?.classList.add("open");
-  const backdrop = document.getElementById("adminMenuBackdrop");
-  if (backdrop) {
-    backdrop.hidden = false;
-    backdrop.setAttribute("aria-hidden", "false");
-  }
-  document.getElementById("adminToolsDrawer")?.setAttribute("aria-hidden", "false");
-}
 
-function closeAdminMenu() {
-  document.getElementById("adminToolsDrawer")?.classList.remove("open");
-  const backdrop = document.getElementById("adminMenuBackdrop");
-  if (backdrop) {
-    backdrop.hidden = true;
-    backdrop.setAttribute("aria-hidden", "true");
-  }
-  document.getElementById("adminToolsDrawer")?.setAttribute("aria-hidden", "true");
-  const d = document.getElementById("adminMenuDropdown");
-  if (d) d.classList.remove("open");
-}
 
 // Start job on a booking card opens that job in the Me frame; its Back returns here.
 let meJobId = null;

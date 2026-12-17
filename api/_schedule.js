@@ -4,7 +4,6 @@
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)(:\d\d)?$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export function normTime(t) {
   if (t == null || t === "") return null;

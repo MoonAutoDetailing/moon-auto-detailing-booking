@@ -40,7 +40,6 @@ export default async function handler(req, res) {
       body,
       status: "pending",
       allowDiscount: true,
-      allowSubscription: false,
       allowAvailabilityOverride: false,
     });
     if (!result.ok) return res.status(result.statusCode).json({ error: result.body?.message || result.body?.error || "Booking failed", ...result.body });

@@ -87,7 +87,6 @@ export default async function handler(req, res) {
       },
       status: "pending",
       allowDiscount: false,
-      allowSubscription: false,
       allowAvailabilityOverride: manualTime,
       memberCycle: { subscription, cycle: activeCycle, price: next.price, actor: "admin", adminOverride: manualTime },
     });

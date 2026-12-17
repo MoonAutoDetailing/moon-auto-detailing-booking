@@ -143,7 +143,6 @@ export default async function handler(req, res) {
       body: bookingBody,
       status: "pending",
       allowDiscount: false,
-      allowSubscription: false,
       allowAvailabilityOverride: adminManualTime,
       adminPriceOverride: priceOverrideResult.override,
       allowInactiveAddOns: true,

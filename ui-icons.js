@@ -28,7 +28,6 @@ const P = {
   camera: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5"/>',
   logout: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
-  external: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   chevronRight: '<path d="M9 5l7 7-7 7"/>',
   chevronLeft: '<path d="M15 5l-7 7 7 7"/>',
   chevronDown: '<path d="M5 9l7 7 7-7"/>',
@@ -41,9 +40,6 @@ const P = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   home: '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/>',
-  smartphone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/>',
-  inbox: '<path d="M3.5 13.5L6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5H9l1 2h4l1-2h5.5"/>',
-  wallet: '<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6H19v3"/><path d="M4 7.5V18a1.5 1.5 0 0 0 1.5 1.5H20V9H5.5A1.5 1.5 0 0 1 4 7.5z"/><circle cx="16" cy="14.25" r="1"/>',
 };
 
 export function icon(name, size = 18, extraClass = "") {

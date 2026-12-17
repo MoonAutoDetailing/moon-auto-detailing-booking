@@ -128,7 +128,6 @@ export async function createBookingCore({
   body,
   status = "pending",
   allowDiscount = true,
-  allowSubscription = true,
   allowAvailabilityOverride = false,
   adminPriceOverride = null,
   // Admin may add an add-on that is switched off and book without the customer's photos.

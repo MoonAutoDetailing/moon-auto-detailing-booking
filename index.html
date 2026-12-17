@@ -1925,12 +1925,12 @@ body.help-modal-open {
     </section>
 
     <script>
-      // Season switch for the booking page. Reschedule links and maintenance members
-      // (portal link with member_token) still reach the booking form while closed.
+      // Season switch for the booking page. Reschedule links still reach the booking form
+      // while closed. Maintenance members book through member-booking.html.
       window.MAD_SEASON_CLOSED = true;
       (function () {
         var params = new URLSearchParams(window.location.search);
-        var offSeasonView = window.MAD_SEASON_CLOSED && !params.get("reschedule_token") && !params.get("member_token");
+        var offSeasonView = window.MAD_SEASON_CLOSED && !params.get("reschedule_token");
         window.MAD_OFF_SEASON_VIEW = offSeasonView;
         if (!offSeasonView) return;
 
@@ -2355,23 +2355,19 @@ const urlParams = new URLSearchParams(window.location.search);
 const RESCHEDULE_TOKEN = urlParams.get("reschedule_token");
 const RESCHEDULE_MODE = Boolean(RESCHEDULE_TOKEN);
 
-// Subscription mode (Phase 2): subscription=1, frequency, plan_variant_id
+// Subscription mode (Phase 2): subscription=1, frequency, category
 const SUBSCRIPTION_MODE = urlParams.get("subscription") === "1";
 const SUBSCRIPTION_FREQUENCY = urlParams.get("frequency") || null;
-const SUBSCRIPTION_PLAN_VARIANT_ID = urlParams.get("plan_variant_id") || null;
 const SUBSCRIPTION_CATEGORY = urlParams.get("category") || null;
 
-// Off-season: maintenance members arrive from their portal with member_token (see the
-// MAD_SEASON_CLOSED script above the booking starter).
-const MEMBER_TOKEN = urlParams.get("member_token") || null;
+// Off-season: set by the MAD_SEASON_CLOSED script above the booking starter.
 const OFF_SEASON_VIEW = window.MAD_OFF_SEASON_VIEW === true;
 
-                                                                                                    //DEBUG SWITCH!!                                                                           
 
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
     import { createAddOnPicker } from "/booking-add-ons.js";
     import { QUOTE_SERVICE_CATEGORY, serviceTakesAddOns } from "/lib/addOns.js";
-    const DEBUG = true;   //SWITCH HERE
+    const DEBUG = false; // true shows the debug log panel and console output
 
     // =========================
     // CONFIG (REPLACE)
@@ -2467,7 +2463,7 @@ let RESCHEDULE_ADD_ON_MINUTES = 0;
 // =========================
 // Customers pick add-ons on new bookings only: not on reschedules, maintenance sign-ups or
 // member bookings.
-const ADD_ONS_ENABLED = !RESCHEDULE_MODE && !SUBSCRIPTION_MODE && !MEMBER_TOKEN;
+const ADD_ONS_ENABLED = !RESCHEDULE_MODE && !SUBSCRIPTION_MODE;
 let addOnPicker = null;
 let lastAddOnMinutes = 0;
 
@@ -2493,7 +2489,6 @@ let selectedStartISO = null;
     let lastValidServiceAddress = ""; // stored when we set address from place_changed; used to detect manual edit
     let lastFocusedHelpButton = null;
 
-                                                                            //SWITCH CHANGES THIS DEBUG
     function log(message, obj) {
   if (!DEBUG) return;
 
@@ -2506,22 +2501,6 @@ let selectedStartISO = null;
   elLog.textContent = (elLog.textContent || "") + line;
 }
 
-    function selfTestTimeSlots() {
-  if (!DEBUG) return;
-
-  const today = new Date();
-  today.setHours(0,0,0,0);
-
-  const slots = generateSlotsForDay(today);
-  log("Self-test: first/last slot", {
-    first: slots[0] ? slots[0].toString() : null,
-    last: slots[slots.length - 1] ? slots[slots.length - 1].toString() : null,
-    count: slots.length
-  });
-
-  // Expect count = 60 for 8:00–18:00 in 10-min slots
-// (10 hours * 6 slots per hour = 60)
-}
 
 
     function setStatus(type, text) {
@@ -2945,32 +2924,8 @@ let selectedStartISO = null;
       return v;
     }
 
-    function parseLocalDateTimeToISO(dtLocal) {
-      // dtLocal is "YYYY-MM-DDTHH:MM"
-      // Interpret as local time, convert to ISO string with timezone.
-      const d = new Date(dtLocal);
-      if (Number.isNaN(d.getTime())) throw new Error("Invalid date/time value");
-      return d.toISOString();
-    }
 // === ADD THESE TWO FUNCTIONS RIGHT HERE (step 1) ===
-function parseDateTimeLocalToDate(dtLocal) {
-  // dtLocal is "YYYY-MM-DDTHH:MM" from <input type="datetime-local">
-  const [datePart, timePart] = dtLocal.split("T");
-  const [y, m, d] = datePart.split("-").map(Number);
-  const [hh, mm] = timePart.split(":").map(Number);
-  // Create a LOCAL Date (no UTC conversion)
-  return new Date(y, m - 1, d, hh, mm, 0, 0);
-}
 
-function formatDateToDateTimeLocal(d) {
-  const pad = (n) => String(n).padStart(2, "0");
-  const yyyy = d.getFullYear();
-  const mm = pad(d.getMonth() + 1);
-  const dd = pad(d.getDate());
-  const hh = pad(d.getHours());
-  const min = pad(d.getMinutes());
-  return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
-}
 
     // =========================
 // 15-MIN INTERNAL TIME HELPERS (PHASE 1)
@@ -2978,42 +2933,13 @@ function formatDateToDateTimeLocal(d) {
 // =========================
 
 // Return a new Date that is rounded UP to the next 15-minute boundary
-function roundUpToSlot(date, slotMinutes = SLOT_MINUTES) {
-  const d = new Date(date);
-  const ms = d.getTime();
-  const slotMs = slotMinutes * 60_000;
-  const rounded = Math.ceil(ms / slotMs) * slotMs;
-  return new Date(rounded);
-}
 
 // Add minutes to a Date (returns new Date)
-function addMinutes(date, minutes) {
-  return new Date(date.getTime() + minutes * 60_000);
-}
 
 // Generate all slot start times (15-min) for a given day within business hours
 // Returns array of Date objects: [08:00, 08:15, ... , 17:45]
-function generateSlotsForDay(dayDate, openHour = BUSINESS_RULES.openHour, closeHour = BUSINESS_RULES.closeHour, slotMinutes = SLOT_MINUTES) {
-  const day = new Date(dayDate);
-  day.setHours(0, 0, 0, 0);
-
-  const start = new Date(day);
-  start.setHours(openHour, 0, 0, 0);
-
-  const end = new Date(day);
-  end.setHours(closeHour, 0, 0, 0);
-
-  const slots = [];
-  for (let t = new Date(start); t < end; t = addMinutes(t, slotMinutes)) {
-    slots.push(new Date(t));
-  }
-  return slots;
-}
 
 // Utility: overlap check (half-open interval logic)
-function intervalsOverlap(aStart, aEnd, bStart, bEnd) {
-  return aStart < bEnd && aEnd > bStart;
-}
     
 // Expand a booking block
 function expandBookingBlock(block) {
@@ -3039,309 +2965,28 @@ function setRedBlockRadii(el, { roundTop, roundBottom }) {
 // PHASE 3 VALID START TIMES (INTERNAL)
 // =========================
 
-function isAllowedWeekday(date) {
-  return BUSINESS_RULES.allowedWeekdays.includes(date.getDay());
-}
 
-function getBusinessCloseDate(dayDate) {
-  const d = new Date(dayDate);
-  d.setHours(BUSINESS_RULES.closeHour, 0, 0, 0);
-  return d;
-}
 
 // Returns array of Date start times that are internally valid (15-min aligned)
-function getValidStartTimesForDay(dayDate, serviceDurationMinutes, expandedBlocks) {
-  if (!Number.isFinite(serviceDurationMinutes) || serviceDurationMinutes <= 0) return [];
-
-  // No weekday gate — backend availability overrides are source of truth for which days are open
-  const daySlots = generateSlotsForDay(dayDate);
-  const businessClose = getBusinessCloseDate(dayDate);
-  const valid = [];
-
-  for (const start of daySlots) {
-    const now = new Date();
-
-if (start < now) continue;
-
-    const end = addMinutes(start, serviceDurationMinutes);
-
-// Service must finish before close (travel handled later by server)
-if (end > businessClose) continue;
-
-// Overlap check against real service time only
-const conflicts = expandedBlocks.some(b =>
-  intervalsOverlap(start, end, b.start, b.end)
-);
-
-if (conflicts) continue;
-
-    valid.push(start);
-  }
-
-  return valid;
-}
 
 // DEV-ONLY SELF TEST
-function selfTestValidStarts(dayDate, serviceDurationMinutes, expandedBlocks) {
-  if (!DEBUG) return;
-
-  const valid = getValidStartTimesForDay(
-    dayDate,
-    serviceDurationMinutes,
-    expandedBlocks
-  );
-
-  console.log("Valid start times (preview)", {
-    day: dayDate.toDateString(),
-    duration_minutes: serviceDurationMinutes,
-    count: valid.length,
-    first10: valid.slice(0, 10).map(d =>
-      d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
-    )
-  });
-}
 
    // =========================
 // PHASE 4: EXPOSED (CUSTOMER-SAFE) START TIMES
 // =========================
 
-    function getOpenDayAnchors(dayDate, serviceDurationMinutes) {
-  const anchors = [];
 
-  const base = new Date(dayDate);
-  base.setHours(BUSINESS_RULES.openHour, 0, 0, 0);
 
-  const increments = [0, 150, 300, 450]; // 2.5 hour spacing
-
-  const businessClose = getBusinessCloseDate(dayDate);
-
-  for (const offset of increments) {
-    const start = addMinutes(base, offset);
-
-    const serviceEnd = addMinutes(start, serviceDurationMinutes);
-
-    // Service must finish by 6pm (travel can exceed)
-    if (serviceEnd <= businessClose) {
-      anchors.push(start);
-    }
-  }
-
-  return anchors;
-}
-
-function isOnHour(date) {
-  return date.getMinutes() === 0;
-}
-
-function getExposedStartTimesForDay(dayDate, serviceDurationMinutes, expandedBlocks) {
-  const valid = getValidStartTimesForDay(dayDate, serviceDurationMinutes, expandedBlocks);
-  if (!valid.length) return [];
-  // =========================
-// OPEN DAY RULE (per-day)
-// =========================
-const hasBlockOnThisDay = expandedBlocks.some(b => {
-  const blockDay = new Date(b.start);
-  return blockDay.toDateString() === dayDate.toDateString();
-});
-
-if (!hasBlockOnThisDay) {
-  return getOpenDayAnchors(dayDate, serviceDurationMinutes);
-}
-  return runExposureLogic(valid, dayDate, serviceDurationMinutes, expandedBlocks);
-}
 
  // =========================
 // SERVER EXPOSURE PIPELINE
 // =========================
 
-function runExposureLogic(validTimes, dayDate, serviceDurationMinutes, expandedBlocks) {
-  if (!validTimes.length) return [];
 
-  const hasBlockOnThisDay = expandedBlocks.some(b => {
-    const blockDay = new Date(b.start);
-    return blockDay.toDateString() === dayDate.toDateString();
-  });
-
-  if (!hasBlockOnThisDay) {
-    return getOpenDayAnchors(dayDate, serviceDurationMinutes);
-  }
-
-  const gaps = [];
-  let currentGap = [validTimes[0]];
-
-  for (let i = 1; i < validTimes.length; i++) {
-    const prev = validTimes[i - 1];
-    const curr = validTimes[i];
-    const diffMinutes = (curr - prev) / 60000;
-
-    if (diffMinutes === SLOT_MINUTES) currentGap.push(curr);
-    else {
-      gaps.push(currentGap);
-      currentGap = [curr];
-    }
-  }
-  gaps.push(currentGap);
-
-  const exposed = [];
-  const businessClose = getBusinessCloseDate(dayDate);
-
-  for (const gap of gaps) {
-    const gapStart = gap[0];
-    let gapEnd = businessClose;
-
-    for (const b of expandedBlocks) {
-      if (b.start > gapStart && b.start < gapEnd) {
-        gapEnd = b.start;
-      }
-    }
-
-    exposed.push(gapStart);
-
-    const gapLengthMinutes = (gapEnd - gapStart) / 60000;
-
-    if (gapLengthMinutes > 240 && gap.length > 1) {
-      const midpoint = gapStart.getTime() + (gapLengthMinutes / 2) * 60000;
-
-      let closest = null;
-      let smallestDiff = Infinity;
-
-      for (const t of gap) {
-        const diff = Math.abs(t.getTime() - midpoint);
-        if (diff < smallestDiff) {
-          smallestDiff = diff;
-          closest = t;
-        }
-      }
-
-      if (closest && closest.getTime() !== gapStart.getTime()) {
-        exposed.push(closest);
-      }
-    }
-  }
-
-  return exposed;
-}
-
-function selfTestExposedStarts(dayDate, serviceDurationMinutes, expandedBlocks) {
-  if (!DEBUG) return;
-
-  const exposed = getExposedStartTimesForDay(
-    dayDate,
-    serviceDurationMinutes,
-    expandedBlocks
-  );
-
-  console.log("Exposed start times (customer-safe)", {
-    day: dayDate.toDateString(),
-    duration_minutes: serviceDurationMinutes,
-    count: exposed.length,
-    times: exposed.map(d =>
-      d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
-    )
-  });
-}
     // =========================
 // PHASE 4.5 — FRAGMENT FILTER
 // =========================
-function passesFragmentFilter(start, serviceDurationMinutes, expandedBlocks, dayDate) {
-
-  const businessOpen = new Date(dayDate);
-  businessOpen.setHours(BUSINESS_RULES.openHour, 0, 0, 0);
-
-  const serviceClose = new Date(dayDate);
-  serviceClose.setHours(BUSINESS_RULES.closeHour, 0, 0, 0);
-
-  const serviceEnd = addMinutes(start, serviceDurationMinutes);
-
-  // HARD RULE: service must finish by close (6 PM)
-  if (serviceEnd > serviceClose) {
-    return false;
-  }
-
-  // ---- FIND PREVIOUS BOUNDARY ----
-  let previousBoundary = businessOpen;
-
-  for (const b of expandedBlocks) {
-    if (b.end <= start && b.end > previousBoundary) {
-      previousBoundary = b.end;
-    }
-  }
-
-  // ---- FIND NEXT BOUNDARY ----
-  let nextBoundary = serviceClose;
-
-  for (const b of expandedBlocks) {
-    if (b.start >= start && b.start < nextBoundary) {
-      nextBoundary = b.start;
-    }
-  }
-
-  const gapBefore = (start - previousBoundary) / 60000;
-const gapAfter = (nextBoundary - serviceEnd) / 60000;
-
-  const isStartOfDay = previousBoundary.getTime() === businessOpen.getTime();
-
-if (!isStartOfDay && gapBefore > 0 && gapBefore < MIN_BOOKABLE_GAP_MINUTES) {
-  return false;
-}
-
-  const isEndOfDay = nextBoundary.getTime() === serviceClose.getTime();
-
-if (!isEndOfDay && gapAfter > 0 && gapAfter < MIN_BOOKABLE_GAP_MINUTES) {
-  return false;
-}
-
-  return true;
-}
     
-function passesFragmentRuleTravelAware(
-  start,
-  serviceDurationMinutes,
-  prev,
-  next,
-  candidateAddress,
-  travelGraph,
-  dayDate,
-  openUtcHour,
-  closeUtcHour
-) {
-  const businessOpen = new Date(dayDate);
-  businessOpen.setUTCHours(openUtcHour, 0, 0, 0);
-
-  const businessClose = new Date(dayDate);
-  businessClose.setUTCHours(closeUtcHour, 0, 0, 0);
-
-  const serviceEnd = addMinutes(start, serviceDurationMinutes);
-  if (serviceEnd > businessClose) return false;
-
-  // Adjust boundaries to include travel buffer
-  let previousBoundary = businessOpen;
-  if (prev) {
-    const prevEnd = new Date(prev.scheduled_end);
-    const minsFromPrev =
-      travelGraph.get(pairKey(prev.service_address, candidateAddress)) ?? 0;
-    previousBoundary = addMinutes(prevEnd, minsFromPrev);
-  }
-
-  let nextBoundary = businessClose;
-  if (next) {
-    const nextStart = new Date(next.scheduled_start);
-    const minsToNext =
-      travelGraph.get(pairKey(candidateAddress, next.service_address)) ?? 0;
-    nextBoundary = addMinutes(nextStart, -minsToNext);
-  }
-
-  const gapBefore = (start - previousBoundary) / 60000;
-  const gapAfter = (nextBoundary - serviceEnd) / 60000;
-
-  const isStartOfDay = previousBoundary.getTime() === businessOpen.getTime();
-  if (!isStartOfDay && gapBefore > 0 && gapBefore < MIN_BOOKABLE_GAP_MINUTES) return false;
-
-  const isEndOfDay = nextBoundary.getTime() === businessClose.getTime();
-  if (!isEndOfDay && gapAfter > 0 && gapAfter < MIN_BOOKABLE_GAP_MINUTES) return false;
-
-  return true;
-}
 
 // =========================
 // BUSINESS HOURS VALIDATION
@@ -3410,17 +3055,6 @@ function isBookingWithinBusinessRules(startLocal, endLocal) {
 
 
 // 👇 ADD THIS FUNCTION DIRECTLY HERE
-function computeScheduledEnd(startLocal, durationMinutes) {
-  const startDate = new Date(startLocal);
-  if (Number.isNaN(startDate.getTime())) {
-    throw new Error("Invalid scheduled start time");
-  }
-
-  const endDate = new Date(startDate.getTime() + durationMinutes * 60 * 1000);
-
-  const pad = n => String(n).padStart(2, "0");
-  return `${endDate.getFullYear()}-${pad(endDate.getMonth() + 1)}-${pad(endDate.getDate())}T${pad(endDate.getHours())}:${pad(endDate.getMinutes())}`;
-}
 
   
     function resetServiceDropdown(msg) {
@@ -3811,20 +3445,6 @@ elStart.value = "";
     }
 
     // Core booking flow (no read-after-write after inserts)
-async function hasBookingConflict(requestedStartISO, requestedEndISO) {
-  const { count, error } = await supabase
-  .from("booking_time_windows")
-  .select("scheduled_start", { count: "exact", head: true })
-  .lt("scheduled_start", requestedEndISO)
-  .gt("scheduled_end", requestedStartISO);
-
-  if (error) {
-    log("Conflict check failed", error);
-    throw new Error("Unable to verify availability. Please try again.");
-  }
-
-  return count > 0;
-}
 
     // =========================
 // LOAD BOOKING FOR RESCHEDULE
@@ -3888,7 +3508,7 @@ try {
   service: variant.service
 };
 
-  console.log("Reschedule variant loaded:", selectedVariant);
+  log("Reschedule variant loaded:", selectedVariant);
 
 } catch (err) {
   console.error(err);
@@ -4384,8 +4004,7 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           service_variant_id: draft.service_variant_id,
           subscription_mode: SUBSCRIPTION_MODE,
           subscription_category: SUBSCRIPTION_CATEGORY,
-          subscription_frequency: SUBSCRIPTION_FREQUENCY,
-          member_token: MEMBER_TOKEN
+          subscription_frequency: SUBSCRIPTION_FREQUENCY
         };
         if (draft.discount_code != null && draft.discount_code !== "") {
           createBody.discount_code = draft.discount_code;
@@ -4431,8 +4050,7 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           throw new Error("Booking creation failed. Please try again.");
         }
 
-        // Members already have a subscription; only new enrollments create one.
-        if (SUBSCRIPTION_MODE && SUBSCRIPTION_FREQUENCY && !MEMBER_TOKEN) {
+        if (SUBSCRIPTION_MODE && SUBSCRIPTION_FREQUENCY) {
           const subRes = await fetch("/api/create-subscription", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -4726,7 +4344,7 @@ function scheduleCalendarReload() {
 async function loadCalendar() {
   const requestVersion = ++availabilityRequestVersion;
   calendarLoading = true;
-  console.log("loadCalendar started");
+  log("loadCalendar started");
 
   try {
     const hourlyCal = document.getElementById("hourlyCal");
@@ -4882,13 +4500,13 @@ if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
 }
 
 const variantParam = variantId ? `&service_variant_id=${encodeURIComponent(variantId)}` : "";
-console.log("Availability request params", {
+log("Availability request params", {
   day: dayParam,
   duration_minutes: durationMinutes,
   service_address: serviceAddress,
   service_variant_id: variantId || "(none)"
 });
-console.log("Sending service address:", serviceAddress);
+log("Sending service address:", { serviceAddress });
 
 const resp = await fetch(
   `/api/get-availability?day=${dayParam}&duration_minutes=${durationMinutes}&add_on_minutes=${addOnMinutes()}&service_address=${encodeURIComponent(serviceAddress)}${variantParam}`
@@ -4897,7 +4515,7 @@ const data = await resp.json();
 
     // 🚨 CRITICAL: ignore stale responses
 if (requestVersion !== availabilityRequestVersion) {
-  console.log("Ignoring stale availability response", {
+  log("Ignoring stale availability response", {
     dayParam,
     requestVersion,
     availabilityRequestVersion
@@ -4920,7 +4538,7 @@ exposedByDay[dayKey] = (data.slots || []).map(s => new Date(s).getTime());
     
     // 🚨 FINAL STALE GUARD — stop outdated calendar render
 if (requestVersion !== availabilityRequestVersion) {
-  console.log("Ignoring stale availability render", {
+  log("Ignoring stale availability render", {
     requestVersion,
     availabilityRequestVersion
   });
@@ -5167,16 +4785,6 @@ document.getElementById("calToday").onclick = () => {
   loadCalendar();
 };
     //Epand blocks helper function
-  function selfTestExpandedBlocks(blocks) {
-  if (!DEBUG) return;
-
-  blocks.forEach((b, i) => {
-    log(`Expanded block ${i}`, {
-      start: b.start.toString(),
-      end: b.end.toString()
-    });
-  });
-}
 
 // =========================
 // CALENDAR TOGGLE (UI ONLY)
@@ -5218,8 +4826,6 @@ async function bootApp() {
     } else {
       await loadCalendar();
     }
-
-    selfTestTimeSlots();
 
     // Wait for Google Places to load
     function waitForGooglePlaces() {

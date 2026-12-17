@@ -1,5 +1,5 @@
-// Off-season switch. While closed, only active maintenance members (identified by
-// their subscription portal token) can create bookings; everyone else joins the waitlist.
+// Off-season switch. While closed, the public booking endpoint refuses new bookings and the
+// booking page shows the waitlist. Maintenance members book through create-member-booking.
 // To reopen in the spring: set SEASON_CLOSED_DEFAULT to false, or set the Vercel env var
 // BOOKING_SEASON_CLOSED=false (env var wins when present).
 const SEASON_CLOSED_DEFAULT = true;
@@ -12,25 +12,4 @@ export function isSeasonClosed() {
   if (env === "false") return false;
   if (env === "true") return true;
   return SEASON_CLOSED_DEFAULT;
-}
-
-/**
- * True when memberToken (the token on the member's subscription portal link) belongs to an
- * active subscription. Mirrors the lookup in _subscriptions/resolveSubscriptionByToken.js.
- */
-export async function isActiveMemberToken(supabase, memberToken) {
-  if (!memberToken || typeof memberToken !== "string") return false;
-  const { data: booking, error: bookingErr } = await supabase
-    .from("bookings")
-    .select("id")
-    .eq("manage_token", memberToken)
-    .maybeSingle();
-  if (bookingErr || !booking) return false;
-  const { data: subscription, error: subErr } = await supabase
-    .from("subscriptions")
-    .select("id, status")
-    .eq("activation_booking_id", booking.id)
-    .maybeSingle();
-  if (subErr || !subscription) return false;
-  return subscription.status === "active";
 }

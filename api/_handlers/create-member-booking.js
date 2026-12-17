@@ -73,7 +73,6 @@ export default async function handler(req, res) {
       },
       status: "pending",
       allowDiscount: false,
-      allowSubscription: false,
       memberCycle: { subscription, cycle: activeCycle, price: next.price, actor: "customer" }
     });
     if (!result.ok) return res.status(result.statusCode).json(result.body);

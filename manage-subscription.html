@@ -676,17 +676,7 @@
         return '$' + n.toFixed(2);
       }
 
-      function formatDate(str) {
-        if (!str) return '—';
-        const d = new Date(str + 'T12:00:00');
-        return Number.isNaN(d.getTime()) ? str : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-      }
 
-      function formatDateTime(iso) {
-        if (!iso) return '—';
-        const d = new Date(iso);
-        return Number.isNaN(d.getTime()) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-      }
 
       function getStoredDark() {
         try {

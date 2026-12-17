@@ -87,14 +87,6 @@ export function addMonthsClamped(dateStr, n) {
   return formatLocalDate({ year, month, day: Math.min(p.day, lastDay) });
 }
 
-/**
- * Add one cadence step to a date. biweekly = +14 days, monthly = +1 month, quarterly = +3 months
- * (month steps are clamped to month end).
- */
-export function addCadence(dateStr, cadence) {
-  return cadenceDate(dateStr, cadence, 1);
-}
-
 /** Anchor + `steps` cadence periods, computed from the anchor (never chained, so no drift). */
 export function cadenceDate(anchorDateStr, cadence, steps) {
   if (!parseLocalDate(anchorDateStr)) return null;
@@ -204,21 +196,6 @@ export function getEffectiveWindowEnd(cycle) {
     return cycle.pushback_end_date;
   }
   return cycle.window_end_date || null;
-}
-
-export function isCycleUnresolved(cycle) {
-  return cycle && (cycle.status === "open" || cycle.status === "booked");
-}
-
-export function isCycleResolved(cycle) {
-  return cycle && (cycle.status === "completed" || cycle.status === "missed" || cycle.status === "void");
-}
-
-/**
- * Whether to apply discount reset: subscription has discount_reset_required and cycle is completing.
- */
-export function shouldApplyDiscountReset(subscription) {
-  return subscription && subscription.discount_reset_required === true;
 }
 
 export { PUSHBACK_BUSINESS_DAYS };
