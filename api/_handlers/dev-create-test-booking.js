@@ -3,7 +3,9 @@ import { getServiceClient } from "../_supabase.js";
 import verifyAdmin from "../_verifyAdmin.js";
 
 export default async function handler(req, res) {
-  if (process.env.VERCEL_ENV === "production") {
+  // Off unless Vercel says this is a preview or local dev. A missing VERCEL_ENV (seen on
+  // production) counts as off, so the helper can never run against live data.
+  if (!["preview", "development"].includes(process.env.VERCEL_ENV)) {
     return res.status(404).json({ error: "Not found" });
   }
   // Test-data helper for previews: an owner or manager must be signed in.

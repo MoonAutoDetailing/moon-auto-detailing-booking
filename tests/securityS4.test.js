@@ -183,6 +183,9 @@ test("dev-create-test-booking needs a signed-in owner or manager", async () => {
     process.env.VERCEL_ENV = "production";
     const prod = await call(devCreate, {});
     assert.equal(prod.statusCode, 404);
+    delete process.env.VERCEL_ENV; // what production actually reports
+    const unset = await call(devCreate, {});
+    assert.equal(unset.statusCode, 404);
   } finally {
     if (prev === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = prev;
   }
