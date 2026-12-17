@@ -1,8 +1,7 @@
 import verifyAdmin from "../_verifyAdmin.js";
 import { createClient } from "@supabase/supabase-js";
 import { getOverridesForRange } from "../_availabilityOverrides.js";
-
-const BUSINESS_RULES = { allowedWeekdays: [1, 2, 3, 4, 5] };
+import { ALLOWED_WEEKDAYS } from "../_businessRules.js";
 
 function firstDayOfMonth(y, m) {
   return `${y}-${String(m).padStart(2, "0")}-01`;
@@ -67,7 +66,7 @@ export default async function handler(req, res) {
       bookingCountByDate,
       startDate,
       endDate,
-      allowedWeekdays: BUSINESS_RULES.allowedWeekdays,
+      allowedWeekdays: ALLOWED_WEEKDAYS,
     });
   } catch (err) {
     console.error("admin-availability-list", err);

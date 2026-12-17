@@ -12,9 +12,10 @@
 
 import { availabilityOn, addDays, datesFrom, weekdayOf } from "./_schedule.js";
 import { nyDayRange } from "./_jobs.js";
+import { ALLOWED_WEEKDAYS } from "./_businessRules.js";
 
-// Mirrors BUSINESS_RULES.allowedWeekdays in get-availability.js (Mon–Fri).
-export const OPEN_WEEKDAYS = [1, 2, 3, 4, 5];
+// Open weekdays (Mon–Fri), from the shared business rules.
+export const OPEN_WEEKDAYS = ALLOWED_WEEKDAYS;
 export const SYNC_DAYS = 60;
 
 const nyDate = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/New_York" });

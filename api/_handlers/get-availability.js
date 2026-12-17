@@ -4,6 +4,7 @@ import getTravelMinutes from "../_routing/getTravelMinutes.js";
 import { getDateEligibility } from "../_availabilityOverrides.js";
 import { isSoloMode } from "../_staffingOverrides.js";
 import { computeSoloEffectiveDuration } from "../_soloModeDuration.js";
+import { ALLOWED_WEEKDAYS, getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeTier } from "../_businessRules.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -13,66 +14,10 @@ const supabase = createClient(
 const SLOT_MINUTES = 10;
 const MIN_BOOKABLE_GAP_MINUTES = 120;
 
-const BUSINESS_RULES = {
-  openHour: 8,
-  closeHour: 18,
-  allowedWeekdays: [1,2,3,4,5]
-};
 
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
 if (!BASE_ADDRESS) {
   throw new Error("Missing BASE_ADDRESS env variable");
-}
-
-const BUSINESS_TZ = "America/New_York";
-
-function tzOffsetMinutes(date, timeZone) {
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  });
-
-  const parts = dtf.formatToParts(date);
-  const map = {};
-  for (const p of parts) map[p.type] = p.value;
-
-  const asUTC = Date.UTC(
-    Number(map.year),
-    Number(map.month) - 1,
-    Number(map.day),
-    Number(map.hour),
-    Number(map.minute),
-    Number(map.second)
-  );
-
-  return (asUTC - date.getTime()) / 60000;
-}
-
-function getOffsetHoursForDay(dayStr) {
-  // use noon UTC to avoid edge cases
-  const probe = new Date(`${dayStr}T12:00:00Z`);
-  const offMin = tzOffsetMinutes(probe, BUSINESS_TZ); // e.g. -300 in winter
-  return -offMin / 60; // e.g. 5
-}
-
-function getDayStartUtcForBusinessTZ(dayStr) {
-  const offH = getOffsetHoursForDay(dayStr);
-  return new Date(Date.parse(`${dayStr}T00:00:00Z`) + offH * 3600000);
-}
-
-function getBusinessUtcHours(dayStr) {
-  const offH = getOffsetHoursForDay(dayStr);
-  return {
-    openUtcHour: BUSINESS_RULES.openHour + offH,
-    closeUtcHour: BUSINESS_RULES.closeHour + offH,
-    offsetHours: offH
-  };
 }
 
 
@@ -387,16 +332,6 @@ function pairKey(originAddress, destAddress) {
   return `${o}||${d}`;
 }
 
-function feeFromMinutes(minutes) {
-  const m = Number(minutes);
-  if (!Number.isFinite(m)) return { fee: 0, warning: false, tierLabel: "unknown", allowed: false };
-  if (m <= 30) return { fee: 0, warning: false, tierLabel: "0-30", allowed: true };
-  if (m <= 40) return { fee: 30, warning: false, tierLabel: "31-40", allowed: true };
-  if (m <= 50) return { fee: 40, warning: false, tierLabel: "41-50", allowed: true };
-  if (m <= 60) return { fee: 50, warning: true, tierLabel: "51-60", allowed: true };
-  return { fee: 50, warning: true, tierLabel: "61+", allowed: false };
-}
-
 async function precomputeTravelGraph(bookings, candidateAddress, memoryCache) {
   bookings.sort(
   (a, b) => new Date(a.scheduled_start) - new Date(b.scheduled_start)
@@ -552,7 +487,7 @@ const candidateAddress =
     const { openUtcHour, closeUtcHour } = getBusinessUtcHours(day);
     const dayDate = getDayStartUtcForBusinessTZ(day); // NY midnight expressed as a UTC Date
 
-    const { allowed: dateAllowed, timeRangeFilter } = await getDateEligibility(day, BUSINESS_RULES.allowedWeekdays);
+    const { allowed: dateAllowed, timeRangeFilter } = await getDateEligibility(day, ALLOWED_WEEKDAYS);
     if (!dateAllowed) {
       return res.json({ slots: [] });
     }
@@ -717,7 +652,7 @@ const expandedBlocks = normalizeBlocksToBusinessHours(dayDate, expandedBlocksRaw
         hadRoutingGap = true;
         return false;
       }
-      const tier = feeFromMinutes(minutes);
+      const tier = travelFeeTier(minutes);
       if (!tier.allowed) return false;
       metaMap.set(start.toISOString(), {
         travel_minutes: minutes,

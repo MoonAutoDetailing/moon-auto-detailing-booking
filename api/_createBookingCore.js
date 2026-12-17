@@ -9,10 +9,9 @@ import { applyDiscountToPricing } from "../lib/discount.js";
 import { isSoloMode } from "./_staffingOverrides.js";
 import { computeSoloEffectiveDuration } from "./_soloModeDuration.js";
 import { resolveBookingAddOns, saveBookingAddOns, photoRequirementsFor, checkRequestPhotos, saveBookingPhotos } from "./_addOns.js";
+import { getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeFromMinutes } from "./_businessRules.js";
 
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
-const BUSINESS_TZ = "America/New_York";
-
 function requireEnv(name) {
   const v = process.env[name];
   if (!v) throw new Error(`Missing env ${name}`);
@@ -20,49 +19,6 @@ function requireEnv(name) {
 }
 
 const addMinutes = (d, m) => new Date(d.getTime() + m * 60000);
-
-function tzOffsetMinutes(date, timeZone) {
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  });
-  const parts = dtf.formatToParts(date);
-  const map = {};
-  for (const p of parts) map[p.type] = p.value;
-  const asUTC = Date.UTC(
-    Number(map.year),
-    Number(map.month) - 1,
-    Number(map.day),
-    Number(map.hour),
-    Number(map.minute),
-    Number(map.second)
-  );
-  return (asUTC - date.getTime()) / 60000;
-}
-
-function getOffsetHoursForDay(dayStr) {
-  const probe = new Date(`${dayStr}T12:00:00Z`);
-  return -tzOffsetMinutes(probe, BUSINESS_TZ) / 60;
-}
-
-function getDayStartUtcForBusinessTZ(dayStr) {
-  const offH = getOffsetHoursForDay(dayStr);
-  return new Date(Date.parse(`${dayStr}T00:00:00Z`) + offH * 3600000);
-}
-
-function getBusinessUtcHours(dayStr) {
-  const offH = getOffsetHoursForDay(dayStr);
-  return {
-    openUtcHour: 8 + offH,
-    closeUtcHour: 18 + offH
-  };
-}
 
 async function fetchCalendarBlocksForDay(dayDate, openUtcHour, closeUtcHour) {
   const dayEnd = addMinutes(dayDate, 1440);
@@ -113,15 +69,6 @@ function getPrevBooking(bookingsByEnd, start) {
     if (midEnd <= t) { ans = mid; lo = mid + 1; } else { hi = mid - 1; }
   }
   return ans >= 0 ? bookingsByEnd[ans] : null;
-}
-
-function travelFeeFromMinutes(minutes) {
-  const m = Number(minutes);
-  if (!Number.isFinite(m) || m <= 30) return 0;
-  if (m <= 40) return 30;
-  if (m <= 50) return 40;
-  if (m <= 60) return 50;
-  return 50;
 }
 
 export async function createBookingCore({
