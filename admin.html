@@ -3684,41 +3684,15 @@ denyBtn.className = "cancel";
     try {
       if (!(await uxConfirm("Send the customer a link to pick a new time? The booking is marked as reschedule requested.", { okLabel: "Send link" }))) return;
 
-      // Delete Google Calendar event ONLY if one exists
-if (b.google_event_id) {
-  const delRes = await adminFetch("/api/delete-calendar-event", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ bookingId: b.id })
-  });
-
-  const delData = await delRes.json();
-  if (!delRes.ok || !delData.ok) {
-    throw new Error(delData.message || "Calendar deletion failed");
-  }
-} else {
-  hardLog("RESCHEDULE: no calendar event to delete");
-}
-
-
-      const statusRes = await adminFetch("/api/admin-request-reschedule", {
+      // One call: deletes the calendar event (if any), marks reschedule_requested, emails the link.
+      const resRes = await adminFetch("/api/admin-request-reschedule", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ bookingId: b.id })
+        body: JSON.stringify({ bookingId: b.id, withCalendarAndEmail: true })
       });
-      const statusData = await statusRes.json().catch(() => ({}));
-      if (!statusRes.ok) throw new Error(statusData.error || "Status update failed");
-
-      const emailRes = await adminFetch("/api/send-reschedule-link-email", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ bookingId: b.id })
-});
-
-      const emailData = await emailRes.json().catch(() => ({}));
-
-      if (!emailRes.ok || emailData.ok === false) {
-        throw new Error(emailData.error || emailData.message || "Reschedule email failed");
+      const resData = await resRes.json().catch(() => ({}));
+      if (!resRes.ok || !resData.ok) {
+        throw new Error(`${resData.step || "request"}: ${resData.error || "Reschedule failed"}`);
       }
 
       showAdminBanner("Reschedule requested.", "success");
@@ -3782,21 +3756,16 @@ if (b.google_event_id) {
       const cancelRes = await adminFetch("/api/admin-cancel-booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ bookingId: b.id })
+        body: JSON.stringify({ bookingId: b.id, sendEmail: true })
       });
       const cancelData = await cancelRes.json();
       if (!cancelRes.ok || !cancelData.ok) {
         throw new Error(cancelData.error || "Cancellation failed");
       }
 
+      if (cancelData.email_sent === false) console.error("Cancel email failed");
       showAdminBanner("Booking cancelled.", "success");
       await loadAdminData();
-
-      adminFetch("/api/send-booking-cancelled-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ bookingId: b.id })
-      }).catch((e) => console.error("Cancel email failed", e));
 
     } catch (err) {
       showAdminBanner("Cancellation failed.", "error");

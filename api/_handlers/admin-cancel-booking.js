@@ -3,6 +3,20 @@ import verifyAdmin from "../_verifyAdmin.js";
 import { ensureCancellationFollowUpTask, reconcileCustomerLifecycle } from "../_crmWorkflow.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
+import { sendBookingCancelledEmailCore } from "../../lib/email/sendBookingCancelledEmail.js";
+
+// Optional sendEmail: true also sends the customer cancellation email after a successful
+// cancel (what the admin page used to do with a second call). Email failure never fails the
+// cancel; the response reports email_sent.
+async function sendCancelledEmail(bookingId) {
+  try {
+    await sendBookingCancelledEmailCore(bookingId);
+    return true;
+  } catch (err) {
+    console.error("admin-cancel-booking: cancel email failed", err);
+    return false;
+  }
+}
 
 async function deleteGoogleEvent(booking) {
   if (!booking.google_event_id) return;
@@ -33,6 +47,7 @@ export default async function handler(req, res) {
 
   try {
     const bookingId = String(req.body?.booking_id || req.body?.bookingId || "").trim();
+    const sendEmail = req.body?.sendEmail === true;
     if (!bookingId) {
       return res.status(400).json({ ok: false, error: "Missing booking_id" });
     }
@@ -53,6 +68,9 @@ export default async function handler(req, res) {
     if (booking.status === "cancelled") {
       await ensureCancellationFollowUpTask(supabase, booking.customer_id, booking.id);
       await reconcileCustomerLifecycle(supabase, booking.customer_id);
+      if (sendEmail) {
+        return res.status(200).json({ ok: true, already_cancelled: true, email_sent: await sendCancelledEmail(booking.id) });
+      }
       return res.status(200).json({ ok: true, already_cancelled: true });
     }
 
@@ -79,6 +97,9 @@ export default async function handler(req, res) {
 
     await ensureCancellationFollowUpTask(supabase, booking.customer_id, booking.id);
     await reconcileCustomerLifecycle(supabase, booking.customer_id);
+    if (sendEmail) {
+      return res.status(200).json({ ok: true, email_sent: await sendCancelledEmail(booking.id) });
+    }
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("admin-cancel-booking error:", err);

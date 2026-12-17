@@ -1,8 +1,10 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
-import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
+import { deleteBookingCalendarEvent } from "../_bookingNotices.js";
 import { getServiceClient } from "../_supabase.js";
 
+// POST { bookingId } → deletes the booking's Google Calendar event (hard failure) and clears
+// its event fields. The admin page now does this through
+// admin-request-reschedule { withCalendarAndEmail: true }; this endpoint is kept as is.
 export default async function handler(req, res) {
   try {
     await verifyAdmin(req);
@@ -14,69 +16,14 @@ export default async function handler(req, res) {
   }
 
   try {
-    
     const { bookingId } = req.body;
     if (!bookingId) {
       return res.status(400).json({ ok: false, message: "Missing bookingId" });
     }
-
-    // 2️⃣ Supabase (service role)
-    const supabase = getServiceClient();
-
-    const { data: booking, error } = await supabase
-  .from("bookings")
-  .select(`
-    google_event_id,
-    manage_token,
-    customers (
-      full_name,
-      email
-    )
-  `)
-  .eq("id", bookingId)
-  .single();
-
-    if (error || !booking) {
-      return res.status(404).json({ ok: false, message: "Booking not found" });
-    }
-
-    if (!booking.google_event_id) {
-      return res.status(400).json({
-        ok: false,
-        message: "No google_event_id stored for this booking"
-      });
-    }
-
-    // 4️⃣ Google Auth
-    const calendar = getCalendarClient(CALENDAR_READWRITE);
-
-    // 5️⃣ Delete Event (HARD FAILURE)
-await calendar.events.delete({
-  calendarId: process.env.GOOGLE_CALENDAR_ID.trim(),
-  eventId: booking.google_event_id
-});
-
-      // Clear Google event fields only (utility behavior)
-const { error: clearError } = await supabase
-  .from("bookings")
-  .update({
-    google_event_id: null,
-    google_event_html_link: null
-  })
-  .eq("id", bookingId);
-
-if (clearError) {
-  console.error("Failed clearing Google fields:", clearError);
-  return res.status(500).json({ ok: false, message: "Failed clearing Google fields" });
-}
-
-return res.status(200).json({ ok: true });
-
+    const { status, body } = await deleteBookingCalendarEvent(getServiceClient(), bookingId);
+    return res.status(status).json(body);
   } catch (err) {
     console.error("DELETE CALENDAR ERROR:", err);
-    return res.status(500).json({
-      ok: false,
-      message: err.message || "Calendar deletion failed"
-    });
+    return res.status(500).json({ ok: false, message: err.message || "Calendar deletion failed" });
   }
 }
