@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { planRepair, sameVehicle, toSql } from "../scripts/subscription-repair.js";
+import { planRepair, sameVehicle, toSql } from "../../scripts/archive/subscription-repair.js";
 
 test("vehicle matching tolerates typos but not different cars", () => {
   assert.ok(sameVehicle({ id: "a", mm_key: "cadillac escalade" }, { id: "b", mm_key: "cadillac escilade" }));

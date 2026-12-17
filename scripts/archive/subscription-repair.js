@@ -12,12 +12,12 @@
  *   - discount penalties cleared and counts recomputed
  *
  * Usage (dry run, writes report + SQL, touches nothing):
- *   node scripts/subscription-repair.js <snapshot.json> <today YYYY-MM-DD> <outDir>
+ *   node scripts/archive/subscription-repair.js <snapshot.json> <today YYYY-MM-DD> <outDir>
  * The SQL is applied separately, only after the owner approves the report.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { computeCycleWindow, getEffectiveWindowEnd, toNYDate, addDays } from "../api/_subscriptions/lifecycle.js";
+import { computeCycleWindow, getEffectiveWindowEnd, toNYDate, addDays } from "../../api/_subscriptions/lifecycle.js";
 
 const NEAR_DAYS = 7;
 const USABLE = ["completed", "confirmed", "pending", "reschedule_requested"];
@@ -242,7 +242,7 @@ export function toCsv(plans) {
 if (process.argv[1] && process.argv[1].endsWith("subscription-repair.js")) {
   const [snapshotPath, today, outDir] = process.argv.slice(2);
   if (!snapshotPath || !today || !outDir) {
-    console.error("Usage: node scripts/subscription-repair.js <snapshot.json> <YYYY-MM-DD> <outDir>");
+    console.error("Usage: node scripts/archive/subscription-repair.js <snapshot.json> <YYYY-MM-DD> <outDir>");
     process.exit(1);
   }
   const plans = planRepair(JSON.parse(fs.readFileSync(snapshotPath, "utf8")), today);

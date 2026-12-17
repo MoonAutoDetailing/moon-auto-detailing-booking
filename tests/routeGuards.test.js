@@ -47,9 +47,9 @@ function callRoute(route, headers = {}) {
   return router(req, res).then(() => status);
 }
 
-test("customer-email, test-email and calendar routes refuse signed-out callers", async () => {
+test("customer-email routes refuse signed-out callers", async () => {
   assert.ok(ADMIN_REQUIRED.includes("send-booking-cancelled-email"));
-  assert.ok(ADMIN_REQUIRED.includes("create-calendar-event"));
+  assert.ok(ADMIN_REQUIRED.includes("send-reschedule-link-email"));
   for (const r of ADMIN_REQUIRED) assert.equal(await callRoute(r), 401, r);
 });
 

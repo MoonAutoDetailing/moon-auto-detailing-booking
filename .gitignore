@@ -1,6 +1,5 @@
 node_modules/
 .vercel/
 .env*
-.vercel
-.env*.local
 tests/.email-previews/
+.DS_Store
