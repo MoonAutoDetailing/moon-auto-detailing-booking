@@ -8,7 +8,10 @@ process.env.SUPABASE_URL ||= "http://fake";
 process.env.SUPABASE_SERVICE_ROLE_KEY ||= "fake";
 process.env.SESSION_SECRET ||= "x";
 process.env.RESEND_API_KEY ||= "re_test";
-process.env.BOOKING_SEASON_CLOSED = "false";
+// Open season for these tests (the real switch is /season.js).
+mock.module("../api/_seasonStatus.js", {
+  namedExports: { isSeasonClosed: () => false, SEASON_CLOSED_MESSAGE: "closed", parseSeasonFile: () => false },
+});
 
 const { isCronRequest } = await import("../api/_cronAuth.js");
 

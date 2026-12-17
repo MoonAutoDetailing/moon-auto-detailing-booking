@@ -1809,7 +1809,7 @@ body.help-modal-open {
 </p>
 
     <!-- OFF-SEASON: shown instead of the booking starter while the season is closed.
-         Toggle with MAD_SEASON_CLOSED below (and SEASON_CLOSED_DEFAULT in api/_seasonStatus.js). -->
+         Toggle with /season.js (one switch for the pages and the server). -->
     <section id="offSeason" class="off-season" hidden aria-label="Closed for the season">
       <div class="wizard-hero">
         <img src="/NewLogoColor.png" class="wizard-hero-logo" alt="Moon Auto Detailing" />
@@ -1924,10 +1924,11 @@ body.help-modal-open {
       </div>
     </section>
 
+    <!-- Season switch: /season.js sets window.MAD_SEASON_CLOSED for this page, maintenance.html and the server. -->
+    <script src="/season.js"></script>
     <script>
-      // Season switch for the booking page. Reschedule links still reach the booking form
+      // Off-season view for the booking page. Reschedule links still reach the booking form
       // while closed. Maintenance members book through member-booking.html.
-      window.MAD_SEASON_CLOSED = true;
       (function () {
         var params = new URLSearchParams(window.location.search);
         var offSeasonView = window.MAD_SEASON_CLOSED && !params.get("reschedule_token");
@@ -2360,7 +2361,7 @@ const SUBSCRIPTION_MODE = urlParams.get("subscription") === "1";
 const SUBSCRIPTION_FREQUENCY = urlParams.get("frequency") || null;
 const SUBSCRIPTION_CATEGORY = urlParams.get("category") || null;
 
-// Off-season: set by the MAD_SEASON_CLOSED script above the booking starter.
+// Off-season: set by the off-season script above the booking starter (switch in /season.js).
 const OFF_SEASON_VIEW = window.MAD_OFF_SEASON_VIEW === true;
 
 

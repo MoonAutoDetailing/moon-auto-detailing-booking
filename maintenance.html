@@ -531,9 +531,10 @@
     </section>
   </div>
 
+  <script src="/season.js"></script>
   <script>
-    // Keep in sync with MAD_SEASON_CLOSED in index.html. While closed, plan buttons join the waitlist.
-    var SEASON_CLOSED = true;
+    // Season switch lives in /season.js. While closed, plan buttons join the waitlist.
+    var SEASON_CLOSED = window.MAD_SEASON_CLOSED === true;
 
     if (SEASON_CLOSED) {
       document.getElementById("seasonBanner").hidden = false;

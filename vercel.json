@@ -37,5 +37,10 @@
       "path": "/api/cron-crm-automation",
       "schedule": "0 3 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "api/router.js": {
+      "includeFiles": "season.js"
+    }
+  }
 }
