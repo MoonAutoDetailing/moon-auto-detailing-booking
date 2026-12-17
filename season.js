@@ -7,4 +7,4 @@
 // Closed for the season:  window.MAD_SEASON_CLOSED = true;
 // Open for the season:    window.MAD_SEASON_CLOSED = false;
 // Change it, commit, and push to main. The deploy updates the pages and the server together.
-window.MAD_SEASON_CLOSED = true;
+window.MAD_SEASON_CLOSED = false;
