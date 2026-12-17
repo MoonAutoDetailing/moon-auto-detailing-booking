@@ -32,7 +32,9 @@ function verifyLegacyToken(token) {
     .update(payload)
     .digest("hex");
 
-  if (signature !== expectedSig) {
+  const a = Buffer.from(String(signature || ""), "utf8");
+  const b = Buffer.from(expectedSig, "utf8");
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
     throw new Error("Invalid signature");
   }
 
@@ -43,16 +45,6 @@ function verifyLegacyToken(token) {
 }
 
 export default async function verifyAdmin(req) {
-  // DEV bypass for preview smoke testing
-  if (process.env.VERCEL_ENV !== "production") {
-    const url = new URL(req.url, `http://${req.headers.host}`);
-    const bypass = url.searchParams.get("x-vercel-protection-bypass");
-
-    if (bypass && bypass === process.env.VERCEL_PROTECTION_BYPASS) {
-      return { ok: true, admin: { id: "dev-admin", name: "Dev admin", role: "owner" } };
-    }
-  }
-
   const token = req.headers["x-admin-session"];
   if (!token) throw new Error("Missing admin session");
 

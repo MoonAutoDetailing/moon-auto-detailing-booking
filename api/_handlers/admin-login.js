@@ -1,5 +1,14 @@
 import crypto from "crypto";
 import { requireEnv } from "../_supabase.js";
+import { rateLimit } from "../_rateLimit.js";
+import { legacyLoginEnabled } from "../_verifyAdmin.js";
+
+// Constant-time compare so response time does not reveal how much of a guess was right.
+function samePassword(given, expected) {
+  const a = crypto.createHash("sha256").update(String(given), "utf8").digest();
+  const b = crypto.createHash("sha256").update(String(expected), "utf8").digest();
+  return crypto.timingSafeEqual(a, b);
+}
 
 export default async function handler(req, res) {
   console.log("admin-login: handler start");
@@ -7,6 +16,18 @@ export default async function handler(req, res) {
   try {
     if (req.method !== "POST") {
       return res.status(405).json({ error: "Method not allowed" });
+    }
+
+    // Shared-password login: same guess limit as staff-login.
+    const limit = rateLimit(req, { key: "admin-login", limit: 10, windowMs: 15 * 60 * 1000 });
+    if (!limit.allowed) {
+      res.setHeader("Retry-After", String(limit.retryAfterSeconds));
+      return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });
+    }
+
+    // Tokens from this login are refused when LEGACY_ADMIN_LOGIN=off, so don't issue them.
+    if (!legacyLoginEnabled()) {
+      return res.status(403).json({ error: "Shared password login is turned off. Sign in with your email." });
     }
 
     const ADMIN_PASSWORD = requireEnv("ADMIN_PASSWORD");
@@ -27,7 +48,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Missing password" });
     }
 
-    if (password !== ADMIN_PASSWORD) {
+    if (!samePassword(password, ADMIN_PASSWORD)) {
       console.log("admin-login: wrong password");
       return res.status(401).json({ error: "Unauthorized" });
     }

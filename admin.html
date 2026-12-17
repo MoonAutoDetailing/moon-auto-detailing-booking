@@ -3510,35 +3510,31 @@ card.style.borderLeft = "4px solid var(--moon-primary)";
 
 // ===== Google Calendar quick link =====
 // Prefer a stored htmlLink if you have it. Otherwise use a Calendar search link.
-if (b.google_event_html_link) {
-  const calendarRow = document.createElement("div");
-  calendarRow.className = "row";
-  calendarRow.innerHTML = `
-    <a
-      href="${b.google_event_html_link}"
-      target="_blank"
-      rel="noopener noreferrer"
-      style="color:#9fb7d3;font-weight:600;text-decoration:none;"
-    >
-      Open in Google Calendar →
-    </a>
-  `;
-  card.querySelector(".booking-content").appendChild(calendarRow);
-} else if (b.google_event_id) {
-  const calendarRow = document.createElement("div");
-  calendarRow.className = "row";
-  const q = encodeURIComponent(b.google_event_id);
-  calendarRow.innerHTML = `
-    <a
-      href="https://calendar.google.com/calendar/u/1/r/search?q=${q}"
-      target="_blank"
-      rel="noopener noreferrer"
-      style="color:#9fb7d3;font-weight:600;text-decoration:none;"
-    >
-      Find in Google Calendar →
-    </a>
-  `;
-  card.querySelector(".booking-content").appendChild(calendarRow);
+// Built with DOM properties (never innerHTML) and only Google Calendar https links are used,
+// so a tampered google_event_html_link can't inject markup or a javascript: URL.
+{
+  const safeCalendarLink = (raw) => {
+    try {
+      const u = new URL(String(raw || ""));
+      const okHost = u.hostname === "www.google.com" || u.hostname === "calendar.google.com";
+      return u.protocol === "https:" && okHost ? u.href : null;
+    } catch { return null; }
+  };
+  const storedLink = safeCalendarLink(b.google_event_html_link);
+  const href = storedLink
+    || (b.google_event_id ? `https://calendar.google.com/calendar/u/1/r/search?q=${encodeURIComponent(b.google_event_id)}` : null);
+  if (href) {
+    const calendarRow = document.createElement("div");
+    calendarRow.className = "row";
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.cssText = "color:#9fb7d3;font-weight:600;text-decoration:none;";
+    a.textContent = storedLink ? "Open in Google Calendar \u2192" : "Find in Google Calendar \u2192";
+    calendarRow.appendChild(a);
+    card.querySelector(".booking-content").appendChild(calendarRow);
+  }
 }
 
 
