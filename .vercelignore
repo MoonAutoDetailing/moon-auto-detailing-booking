@@ -1,0 +1,2 @@
+# Not needed at runtime; keep database schema and migrations off the public site.
+supabase/
