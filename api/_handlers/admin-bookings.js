@@ -1,5 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   console.log("admin-bookings: handler start");
@@ -23,10 +23,7 @@ if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
 }
 
     // 2) Create Supabase SERVER client (service role key)
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     // 3) Fetch pending and confirmed bookings with joined relations (read-only, safe to join)
     const { data, error } = await supabase

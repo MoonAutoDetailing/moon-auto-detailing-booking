@@ -1,4 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
 import { sendBookingReminder48EmailCore } from "../../lib/email/sendBookingReminder48Email.js";
 import { sendBookingReminder8EmailCore } from "../../lib/email/sendBookingReminder8Email.js";
 import { runCrewMorningEmails } from "../_crewMorning.js";
@@ -6,12 +5,7 @@ import { sendMorningEmail } from "../../lib/email/crewEmails.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { syncSafely } from "../_teamCoverage.js";
 import { isCronRequest } from "../_cronAuth.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const H_MS = 60 * 60 * 1000;
 
@@ -25,10 +19,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const now = new Date();
     const nowMs = now.getTime();
@@ -40,7 +31,6 @@ export default async function handler(req, res) {
     const window48End = new Date(nowMs + 60 * H_MS).toISOString();
     const window8Start = now.toISOString();
     const window8End = new Date(nowMs + 16 * H_MS).toISOString();
-
 
     let sent48 = 0;
     let sent8 = 0;

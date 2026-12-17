@@ -11,6 +11,7 @@ import {
   replaceAddOnBlock
 } from "../_addOns.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
+import { requireEnv } from "../_supabase.js";
 
 /**
  * Add-ons on one booking, from admin.
@@ -23,12 +24,6 @@ import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
  */
 
 const LOCKED = ["completed", "cancelled", "denied", "no_show"];
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 function calendarClient() {
   return getCalendarClient(CALENDAR_READWRITE);

@@ -1,14 +1,8 @@
-import { createClient } from "@supabase/supabase-js";
 import { onBookingCancelled } from "../_subscriptions/cycleState.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { ensureCancellationFollowUpTask, reconcileCustomerLifecycle } from "../_crmWorkflow.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient, requireEnv } from "../_supabase.js";
 
 async function deleteGoogleEvent(booking) {
   if (!booking.google_event_id) return;
@@ -43,10 +37,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "Missing booking_id" });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")

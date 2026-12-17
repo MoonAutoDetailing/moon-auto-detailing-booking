@@ -1,30 +1,19 @@
-import { createClient } from "@supabase/supabase-js";
 import getTravelMinutes from "../_routing/getTravelMinutes.js";
 import { getDateEligibility } from "../_availabilityOverrides.js";
 import { isSoloMode } from "../_staffingOverrides.js";
 import { computeSoloEffectiveDuration } from "../_soloModeDuration.js";
 import { ALLOWED_WEEKDAYS, getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeTier } from "../_businessRules.js";
 import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
+import { getServiceClient, requireEnv } from "../_supabase.js";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const supabase = getServiceClient();
 
 const SLOT_MINUTES = 10;
 const MIN_BOOKABLE_GAP_MINUTES = 120;
 
-
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
 if (!BASE_ADDRESS) {
   throw new Error("Missing BASE_ADDRESS env variable");
-}
-
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
 }
 
 async function fetchCalendarBlocks(dayDate, openUtcHour, closeUtcHour) {
@@ -153,7 +142,6 @@ function normalizeBlocksToBusinessHours(dayDate, blocks, openUtcHour, closeUtcHo
 
   return merged;
 }
-
 
 function getBusinessCloseDate(dayDate, closeUtcHour) {
   const d = new Date(dayDate);
@@ -411,7 +399,6 @@ dayStart.setUTCHours(openUtcHour, 0, 0, 0);
   return true;
 }
 
-
 function getPrevBooking(bookingsByEnd, start) {
   if (!bookingsByEnd || !bookingsByEnd.length) return null;
   const t = start.getTime();
@@ -454,7 +441,6 @@ function getNextBooking(bookingsByStart, end) {
   return ans < bookingsByStart.length ? bookingsByStart[ans] : null;
 }
 
-
 // --------------------
 // Main handler
 // --------------------
@@ -472,7 +458,6 @@ const candidateAddress =
     ? service_address
     : BASE_ADDRESS;
     console.log("Candidate address used for travel:", candidateAddress);
-
 
     const { openUtcHour, closeUtcHour } = getBusinessUtcHours(day);
     const dayDate = getDayStartUtcForBusinessTZ(day); // NY midnight expressed as a UTC Date
@@ -579,13 +564,11 @@ const travelGateByEnd = [...travelBookings].sort(
 
     console.log("Travel graph size:", travelGraph.size);
 
-
 // Pending bookings (Supabase) must behave like fixed blocks for shaping rules
 const bookingRanges = blockingBookings.map(b => ({
   start: new Date(b.scheduled_start),
   end: new Date(b.scheduled_end)
 }));
-
 
 const expandedBlocksRaw = [...calendarRanges, ...bookingRanges];
 const expandedBlocks = normalizeBlocksToBusinessHours(dayDate, expandedBlocksRaw, openUtcHour, closeUtcHour);
@@ -718,7 +701,6 @@ const shaped = runExposureLogic(
       payload.solo_effective_duration_minutes = soloEffectiveDurationMinutes;
     }
     return res.json(payload);
-
 
   } catch (err) {
     console.error(err);

@@ -1,4 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
 import { rateLimit } from "../_rateLimit.js";
 import { createBookingCore } from "../_createBookingCore.js";
 import { resolveSubscriptionByToken } from "../_subscriptions/resolveSubscriptionByToken.js";
@@ -6,12 +5,7 @@ import { buildNextService } from "../_subscriptions/memberContext.js";
 import { validateMemberSlot } from "../_subscriptions/cycleState.js";
 import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
 import { sendAdminNewBookingAlertEmailCore } from "../../lib/email/sendAdminNewBookingAlertEmail.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /**
  * POST { member_token, cycle_id, scheduled_start, scheduled_end, service_address?, customer_notes? }
@@ -38,7 +32,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const supabase = getServiceClient();
     const resolved = await resolveSubscriptionByToken(supabase, body.member_token);
     if (resolved.error) return res.status(resolved.status === 404 ? 404 : 400).json({ ok: false, message: "We couldn't find your plan. Please use the link from your latest email." });
 

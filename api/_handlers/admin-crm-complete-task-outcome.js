@@ -1,15 +1,9 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { syncCrmProfileStage } from "../_crmWorkflow.js";
+import { getServiceClient } from "../_supabase.js";
 
 const MS_DAY = 24 * 60 * 60 * 1000;
 const OPEN_TASK_STATUSES = ["open", "snoozed", "pending_response"];
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 function clean(value) {
   const text = String(value || "").trim();
@@ -134,10 +128,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "Missing task_id" });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: task, error: taskError } = await supabase
       .from("crm_follow_up_tasks")

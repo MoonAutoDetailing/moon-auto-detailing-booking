@@ -8,19 +8,13 @@
 // takes effect immediately instead of when their token expires.
 
 import crypto from "crypto";
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient, requireEnv } from "./_supabase.js";
 
 export const ROLES = ["owner", "manager", "employee"];
 export const ADMIN_ROLES = ["owner", "manager"];
 
 const SESSION_HOURS = { owner: 8, manager: 8, employee: 12 };
 const SCRYPT_KEYLEN = 32;
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 export class AuthError extends Error {
   constructor(message, status = 401) {
@@ -149,7 +143,7 @@ export function getSessionToken(req) {
 /* ---------------- request verification ---------------- */
 
 export function serviceClient() {
-  return createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+  return getServiceClient();
 }
 
 export const STAFF_PUBLIC_COLUMNS =

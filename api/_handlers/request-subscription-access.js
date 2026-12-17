@@ -1,12 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import { rateLimit } from "../_rateLimit.js";
 import { sendSubscriptionAccessLinkEmailCore } from "../../lib/email/sendSubscriptionAccessLinkEmail.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 function normalizeEmail(value) {
   return String(value || "").trim().toLowerCase();
@@ -117,10 +111,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const customerIds = await findMatchingCustomerIds(supabase, normalizedEmail, normalizedPhone);
     const plans = await findRecoverableSubscriptionsForCustomers(supabase, customerIds);

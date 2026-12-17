@@ -1,13 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
 import { rateLimit } from "../_rateLimit.js";
 import { getActiveDiscountCode, normalizeDiscountCode } from "../_discountCode.js";
 import { applyDiscountToPricing } from "../../lib/discount.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /**
  * POST: { code, base_price, travel_fee, subscription_mode }.
@@ -47,10 +41,7 @@ export default async function handler(req, res) {
     }
 
     const codeNormalized = normalizeDiscountCode(codeRaw);
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
     const discount = await getActiveDiscountCode(supabase, codeNormalized);
 
     if (!discount) {

@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   if (process.env.VERCEL_ENV === "production") {
@@ -32,10 +32,7 @@ export default async function handler(req, res) {
   const scheduledStart = new Date(base.getTime() + minuteOffset * 60 * 1000);
   const scheduledEnd = new Date(scheduledStart.getTime() + 2 * 60 * 60 * 1000);
 
-  const supabase = createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
+  const supabase = getServiceClient();
 
   const { error: custErr } = await supabase.from("customers").insert({
     id: customerId,

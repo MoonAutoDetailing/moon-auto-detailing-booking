@@ -1,7 +1,7 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { getOverridesForRange } from "../_availabilityOverrides.js";
 import { ALLOWED_WEEKDAYS } from "../_businessRules.js";
+import { getServiceClient } from "../_supabase.js";
 
 function firstDayOfMonth(y, m) {
   return `${y}-${String(m).padStart(2, "0")}-01`;
@@ -37,10 +37,7 @@ export default async function handler(req, res) {
 
     const overrides = await getOverridesForRange(startDate, endDate);
 
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     const { data: bookings } = await supabase
       .from("bookings")

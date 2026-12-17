@@ -6,6 +6,8 @@ import fs from "node:fs";
 import { createFakeSupabase } from "./fakeSupabase.js";
 
 process.env.EMAIL_DRY_RUN = "1";
+process.env.SUPABASE_URL = process.env.SUPABASE_URL || "http://supabase.test";
+process.env.SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "test-service-key";
 process.env.RESEND_API_KEY = process.env.RESEND_API_KEY || "re_test";
 process.env.PUBLIC_BASE_URL = "https://book.example.com";
 

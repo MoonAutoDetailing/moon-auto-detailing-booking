@@ -1,14 +1,8 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { audit } from "../_subscriptions/cycleState.js";
+import { getServiceClient } from "../_supabase.js";
 
 const VALID_FREQUENCIES = ["biweekly", "monthly", "quarterly"];
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 /**
  * POST { subscription_id, frequency?, service_variant_id?, reset_discount? }
@@ -40,7 +34,7 @@ export default async function handler(req, res) {
   if (!subscriptionId) return res.status(400).json({ error: "Missing subscription_id" });
 
   try {
-    const supabase = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const supabase = getServiceClient();
     const { data: sub } = await supabase
       .from("subscriptions")
       .select("id, status, frequency, service_variant_id, pending_frequency, pending_service_variant_id, discount_reset_required")

@@ -1,8 +1,8 @@
-import { createClient } from "@supabase/supabase-js";
 import { onAdminReschedule } from "../_subscriptions/cycleState.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { sendBookingRescheduledEmailCore } from "../../lib/email/sendBookingRescheduledEmail.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
+import { getServiceClient, requireEnv } from "../_supabase.js";
 
 const ALLOWED_STATUSES = ["pending", "confirmed"];
 const FORBIDDEN_FIELDS = [
@@ -29,12 +29,6 @@ const FORBIDDEN_FIELDS = [
   "google_event_html_link",
   "manage_token"
 ];
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 function isBookingOverlapError(err) {
   const message = String(err?.message || "").toLowerCase();
@@ -78,10 +72,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "scheduled_start is invalid" });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")

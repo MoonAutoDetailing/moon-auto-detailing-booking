@@ -1,16 +1,10 @@
-import { createClient } from "@supabase/supabase-js";
 import { rateLimit } from "../_rateLimit.js";
 import { sendBookingEmail } from "../_sendEmail.js";
+import { getServiceClient } from "../_supabase.js";
 
 const ADMIN_EMAIL = "moonautodetailing@gmail.com";
 const INTERESTS = ["maintenance_plan", "one_time_detail"];
 const SOURCES = ["booking_page", "maintenance_page"];
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 function clean(value, max) {
   if (value == null) return null;
@@ -59,7 +53,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const supabase = getServiceClient();
     const { error } = await supabase.from("waitlist").insert(row);
     if (error) throw error;
   } catch (err) {

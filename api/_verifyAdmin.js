@@ -12,12 +12,7 @@
 
 import crypto from "crypto";
 import { ADMIN_ROLES, isStaffToken, verifyStaff, AuthError, getSessionToken } from "./_staffAuth.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { requireEnv } from "./_supabase.js";
 
 export function legacyLoginEnabled() {
   return String(process.env.LEGACY_ADMIN_LOGIN || "on").toLowerCase() !== "off";

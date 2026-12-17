@@ -1,12 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import { resolveSubscriptionByToken } from "../_subscriptions/resolveSubscriptionByToken.js";
 import { buildNextService, planLabel, vehicleLabel } from "../_subscriptions/memberContext.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /** GET ?token= — everything the member booking page needs, prefilled from the plan. */
 export default async function handler(req, res) {
@@ -20,7 +14,7 @@ export default async function handler(req, res) {
   if (!token) return res.status(400).json({ error: "Missing token" });
 
   try {
-    const supabase = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const supabase = getServiceClient();
     const resolved = await resolveSubscriptionByToken(supabase, token);
     if (resolved.error) return res.status(resolved.status || 500).json({ error: resolved.error });
 

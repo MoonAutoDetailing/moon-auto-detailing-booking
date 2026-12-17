@@ -1,12 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import { verifyBookingStaff } from "../_verifyAdmin.js";
 import { loadSavedAddresses } from "../_customerAddresses.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   try {
@@ -23,10 +17,7 @@ export default async function handler(req, res) {
     const customerId = String(req.query.customer_id || "").trim();
     if (!customerId) return res.status(400).json({ ok: false, error: "Missing customer_id" });
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const [{ data, error }, addresses] = await Promise.all([
       supabase

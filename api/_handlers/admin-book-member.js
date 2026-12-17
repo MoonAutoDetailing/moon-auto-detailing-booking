@@ -1,4 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { createBookingCore } from "../_createBookingCore.js";
 import { confirmBookingCore } from "../_confirmBookingCore.js";
@@ -6,12 +5,7 @@ import { resolveSubscriptionById } from "../_subscriptions/resolveSubscriptionBy
 import { buildNextService } from "../_subscriptions/memberContext.js";
 import { validateMemberSlot } from "../_subscriptions/cycleState.js";
 import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /**
  * Book a maintenance member's open window from the admin page (e.g. they texted a time).
@@ -41,7 +35,7 @@ export default async function handler(req, res) {
   const manualTime = body.manual_time === true;
 
   try {
-    const supabase = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const supabase = getServiceClient();
     const resolved = await resolveSubscriptionById(supabase, body.subscription_id);
     if (resolved.error) return res.status(resolved.status || 400).json({ ok: false, message: resolved.error });
     const { subscription, activeCycle } = resolved;

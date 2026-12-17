@@ -1,10 +1,5 @@
 import { google } from "googleapis";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { requireEnv } from "./_supabase.js";
 
 /**
  * Get Google Calendar API client with write scope. Used by admin availability endpoints only.

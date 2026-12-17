@@ -1,15 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
 import { isCycleAutomationEnabled } from "../_subscriptions/flags.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { runGenerateCycles } from "../_subscriptions/cycleJobs.js";
 import { sendCycleOpenEmailCore } from "../../lib/email/sendCycleOpenEmail.js";
 import { isCronRequest } from "../_cronAuth.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 // Creates each member's next cycle 7 days before its window and sends the "book now" email once.
 export default async function handler(req, res) {
@@ -27,7 +21,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const sb = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const sb = getServiceClient();
     const today = todayNY();
     const result = await runGenerateCycles({ sb, today, send: { cycleOpen: sendCycleOpenEmailCore } });
     console.log("[CYCLE_GENERATOR]", { today, ...result });

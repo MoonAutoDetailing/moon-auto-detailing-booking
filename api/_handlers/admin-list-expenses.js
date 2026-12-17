@@ -1,12 +1,6 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { PHOTO_BUCKET } from "../_jobs.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /** GET: list approved expenses, optionally filtered by month (YYYY-MM).
  *  Query: ?month=YYYY-MM (optional). No filter = current month.
@@ -46,10 +40,7 @@ export default async function handler(req, res) {
     const nextYear = m === 12 ? y + 1 : y;
     const endDate = `${nextYear}-${String(nextMonth).padStart(2, "0")}-01`;
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     // Approved expenses count in totals; your own still-pending or rejected ones are listed
     // too (marked) so a manager can see what's waiting on the owner.

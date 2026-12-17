@@ -1,11 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { getCalendarClient, CALENDAR_READONLY } from "./_googleCalendar.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient, requireEnv } from "./_supabase.js";
 
 /**
  * Fetches calendar events and pending/confirmed bookings in [timeMin, timeMax],
@@ -13,10 +7,7 @@ function requireEnv(name) {
  * Used by check-availability.js and create-booking.js.
  */
 export async function checkAvailability(startIso, endIso) {
-  const supabase = createClient(
-    requireEnv("SUPABASE_URL"),
-    requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-  );
+  const supabase = getServiceClient();
 
   const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
   const calendar = getCalendarClient(CALENDAR_READONLY);

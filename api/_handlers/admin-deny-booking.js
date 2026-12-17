@@ -1,8 +1,8 @@
-import { createClient } from "@supabase/supabase-js";
 import { onBookingCancelled } from "../_subscriptions/cycleState.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { sendBookingDeniedEmailCore } from "../../lib/email/sendBookingDeniedEmail.js";
 import { reconcileCustomerLifecycle } from "../_crmWorkflow.js";
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -25,10 +25,7 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "Unauthorized" });
     }
 
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")
@@ -61,7 +58,6 @@ export default async function handler(req, res) {
         .eq("id", bookingId);
       return res.status(500).json({ error: "Email failed; action rolled back" });
     }
-
 
     try {
       await onBookingCancelled(supabase, bookingId, { actor: "admin", businessInitiated: true });

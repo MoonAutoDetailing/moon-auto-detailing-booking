@@ -1,11 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 function sortFollowUpTasks(tasks) {
   return [...(tasks || [])].sort((a, b) => {
@@ -122,10 +116,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "Missing customer_id" });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: customer, error: customerError } = await supabase
       .from("crm_customer_summary")

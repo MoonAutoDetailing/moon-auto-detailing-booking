@@ -1,5 +1,4 @@
 import crypto from "crypto";
-import { createClient } from "@supabase/supabase-js";
 import { checkAvailability } from "./_availability.js";
 import getTravelMinutes from "./_routing/getTravelMinutes.js";
 import { linkBookingToCycle, pushbackFeeFor } from "./_subscriptions/cycleState.js";
@@ -10,13 +9,9 @@ import { computeSoloEffectiveDuration } from "./_soloModeDuration.js";
 import { resolveBookingAddOns, saveBookingAddOns, photoRequirementsFor, checkRequestPhotos, saveBookingPhotos } from "./_addOns.js";
 import { getDayStartUtcForBusinessTZ, getBusinessUtcHours, travelFeeFromMinutes } from "./_businessRules.js";
 import { getCalendarClient, CALENDAR_READONLY } from "./_googleCalendar.js";
+import { getServiceClient, requireEnv } from "./_supabase.js";
 
 const BASE_ADDRESS = process.env.BASE_ADDRESS;
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 const addMinutes = (d, m) => new Date(d.getTime() + m * 60000);
 
@@ -102,10 +97,7 @@ export async function createBookingCore({
     };
   }
 
-  const supabase = createClient(
-    requireEnv("SUPABASE_URL"),
-    requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-  );
+  const supabase = getServiceClient();
 
   const { data: variantRow } = await supabase
     .from("service_variants")

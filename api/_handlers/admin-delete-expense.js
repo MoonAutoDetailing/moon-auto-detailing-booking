@@ -1,13 +1,7 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { PHOTO_BUCKET } from "../_jobs.js";
 import { rejectBlocked } from "../_expenses.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /** POST: hard delete an expense. Body: expense_id. */
 export default async function handler(req, res) {
@@ -31,10 +25,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Missing expense_id" });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: existing } = await supabase
       .from("expenses")

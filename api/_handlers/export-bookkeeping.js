@@ -1,12 +1,6 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import ExcelJS from "exceljs";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const SETTINGS_LISTS = {
   pmt_method: ["Cash", "PayPal", "Venmo", "Check"],
@@ -94,10 +88,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     // ---------- Fetch data ----------
     const { data: bookings, error: bookErr } = await supabase

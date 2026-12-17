@@ -1,14 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
 import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
 import { formatServiceName } from "../../lib/email/_shared.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
-
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient, requireEnv } from "../_supabase.js";
 
 const WITHIN_24_HOURS_RESPONSE = {
   ok: false,
@@ -43,10 +36,7 @@ export default async function handler(req, res) {
   try {
     if (!token) return res.status(400).json({ message: "Missing token" });
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     // =========================
     // 1) Fetch booking
@@ -235,7 +225,6 @@ try {
     return res.status(200).json({
   message: "Reschedule started. Please check your email to pick a new time."
 });
-
 
   } catch (err) {
     console.error("customer-reschedule-booking error:", err);

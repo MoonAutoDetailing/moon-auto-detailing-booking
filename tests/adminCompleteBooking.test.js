@@ -3,6 +3,9 @@ import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 import { createFakeSupabase } from "./fakeSupabase.js";
 
+process.env.SUPABASE_URL = process.env.SUPABASE_URL || "http://supabase.test";
+process.env.SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "test-service-key";
+
 const sb = createFakeSupabase({
   staff: [
     { id: "e1", full_name: "Eli", active: true },

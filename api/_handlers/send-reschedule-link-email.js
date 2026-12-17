@@ -1,13 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
 import { formatServiceName } from "../../lib/email/_shared.js";
-
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { requireEnv } from "../_supabase.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

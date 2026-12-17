@@ -1,10 +1,5 @@
 import crypto from "crypto";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { requireEnv } from "../_supabase.js";
 
 export default async function handler(req, res) {
   console.log("admin-login: handler start");

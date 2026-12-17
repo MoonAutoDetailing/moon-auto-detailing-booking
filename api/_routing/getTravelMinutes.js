@@ -1,10 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
 import geocodeAddress from "./geocodeAddress.js";
+import { getServiceClient } from "../_supabase.js";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const supabase = getServiceClient();
 
 function roundUpTo10(mins) {
   return Math.ceil(mins / 10) * 10;
@@ -71,7 +68,6 @@ async function fetchGoogleRoute(origin, destination) {
   return seconds / 60; // minutes
 }
 
-
 export default async function getTravelMinutes(originAddress, destAddress, memoryCache = {}, options = {}) {
   const geocodeCache = memoryCache.geocodeCache;
   const routeCache = memoryCache.routeCache;
@@ -116,7 +112,6 @@ export default async function getTravelMinutes(originAddress, destAddress, memor
   }
 
 const rounded = roundUpTo10(minutes);
-
 
   // 3️⃣ Save cache
   await supabase.from("travel_cache").upsert({

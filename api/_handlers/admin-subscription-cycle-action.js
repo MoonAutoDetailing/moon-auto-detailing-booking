@@ -1,5 +1,4 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { getEffectiveWindowEnd, todayNY, nextBusinessDayOnOrAfter } from "../_subscriptions/lifecycle.js";
 import {
   audit,
@@ -11,12 +10,7 @@ import {
   recomputeCounts,
   voidOpenCycles
 } from "../_subscriptions/cycleState.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const nowIso = () => new Date().toISOString();
 
@@ -51,7 +45,7 @@ export default async function handler(req, res) {
   if (!subscriptionId || !action) return res.status(400).json({ error: "Missing subscription_id or action" });
 
   try {
-    const sb = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const sb = getServiceClient();
     const { data: sub } = await sb.from("subscriptions").select("*").eq("id", subscriptionId).maybeSingle();
     if (!sub) return res.status(404).json({ error: "Subscription not found." });
 

@@ -1,10 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   // CORS (public endpoint)
@@ -21,10 +15,7 @@ export default async function handler(req, res) {
     }
 
     // Service role client (server-side secure)
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     // =========================
     // Fetch booking by token

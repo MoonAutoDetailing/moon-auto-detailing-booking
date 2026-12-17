@@ -1,6 +1,6 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { deleteCalendarEvent } from "../_adminCalendar.js";
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -30,10 +30,7 @@ export default async function handler(req, res) {
       }
     }
 
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     let clearedCount = 0;
     for (const singleDate of dateList) {

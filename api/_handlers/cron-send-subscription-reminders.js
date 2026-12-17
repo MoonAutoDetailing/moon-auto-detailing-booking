@@ -1,16 +1,10 @@
-import { createClient } from "@supabase/supabase-js";
 import { isCycleAutomationEnabled } from "../_subscriptions/flags.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { runSendReminders } from "../_subscriptions/cycleJobs.js";
 import { sendCycleReminder1EmailCore } from "../../lib/email/sendCycleReminder1Email.js";
 import { sendCycleReminder2EmailCore } from "../../lib/email/sendCycleReminder2Email.js";
 import { isCronRequest } from "../_cronAuth.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 // Reminds members with an open, unbooked cycle 3 days and 1 day before the window closes.
 export default async function handler(req, res) {
@@ -28,7 +22,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const sb = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const sb = getServiceClient();
     const today = todayNY();
     const result = await runSendReminders({ sb, today, send: { reminder1: sendCycleReminder1EmailCore, reminder2: sendCycleReminder2EmailCore } });
     console.log("[SUBSCRIPTION_REMINDERS]", { today, ...result });

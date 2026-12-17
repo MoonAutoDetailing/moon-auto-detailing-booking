@@ -1,15 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
 import { sendSubscriptionCreatedEmailCore } from "../../lib/email/sendSubscriptionCreatedEmail.js";
 import { isSeasonClosed, SEASON_CLOSED_MESSAGE } from "../_seasonStatus.js";
 import { normalizePlanCategory } from "../_subscriptions/cycleState.js";
+import { getServiceClient } from "../_supabase.js";
 
 const VALID_FREQUENCIES = ["biweekly", "monthly", "quarterly"];
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -54,10 +48,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: activation, error: actErr } = await supabase
       .from("bookings")

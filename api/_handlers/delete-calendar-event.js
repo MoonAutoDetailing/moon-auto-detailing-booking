@@ -1,9 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
-
-
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   try {
@@ -23,10 +21,7 @@ export default async function handler(req, res) {
     }
 
     // 2️⃣ Supabase (service role)
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     const { data: booking, error } = await supabase
   .from("bookings")
@@ -40,7 +35,6 @@ export default async function handler(req, res) {
   `)
   .eq("id", bookingId)
   .single();
-
 
     if (error || !booking) {
       return res.status(404).json({ ok: false, message: "Booking not found" });
@@ -75,7 +69,6 @@ if (clearError) {
   console.error("Failed clearing Google fields:", clearError);
   return res.status(500).json({ ok: false, message: "Failed clearing Google fields" });
 }
-
 
 return res.status(200).json({ ok: true });
 

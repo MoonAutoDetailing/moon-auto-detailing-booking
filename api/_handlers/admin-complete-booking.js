@@ -1,6 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { completeBooking, parsePayment } from "../_completeBookingCore.js";
+import { getServiceClient } from "../_supabase.js";
 
 // Admin/manager completion. Photos and checklist are not required here (an owner may close
 // out a job remotely); the crew app uses staff-complete-job, which enforces them.
@@ -27,10 +27,7 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "Unauthorized" });
     }
 
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     // Who worked it (active staff only), so tips recorded here reach payroll.
     const requested = Array.isArray(body.worked_by) ? body.worked_by.map(String) : [];

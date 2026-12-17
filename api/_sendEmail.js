@@ -1,10 +1,5 @@
 import { Resend } from "resend";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { requireEnv } from "./_supabase.js";
 
 const resend = new Resend(requireEnv("RESEND_API_KEY"));
 

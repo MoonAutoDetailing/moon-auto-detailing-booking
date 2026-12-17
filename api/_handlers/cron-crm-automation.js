@@ -1,11 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { isCronRequest } from "../_cronAuth.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const RULE = {
   LEAD_FOLLOWUP: "lead_created_24h_followup",
@@ -301,10 +295,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const nowIso = new Date().toISOString();
     const cutoff24h = new Date(Date.now() - 24 * MS_HOUR).toISOString();

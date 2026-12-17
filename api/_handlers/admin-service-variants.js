@@ -1,11 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { verifyBookingStaff } from "../_verifyAdmin.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   try {
@@ -19,10 +13,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data, error } = await supabase
       .from("service_variants")

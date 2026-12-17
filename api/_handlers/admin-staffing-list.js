@@ -1,5 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient } from "../_supabase.js";
 
 function firstDayOfMonth(y, m) {
   return `${y}-${String(m).padStart(2, "0")}-01`;
@@ -33,10 +33,7 @@ export default async function handler(req, res) {
     const startDate = firstDayOfMonth(year, month);
     const endDate = lastDayOfMonth(year, month);
 
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     const { data: rows } = await supabase
       .from("staffing_overrides")

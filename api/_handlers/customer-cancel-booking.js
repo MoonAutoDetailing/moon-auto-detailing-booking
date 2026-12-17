@@ -1,15 +1,8 @@
-import { createClient } from "@supabase/supabase-js";
 import { onBookingCancelled } from "../_subscriptions/cycleState.js";
 import { sendBookingCancelledEmailCore } from "../../lib/email/sendBookingCancelledEmail.js";
 import { ensureCancellationFollowUpTask, reconcileCustomerLifecycle } from "../_crmWorkflow.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
-
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient, requireEnv } from "../_supabase.js";
 
 const WITHIN_24_HOURS_RESPONSE = {
   ok: false,
@@ -28,10 +21,7 @@ export default async function handler(req, res) {
     const token = req.body?.token || req.body?.manage_token;
     if (!token) return res.status(400).json({ message: "Missing token" });
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     // =========================
     // 1) Fetch booking by token
@@ -60,8 +50,6 @@ export default async function handler(req, res) {
       await reconcileCustomerLifecycle(supabase, booking.customer_id);
       return res.status(200).json({ message: "Booking already cancelled" });
     }
-
-
 
     // =========================
     // 2) Delete Google Calendar event (if exists)
@@ -107,7 +95,6 @@ export default async function handler(req, res) {
       return res.status(500).json({ message: "Email failed; action rolled back" });
     }
 
-
     try {
       await onBookingCancelled(supabase, booking.id, { actor: "customer" });
     } catch (cycleErr) {
@@ -120,7 +107,6 @@ export default async function handler(req, res) {
    return res.status(200).json({
   message: "Your booking has been cancelled."
 });
-
 
   } catch (err) {
     console.error("customer-cancel-booking error:", err);

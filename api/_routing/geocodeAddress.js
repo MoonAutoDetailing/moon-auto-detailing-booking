@@ -1,9 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient } from "../_supabase.js";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const supabase = getServiceClient();
 
 async function fetchGoogleGeocode(address) {
   const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${process.env.GOOGLE_MAPS_API_KEY}`;

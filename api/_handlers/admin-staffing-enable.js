@@ -1,5 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -22,10 +22,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Provide override_date (YYYY-MM-DD) or override_dates array." });
     }
 
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    );
+    const supabase = getServiceClient();
 
     for (const d of dates) {
       await supabase

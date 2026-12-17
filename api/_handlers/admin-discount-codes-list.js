@@ -1,11 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /** GET: list all discount codes. Order: active first, then scheduled, then inactive. */
 export default async function handler(req, res) {
@@ -21,10 +15,7 @@ export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
   try {
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
     const { data: rows, error } = await supabase
       .from("discount_codes")
       .select("id, code, code_normalized, percent_off, starts_at, ends_at, is_disabled, created_at, updated_at")

@@ -1,12 +1,6 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { isReceiptPath } from "../_expenses.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const ALLOWED_CATEGORIES = [
   "Chemicals",
@@ -111,10 +105,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid payment_method." });
     }
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const insertPayload = {
       expense_date,

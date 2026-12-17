@@ -1,11 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { verifyBookingStaff } from "../_verifyAdmin.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 function escapeIlike(value) {
   return String(value || "").replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_");
@@ -26,10 +20,7 @@ export default async function handler(req, res) {
     const q = String(req.query.q || "").trim();
     if (!q) return res.status(200).json({ ok: true, customers: [] });
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const safe = escapeIlike(q);
     const { data, error } = await supabase

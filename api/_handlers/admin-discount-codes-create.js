@@ -1,13 +1,7 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
 import { normalizeDiscountCode } from "../_discountCode.js";
 import { parseAdminDatetimeAsNewYork } from "../../lib/discountAdminDate.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 /** POST: create discount code. Body: code, percent_off, starts_at, ends_at. */
 export default async function handler(req, res) {
@@ -54,10 +48,7 @@ export default async function handler(req, res) {
     }
 
     const code_normalized = normalizeDiscountCode(code);
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const { data: existing } = await supabase
       .from("discount_codes")

@@ -1,11 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { createClient } from "@supabase/supabase-js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const MS_DAY = 24 * 60 * 60 * 1000;
 const LIST_LIMIT = 12;
@@ -106,10 +100,7 @@ export default async function handler(req, res) {
   const warnings = [];
 
   try {
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const now = Date.now();
     const contactCutoff = new Date(now - 30 * MS_DAY).toISOString();

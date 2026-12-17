@@ -1,16 +1,10 @@
-import { createClient } from "@supabase/supabase-js";
 import { rememberCustomerAddress } from "../_customerAddresses.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { createBookingCore } from "../_createBookingCore.js";
 import { confirmBookingCore } from "../_confirmBookingCore.js";
 import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "../_crmWorkflow.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 const FORBIDDEN_FIELDS = [
   "discount_code",
@@ -91,10 +85,7 @@ export default async function handler(req, res) {
     const sendCustomerEmail = req.body?.send_customer_email !== false;
     const adminManualTime = req.body?.admin_manual_time === true;
 
-    const supabase = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-    );
+    const supabase = getServiceClient();
 
     const customerId = String(req.body?.customer_id || "").trim();
     const vehicleId = String(req.body?.vehicle_id || "").trim();

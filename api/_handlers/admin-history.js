@@ -2,12 +2,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { DateTime } from "luxon";
 import verifyAdmin from "../_verifyAdmin.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { requireEnv } from "../_supabase.js";
 
 const HISTORY_STATUSES = [
   "completed",
@@ -35,7 +30,6 @@ export function customerSearchFilter(q) {
   if (digits.length >= 3) parts.push(`phone.ilike.%${digits.split("").join("%")}%`);
   return parts.join(",");
 }
-
 
 export default async function handler(req, res) {
    try {

@@ -1,19 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
 import { validateCustomerReschedule } from "../_subscriptions/cycleState.js";
 import { sendRescheduleSubmittedEmailCore } from "../../lib/email/sendRescheduleSubmittedEmail.js";
 import { formatServiceName } from "../../lib/email/_shared.js";
+import { getServiceClient } from "../_supabase.js";
 
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
-
-const supabase = createClient(
-  requireEnv("SUPABASE_URL"),
-  requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-);
+const supabase = getServiceClient();
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

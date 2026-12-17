@@ -1,7 +1,6 @@
 console.log("list-calendar-blocks: file loaded");
-import { createClient } from "@supabase/supabase-js";
 import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
-
+import { getServiceClient, requireEnv } from "../_supabase.js";
 
 /**
  * Read-only endpoint: returns confirmed booking blocks from Google Calendar. 
@@ -11,11 +10,6 @@ import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
  *   timeMin: ISO string (required)
  *   timeMax: ISO string (required)
  */
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
 
 export default async function handler(req, res) {
   console.log("list-calendar-blocks: handler entered");
@@ -33,11 +27,7 @@ export default async function handler(req, res) {
 
     const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
     const calendar = getCalendarClient(CALENDAR_READONLY);
-    const supabase = createClient(
-  requireEnv("SUPABASE_URL"),
-  requireEnv("SUPABASE_SERVICE_ROLE_KEY")
-);
-
+    const supabase = getServiceClient();
 
     const resp = await calendar.events.list({
       calendarId,
@@ -87,7 +77,6 @@ const { data: pendingBookings, error: pendingError } = await supabase
   .gt("scheduled_end", timeMin);    // ends after window begins
 
 if (pendingError) throw pendingError;
-
 
 const pendingBlocks = (pendingBookings || []).map(b => ({
   start: b.scheduled_start,

@@ -1,15 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
 import { isCycleAutomationEnabled } from "../_subscriptions/flags.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { runCheckMissedCycles } from "../_subscriptions/cycleJobs.js";
 import { sendMissedCycleEmailCore } from "../../lib/email/sendMissedCycleEmail.js";
 import { isCronRequest } from "../_cronAuth.js";
-
-function requireEnv(name) {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env ${name}`);
-  return v;
-}
+import { getServiceClient } from "../_supabase.js";
 
 // Marks open cycles missed after their window ends (unless a matching booking exists) and emails once.
 export default async function handler(req, res) {
@@ -27,7 +21,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const sb = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const sb = getServiceClient();
     const today = todayNY();
     const result = await runCheckMissedCycles({ sb, today, send: { missed: sendMissedCycleEmailCore } });
     console.log("[MISSED_CYCLES]", { today, ...result });

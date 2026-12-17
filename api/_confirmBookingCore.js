@@ -1,19 +1,16 @@
-import { createClient } from "@supabase/supabase-js";
 import twilio from "twilio";
 import { sendBookingConfirmedEmailCore } from "../lib/email/sendBookingConfirmedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "./_crmWorkflow.js";
 import { loadBookingAddOns, loadAddOnCatalog, addOnCalendarBlock } from "./_addOns.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "./_googleCalendar.js";
+import { getServiceClient } from "./_supabase.js";
 
 export async function confirmBookingCore({ bookingId, sendCustomerEmail = true }) {
   if (!bookingId) {
     return { ok: false, statusCode: 400, body: { ok: false, message: "Missing bookingId" } };
   }
 
-  const supabase = createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
+  const supabase = getServiceClient();
 
   const { data: booking, error: bookingError } = await supabase
     .from("bookings")
