@@ -105,6 +105,17 @@ export async function checkRequestPhotos(sb, { draftId, photos, requirements }) 
     for (let i = clean.length - 1; i >= 0; i--) if (!present.has(clean[i].storage_path)) clean.splice(i, 1);
   }
 
+  // A photo belongs to one booking: paths already linked to a booking can't be reused.
+  if (clean.length) {
+    const { data: used, error } = await sb
+      .from("booking_photos")
+      .select("storage_path")
+      .in("storage_path", clean.map((c) => c.storage_path));
+    if (error) throw error;
+    const taken = new Set((used || []).map((u) => u.storage_path));
+    for (let i = clean.length - 1; i >= 0; i--) if (taken.has(clean[i].storage_path)) clean.splice(i, 1);
+  }
+
   for (const r of needed) {
     const have = clean.filter((c) => c.add_on_key === r.key).length;
     if (have < r.min) {

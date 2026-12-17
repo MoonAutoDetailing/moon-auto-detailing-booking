@@ -3,6 +3,10 @@ import { rateLimit } from "../_rateLimit.js";
 import { serviceClient, parseBody } from "../_staffAuth.js";
 import { PHOTO_BUCKET } from "../_jobs.js";
 import { isUuid, requestPhotoPath, REQUEST_PHOTO_TYPES } from "../_addOns.js";
+import { isSeasonClosed } from "../_seasonStatus.js";
+
+// Most a booking needs is 6 (four add-ons x 1, paint correction quote x 2); leave room for extras.
+export const MAX_PHOTOS_PER_REQUEST = 20;
 
 /**
  * Customer photos for a booking request (spot removal, pet hair, mold, scratches, paint
@@ -21,14 +25,24 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: "Too many uploads. Please try again in a few minutes." });
   }
 
+  // Only the public booking page uploads request photos; it is closed for the season.
+  if (isSeasonClosed()) return res.status(403).json({ error: "Online booking is closed for the season." });
+
   try {
     const { draft_id, content_type } = parseBody(req);
     if (!isUuid(draft_id)) return res.status(400).json({ error: "Invalid upload session" });
     const ext = REQUEST_PHOTO_TYPES[content_type];
     if (!ext) return res.status(400).json({ error: "Photos must be JPG, PNG, WEBP or HEIC" });
 
+    const bucket = serviceClient().storage.from(PHOTO_BUCKET);
+    const { data: existing, error: listErr } = await bucket.list(`requests/${draft_id}`, { limit: MAX_PHOTOS_PER_REQUEST + 1 });
+    if (listErr) throw listErr;
+    if ((existing || []).length >= MAX_PHOTOS_PER_REQUEST) {
+      return res.status(400).json({ error: `You can add up to ${MAX_PHOTOS_PER_REQUEST} photos to one booking request.` });
+    }
+
     const path = requestPhotoPath(draft_id, crypto.randomUUID(), ext);
-    const { data, error } = await serviceClient().storage.from(PHOTO_BUCKET).createSignedUploadUrl(path);
+    const { data, error } = await bucket.createSignedUploadUrl(path);
     if (error) throw error;
     return res.status(200).json({ path, upload_url: data.signedUrl });
   } catch (err) {

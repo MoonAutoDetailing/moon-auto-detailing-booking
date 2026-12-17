@@ -1,6 +1,15 @@
-console.log("list-calendar-blocks: file loaded");
 import { getCalendarClient, CALENDAR_READONLY } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
+import { businessOpenClose, isValidDayString, parseInstant } from "../_bookingRules.js";
+
+// The booking page asks for one week at a time; allow a little slack, not open-ended ranges.
+const MAX_RANGE_DAYS = 14;
+
+function nextDay(dayStr) {
+  const d = new Date(`${dayStr}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
 
 /**
  * Read-only endpoint: returns confirmed booking blocks from Google Calendar. 
@@ -12,7 +21,6 @@ import { getServiceClient, requireEnv } from "../_supabase.js";
  */
 
 export default async function handler(req, res) {
-  console.log("list-calendar-blocks: handler entered");
   // CORS (same-origin use; permissive enough for your own site)
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
@@ -21,9 +29,12 @@ export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
   try {
-    const timeMin = req.query.timeMin;
-    const timeMax = req.query.timeMax;
-    if (!timeMin || !timeMax) return res.status(400).json({ error: "timeMin and timeMax are required" });
+    const min = parseInstant(req.query.timeMin);
+    const max = parseInstant(req.query.timeMax);
+    if (!min || !max || !(max > min)) return res.status(400).json({ error: "timeMin and timeMax must be valid times, timeMin first" });
+    if (max - min > MAX_RANGE_DAYS * 86400000) return res.status(400).json({ error: `Range can be at most ${MAX_RANGE_DAYS} days` });
+    const timeMin = min.toISOString();
+    const timeMax = max.toISOString();
 
     const calendarId = requireEnv("GOOGLE_CALENDAR_ID").trim();
     const calendar = getCalendarClient(CALENDAR_READONLY);
@@ -44,29 +55,23 @@ export default async function handler(req, res) {
     // =========================
 // 1) Confirmed blocks from Google Calendar
 // =========================
-const confirmedBlocks = items
-  .filter((e) => e.status !== "cancelled")
-  .map((e) => {
-    if (e.start?.dateTime && e.end?.dateTime) {
-      return {
-        start: e.start.dateTime,
-        end: e.end.dateTime,
-        status: "confirmed"
-      };
+const confirmedBlocks = [];
+for (const e of items) {
+  if (e.status === "cancelled") continue;
+  if (e.start?.dateTime && e.end?.dateTime) {
+    const start = parseInstant(e.start.dateTime);
+    const end = parseInstant(e.end.dateTime);
+    if (start && end) confirmedBlocks.push({ start: start.toISOString(), end: end.toISOString(), status: "confirmed" });
+    continue;
+  }
+  // All-day events block business hours (New York time) on every day they cover; end.date is exclusive.
+  if (e.start?.date && e.end?.date && isValidDayString(e.start.date) && isValidDayString(e.end.date)) {
+    for (let day = e.start.date, n = 0; (day < e.end.date || n === 0) && n < 31; day = nextDay(day), n++) {
+      const { open, close } = businessOpenClose(day);
+      if (close > min && open < max) confirmedBlocks.push({ start: open.toISOString(), end: close.toISOString(), status: "confirmed" });
     }
-
-    if (e.start?.date && e.end?.date) {
-      const day = e.start.date;
-      return {
-        start: `${day}T08:00:00`,
-        end: `${day}T18:00:00`,
-        status: "confirmed"
-      };
-    }
-
-    return null;
-  })
-  .filter(Boolean);
+  }
+}
 
 // pending bookings — OVERLAP SAFE (must match check-availability logic)
 const { data: pendingBookings, error: pendingError } = await supabase
@@ -93,6 +98,6 @@ return res.status(200).json({
 
 } catch (e) {
   console.error("list-calendar-blocks error:", e);
-  return res.status(500).json({ error: e?.message || "Server error" });
+  return res.status(500).json({ error: "Server error" });
 }
 }

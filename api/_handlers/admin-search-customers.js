@@ -1,9 +1,6 @@
 import { verifyBookingStaff } from "../_verifyAdmin.js";
 import { getServiceClient } from "../_supabase.js";
-
-function escapeIlike(value) {
-  return String(value || "").replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_");
-}
+import { customerSearchFilter } from "../_searchFilter.js";
 
 export default async function handler(req, res) {
   try {
@@ -22,11 +19,12 @@ export default async function handler(req, res) {
 
     const supabase = getServiceClient();
 
-    const safe = escapeIlike(q);
+    const filter = customerSearchFilter(q);
+    if (!filter) return res.status(200).json({ ok: true, customers: [] });
     const { data, error } = await supabase
       .from("customers")
       .select("id, full_name, email, phone")
-      .or(`full_name.ilike.%${safe}%,email.ilike.%${safe}%,phone.ilike.%${safe}%`)
+      .or(filter)
       .order("full_name", { ascending: true })
       .limit(20);
 

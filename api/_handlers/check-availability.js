@@ -1,4 +1,5 @@
 import { checkAvailability } from "../_availability.js";
+import { parseInstant } from "../_bookingRules.js";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -8,8 +9,11 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
 
   try {
-    const { start, end } = req.body;
-    if (!start || !end) {
+    const { start, end } = req.body || {};
+    const s = parseInstant(start);
+    const e = parseInstant(end);
+    // One job at a time: valid times, start first, at most a day long.
+    if (!s || !e || !(e > s) || e - s > 24 * 3600000) {
       return res.status(400).json({ available: false });
     }
 

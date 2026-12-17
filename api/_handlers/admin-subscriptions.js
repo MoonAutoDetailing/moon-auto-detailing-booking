@@ -1,3 +1,4 @@
+import { customerSearchFilter } from "../_searchFilter.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { getEffectiveWindowEnd, getBookingOpensDate, toNYDate, todayNY } from "../_subscriptions/lifecycle.js";
 import { previewNextWindow } from "../_subscriptions/memberContext.js";
@@ -82,7 +83,7 @@ export default async function handler(req, res) {
       const { data: customers } = await supabase
         .from("customers")
         .select("id")
-        .or(`full_name.ilike.%${q}%,email.ilike.%${q}%,phone.ilike.%${q}%`)
+        .or(customerSearchFilter(q) || "id.is.null")
         .limit(500);
       const customerIds = (customers || []).map((c) => c.id);
       if (customerIds.length > 0) {

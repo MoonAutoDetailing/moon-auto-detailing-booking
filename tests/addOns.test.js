@@ -136,7 +136,10 @@ const DRAFT = "11111111-2222-4333-8444-555555555555";
 const P1 = `requests/${DRAFT}/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee.jpg`;
 const P2 = `requests/${DRAFT}/aaaaaaaa-bbbb-4ccc-8ddd-ffffffffffff.jpg`;
 function storageWith(names) {
-  return { storage: { from: () => ({ list: async () => ({ data: names.map((name) => ({ name })), error: null }) }) } };
+  return {
+    storage: { from: () => ({ list: async () => ({ data: names.map((name) => ({ name })), error: null }) }) },
+    from: () => ({ select: () => ({ in: async () => ({ data: [], error: null }) }) }),
+  };
 }
 
 test("request photos must be in this draft's folder and really uploaded", async () => {

@@ -1,9 +1,6 @@
+import { customerSearchFilter } from "../_searchFilter.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { getServiceClient } from "../_supabase.js";
-
-function escapeIlike(value) {
-  return String(value || "").replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_");
-}
 
 function parseLimit(value) {
   const n = Number.parseInt(value, 10);
@@ -195,10 +192,8 @@ export default async function handler(req, res) {
       .select("*", { count: "exact" });
 
     if (q) {
-      const safe = escapeIlike(q);
-      query = query.or(
-        `full_name.ilike.%${safe}%,email.ilike.%${safe}%,phone.ilike.%${safe}%,address.ilike.%${safe}%,company_name.ilike.%${safe}%,crm_notes.ilike.%${safe}%`
-      );
+      const filter = customerSearchFilter(q, ["address", "company_name", "crm_notes"]);
+      if (filter) query = query.or(filter);
     }
     if (lifecycleStage) {
       query = query.eq("lifecycle_stage", lifecycleStage);

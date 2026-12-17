@@ -1,3 +1,4 @@
+import { customerSearchFilter } from "../_searchFilter.js";
 
 import { createClient } from "@supabase/supabase-js";
 import { DateTime } from "luxon";
@@ -21,15 +22,8 @@ export const STATUS_GROUPS = {
   rescheduled: ["reschedule_requested", "rescheduled"]
 };
 
-/** Customer search terms are matched against name, email and phone; PostgREST-safe. */
-export function customerSearchFilter(q) {
-  const safe = String(q || "").replace(/[%,()*]/g, " ").trim();
-  if (!safe) return null;
-  const digits = safe.replace(/\D/g, "");
-  const parts = [`full_name.ilike.%${safe}%`, `email.ilike.%${safe}%`];
-  if (digits.length >= 3) parts.push(`phone.ilike.%${digits.split("").join("%")}%`);
-  return parts.join(",");
-}
+// Customer search lives in _searchFilter.js (shared with the other customer searches).
+export { customerSearchFilter };
 
 export default async function handler(req, res) {
    try {

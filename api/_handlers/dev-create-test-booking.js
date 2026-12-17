@@ -1,14 +1,21 @@
 import crypto from "crypto";
 import { getServiceClient } from "../_supabase.js";
+import verifyAdmin from "../_verifyAdmin.js";
 
 export default async function handler(req, res) {
   if (process.env.VERCEL_ENV === "production") {
     return res.status(404).json({ error: "Not found" });
   }
+  // Test-data helper for previews: an owner or manager must be signed in.
+  try {
+    await verifyAdmin(req);
+  } catch (err) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
 
   // Generate unique email so the endpoint can be run repeatedly
   const uuid = crypto.randomUUID();
-  const testEmail = `darrenwmoon1010+test-${crypto.randomUUID()}@gmail.com`;
+  const testEmail = `test-${crypto.randomUUID()}@example.com`;
 
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -41,7 +48,8 @@ export default async function handler(req, res) {
     address: "123 Test Street",
   });
   if (custErr) {
-    return res.status(500).json({ ok: false, message: "Customer insert: " + custErr.message });
+    console.error("dev-create-test-booking: Customer insert failed", custErr);
+    return res.status(500).json({ ok: false, message: "Customer insert failed" });
   }
 
   const { error: vehErr } = await supabase.from("vehicles").insert({
@@ -53,7 +61,8 @@ export default async function handler(req, res) {
     vehicle_size: "midsized",
   });
   if (vehErr) {
-    return res.status(500).json({ ok: false, message: "Vehicle insert: " + vehErr.message });
+    console.error("dev-create-test-booking: Vehicle insert failed", vehErr);
+    return res.status(500).json({ ok: false, message: "Vehicle insert failed" });
   }
 
   const { data: variants, error: varErr } = await supabase
@@ -61,7 +70,8 @@ export default async function handler(req, res) {
     .select("id")
     .limit(1);
   if (varErr || !variants?.length) {
-    return res.status(500).json({ ok: false, message: "No service_variant found: " + (varErr?.message || "empty") });
+    console.error("dev-create-test-booking: No service variant found", varErr);
+    return res.status(500).json({ ok: false, message: "No service variant found" });
   }
   const serviceVariantId = variants[0].id;
 
@@ -108,7 +118,7 @@ export default async function handler(req, res) {
 
   if (!bookingRow) {
     console.error("dev-create-test-booking: failed to insert after retries", insertErr);
-    return res.status(500).json({ ok: false, message: insertErr?.message || "Booking insert failed" });
+    return res.status(500).json({ ok: false, message: "Booking insert failed" });
   }
 
   return res.status(200).json({

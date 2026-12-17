@@ -65,7 +65,7 @@ export default async function handler(req, res) {
     const interestLabel = row.interest === "one_time_detail" ? "One-time detail" : "Maintenance Program";
     await sendBookingEmail({
       to: ADMIN_EMAIL,
-      subject: `New waitlist sign-up: ${row.full_name}`,
+      subject: `New waitlist sign-up: ${String(row.full_name || "").replace(/[\r\n]+/g, " ").slice(0, 80)}`,
       html: `
         <p><strong>${escapeHtml(row.full_name)}</strong> joined the waitlist.</p>
         <p>Interest: ${escapeHtml(interestLabel)}${row.preferred_plan ? ` (${escapeHtml(row.preferred_plan)})` : ""}</p>
