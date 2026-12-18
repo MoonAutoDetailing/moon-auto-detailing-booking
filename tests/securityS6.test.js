@@ -21,7 +21,7 @@ test("every response gets the security headers; frames allowed from our own page
   assert.equal(get("X-Frame-Options"), "SAMEORIGIN"); // admin embeds staff.html
   assert.equal(get("Referrer-Policy"), "strict-origin-when-cross-origin"); // not no-referrer: Maps key
   assert.match(get("Permissions-Policy"), /geolocation=\(self\)/); // crew clock-in
-  assert.match(get("Content-Security-Policy-Report-Only"), /frame-ancestors 'self'/);
+  assert.match(get("Content-Security-Policy"), /frame-ancestors 'self'/);
   assert.ok(!existsSync(new URL("../api/vercel.json", import.meta.url)));
 });
 
