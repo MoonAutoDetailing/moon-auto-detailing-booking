@@ -28,3 +28,12 @@ test("missing service account fails loudly", () => {
   delete process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
   assert.throws(() => getCalendarClient(), /Missing env GOOGLE_SERVICE_ACCOUNT_JSON/);
 });
+
+test("service-account credentials work pasted as raw JSON or base64", async () => {
+  const { parseServiceAccount } = await import("../api/_googleCalendar.js");
+  const json = JSON.stringify({ client_email: "svc@x.iam.gserviceaccount.com", private_key: "-----BEGIN PRIVATE KEY-----\\nabc\\n-----END PRIVATE KEY-----\\n" });
+  assert.equal(parseServiceAccount(json).client_email, "svc@x.iam.gserviceaccount.com");
+  assert.equal(parseServiceAccount("  " + json + "\n").client_email, "svc@x.iam.gserviceaccount.com");
+  assert.equal(parseServiceAccount(Buffer.from(json).toString("base64")).client_email, "svc@x.iam.gserviceaccount.com");
+  assert.throws(() => parseServiceAccount("not json"), /not valid service-account JSON/);
+});

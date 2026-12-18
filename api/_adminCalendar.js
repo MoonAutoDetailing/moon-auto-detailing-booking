@@ -1,13 +1,12 @@
 import { google } from "googleapis";
 import { requireEnv } from "./_supabase.js";
+import { parseServiceAccount } from "./_googleCalendar.js";
 
 /**
  * Get Google Calendar API client with write scope. Used by admin availability endpoints only.
  */
 async function getCalendarClient() {
-  const raw = requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON");
-  const decoded = Buffer.from(raw, "base64").toString("utf8");
-  const creds = JSON.parse(decoded);
+  const creds = parseServiceAccount(requireEnv("GOOGLE_SERVICE_ACCOUNT_JSON"));
   const privateKey = creds.private_key?.replace(/\\n/g, "\n");
   if (!creds.client_email || !privateKey) {
     throw new Error("Invalid GOOGLE_SERVICE_ACCOUNT_JSON");
