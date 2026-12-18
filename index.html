@@ -3206,21 +3206,15 @@ function isBookingWithinBusinessRules(startLocal, endLocal) {
         .map(v => {
           const cat = v.service?.category ?? "Unknown Category";
           const lvl = (v.service?.level ?? "?");
-          let displayPrice = v.price;
-          if (SUBSCRIPTION_MODE) {
-            const subPrice = subscriptionPriceCache.find(p =>
-              p.service_category === SUBSCRIPTION_CATEGORY &&
-              p.frequency === SUBSCRIPTION_FREQUENCY &&
-              p.vehicle_size === v.vehicle_size
-            );
-            if (subPrice) {
-              displayPrice = subPrice.price;
-            }
-          }
+          // Plans: the first visit is charged at the full price, later visits at the plan price.
+          const planPrice = planVisitPrice(v);
+          const priceText = planPrice != null
+            ? `First visit $${v.price}, then $${planPrice} per visit`
+            : `$${v.price}`;
           const popularTag = isMostPopularVariant(v) ? " — Most popular" : "";
           const label = cat === QUOTE_SERVICE_CATEGORY
             ? `Paint correction quote visit (${v.vehicle_size}) — ${v.duration_minutes} min — Free`
-            : `${uiCategoryLabel(cat)} — Level ${lvl} (${v.vehicle_size}) — ${v.duration_minutes} min — $${displayPrice}${popularTag}`;
+            : `${uiCategoryLabel(cat)} — Level ${lvl} (${v.vehicle_size}) — ${v.duration_minutes} min — ${priceText}${popularTag}`;
           return { id: v.id, label };
         });
 
@@ -3241,11 +3235,27 @@ function isBookingWithinBusinessRules(startLocal, endLocal) {
       }
     }
 
+    // Per-visit member prices for plans (served by the API; the table isn't public).
     async function loadSubscriptionPrices() {
-      const { data } = await supabase
-        .from("subscription_prices")
-        .select("*");
-      subscriptionPriceCache = data || [];
+      if (!SUBSCRIPTION_MODE) return;
+      try {
+        const res = await fetch("/api/get-subscription-prices");
+        const data = await res.json().catch(() => ({}));
+        subscriptionPriceCache = res.ok ? (data.prices || []) : [];
+      } catch {
+        subscriptionPriceCache = [];
+      }
+    }
+
+    // The plan's member price for a variant, or null. The first visit is full price.
+    function planVisitPrice(v) {
+      if (!SUBSCRIPTION_MODE || !v) return null;
+      const p = subscriptionPriceCache.find(p =>
+        p.service_category === SUBSCRIPTION_CATEGORY &&
+        p.frequency === SUBSCRIPTION_FREQUENCY &&
+        p.vehicle_size === v.vehicle_size
+      );
+      return p ? Number(p.price) : null;
     }
 
     async function loadServiceVariants() {
@@ -3858,6 +3868,10 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         const price = l.price == null ? "Quote" : `${l.starting_price ? "from " : ""}${fmt(l.price)}`;
         return `<div class="review-modal-pricing-row"><span>${escapeHtml(l.name + qty + secs)}</span><span>${price}</span></div>`;
       }).join("");
+      const reviewPlanPrice = planVisitPrice(selectedVariant);
+      const planPriceNote = reviewPlanPrice != null
+        ? `<p class="review-modal-line" style="font-size:13px;margin-top:8px;">This first visit is charged at the full price. After it, each plan visit is ${fmt(reviewPlanPrice)} plus any travel fee.</p>`
+        : "";
       const startingNoticeBlock = draft.has_starting_price
         ? `<p class="review-modal-line" style="font-size:13px;color:#92400e;background:#fef3c7;border-radius:8px;padding:8px 10px;margin-top:8px;">Some prices are starting prices${draft.add_ons_quote_pending ? " and quote items are priced after we review your request" : ""}. The final price depends on your vehicle’s condition. We review your photos and will tell you before your appointment if it changes.</p>`
         : "";
@@ -3894,6 +3908,7 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
             <div class="review-modal-pricing-row"><span>Travel fee</span><span>${fmt(travelFee)}</span></div>
             ${discountBlock}
             <div class="review-modal-pricing-row review-modal-total"><span>${draft.has_starting_price ? "Estimated total" : "Total"}</span><span>${fmt(total)}${draft.add_ons_quote_pending ? " + quote" : ""}</span></div>
+            ${planPriceNote}
             ${startingNoticeBlock}
           </div>
         </div>
