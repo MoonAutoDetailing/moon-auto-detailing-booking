@@ -485,7 +485,7 @@ function wireBook() {
       clearTimeout(searchTimer);
       const q = search.value.trim();
       searchTimer = setTimeout(async () => {
-        if (q.length < 2) { bk.results = []; app.querySelector("#bkResults").innerHTML = ""; return; }
+        if (q.length < 3) { bk.results = []; app.querySelector("#bkResults").innerHTML = ""; return; }
         try {
           bk.results = (await api(`/api/admin-search-customers?q=${encodeURIComponent(q)}`)).customers || [];
           const box = app.querySelector("#bkResults");

@@ -3,7 +3,7 @@
  * Smoke test for Admin Book Customer backend APIs.
  *
  * Usage:
- *   BASE_URL=https://your-preview-or-prod-like-url ADMIN_PASSWORD=... \
+ *   BASE_URL=https://your-preview-or-prod-like-url SMOKE_EMAIL=... SMOKE_PASSWORD=... \
  *   [VERCEL_PROTECTION_BYPASS=...] [TEST_SERVICE_ADDRESS="11 Grant Street, Cohoes, New York, 12047"] \
  *   node scripts/smoke-test-admin-create-booking.js
  *
@@ -23,8 +23,9 @@
  *   - admin custom-price confirmed booking creation
  */
 
+import { assertSafeTarget, requireSmokeLogin, smokeCredentials } from "./_smokeAuth.js";
 const BASE_URL = (process.env.BASE_URL || "").replace(/\/$/, "");
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+assertSafeTarget(BASE_URL);
 const BYPASS = process.env.VERCEL_PROTECTION_BYPASS;
 const TEST_SERVICE_ADDRESS = process.env.TEST_SERVICE_ADDRESS || "11 Grant Street, Cohoes, New York, 12047";
 
@@ -91,16 +92,16 @@ async function readJson(res) {
 }
 
 async function adminLogin() {
-  const url = apiUrl("admin-login");
+  const url = apiUrl("staff-login");
   const res = await fetch(url, {
     method: "POST",
     headers: headers(true),
-    body: JSON.stringify({ password: ADMIN_PASSWORD })
+    body: JSON.stringify(smokeCredentials())
   });
   appendCookie(responseCookie(res));
   const { json, text } = await readJson(res);
   if (!res.ok || !json.token) {
-    throw new Error(`admin-login failed: endpoint=${url} HTTP ${res.status} response=${text}`);
+    throw new Error(`staff-login failed: endpoint=${url} HTTP ${res.status} response=${text}`);
   }
   adminSession = json.token;
 }
@@ -234,7 +235,7 @@ function manualBookingBody({ customerId, vehicleId, service, day, hour, status }
 
 async function main() {
   requireEnv("BASE_URL", BASE_URL);
-  requireEnv("ADMIN_PASSWORD", ADMIN_PASSWORD);
+  requireSmokeLogin();
 
   console.log("Admin Create Booking Smoke Test");
   console.log("BASE_URL:", BASE_URL);

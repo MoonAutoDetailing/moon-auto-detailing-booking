@@ -3,12 +3,13 @@
  * Smoke test for CRM admin APIs.
  *
  * Usage:
- *   BASE_URL=https://your-preview-or-prod-like-url ADMIN_PASSWORD=... \
+ *   BASE_URL=https://your-preview-or-prod-like-url SMOKE_EMAIL=... SMOKE_PASSWORD=... \
  *   [VERCEL_PROTECTION_BYPASS=...] node scripts/smoke-test-crm-api.js
  */
 
+import { assertSafeTarget, requireSmokeLogin, smokeCredentials } from "./_smokeAuth.js";
 const BASE_URL = (process.env.BASE_URL || "").replace(/\/$/, "");
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+assertSafeTarget(BASE_URL);
 const BYPASS = process.env.VERCEL_PROTECTION_BYPASS;
 
 let adminSession = null;
@@ -91,8 +92,8 @@ async function requestJson(method, path, body) {
 }
 
 async function adminLogin() {
-  const result = await requestJson("POST", "/api/admin-login", { password: ADMIN_PASSWORD });
-  assert(result.ok && result.json?.token, `admin-login failed: HTTP ${result.status} response=${result.text}`);
+  const result = await requestJson("POST", "/api/staff-login", smokeCredentials());
+  assert(result.ok && result.json?.token, `staff-login failed: HTTP ${result.status} response=${result.text}`);
   adminSession = result.json.token;
 }
 
@@ -116,7 +117,7 @@ function futureIso(minutesFromNow) {
 
 async function main() {
   requireEnv("BASE_URL", BASE_URL);
-  requireEnv("ADMIN_PASSWORD", ADMIN_PASSWORD);
+  requireSmokeLogin();
 
   console.log("CRM API Smoke Test");
   console.log("BASE_URL:", BASE_URL);

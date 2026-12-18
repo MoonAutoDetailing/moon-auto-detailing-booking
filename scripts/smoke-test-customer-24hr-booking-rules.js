@@ -11,7 +11,9 @@
  * HTTP non-2xx or ok:false with code WITHIN_24_HOURS for both endpoints.
  */
 
+import { assertSafeTarget, requireSmokeLogin, smokeCredentials } from "./_smokeAuth.js";
 const BASE_URL = (process.env.BASE_URL || "").replace(/\/$/, "");
+assertSafeTarget(BASE_URL);
 const TOKEN = process.env.TEST_MANAGE_TOKEN_WITHIN_24H;
 const BYPASS = process.env.VERCEL_PROTECTION_BYPASS;
 const WITHIN_24_HOURS_MESSAGE = "Because your appointment is within 24 hours, online cancellations or reschedule requests are no longer available. Please call or text Darren at (518) 496-3691 to request a cancellation or reschedule.";

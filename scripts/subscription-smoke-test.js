@@ -17,7 +17,9 @@
  *   [VERCEL_PROTECTION_BYPASS=<token>] node scripts/subscription-smoke-test.js
  */
 
+import { assertSafeTarget, requireSmokeLogin, smokeCredentials } from "./_smokeAuth.js";
 const BASE_URL = process.env.PUBLIC_BASE_URL?.replace(/\/$/, "") || "";
+assertSafeTarget(BASE_URL);
 const CRON_SECRET = process.env.CRON_SECRET;
 const BYPASS = process.env.VERCEL_PROTECTION_BYPASS;
 

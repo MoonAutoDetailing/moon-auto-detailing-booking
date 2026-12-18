@@ -8,7 +8,7 @@
  *   PUBLIC_BASE_URL
  *   SUPABASE_URL
  *   SUPABASE_SERVICE_ROLE_KEY
- *   ADMIN_PASSWORD
+ *   SMOKE_EMAIL, SMOKE_PASSWORD (an owner/manager account on the test database)
  *
  * Optional:
  *   VERCEL_PROTECTION_BYPASS — preview protection bypass
@@ -16,14 +16,15 @@
  *   RESEND_API_KEY — if missing, script still runs but email send verification is best-effort
  *
  * Run:
- *   PUBLIC_BASE_URL=<url> SUPABASE_URL=<url> SUPABASE_SERVICE_ROLE_KEY=<key> ADMIN_PASSWORD=<pwd> \
+ *   PUBLIC_BASE_URL=<url> SUPABASE_URL=<url> SUPABASE_SERVICE_ROLE_KEY=<key> SMOKE_EMAIL=<owner email> SMOKE_PASSWORD=<pwd> \
  *   [CRON_SECRET=<secret>] [VERCEL_PROTECTION_BYPASS=<token>] node scripts/subscription-email-smoke-test.js
  */
 
+import { assertSafeTarget, requireSmokeLogin, smokeCredentials } from "./_smokeAuth.js";
 const BASE_URL = (process.env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
+assertSafeTarget(BASE_URL);
 const BYPASS = process.env.VERCEL_PROTECTION_BYPASS;
 const CRON_SECRET = process.env.CRON_SECRET;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 function requireEnv(name, value) {
   if (!value) {
@@ -68,15 +69,15 @@ function adminHeaders() {
 
 async function ensureAdminAuth() {
   if (adminSession) return true;
-  requireEnv("ADMIN_PASSWORD", ADMIN_PASSWORD);
-  const res = await fetch(apiUrl("admin-login"), {
+  requireSmokeLogin();
+  const res = await fetch(apiUrl("staff-login"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ password: ADMIN_PASSWORD })
+    body: JSON.stringify(smokeCredentials())
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.token) {
-    console.error("admin-login failed:", res.status, data);
+    console.error("staff-login failed:", res.status, data);
     process.exit(1);
   }
   adminSession = data.token;
@@ -147,7 +148,7 @@ async function main() {
   requireEnv("PUBLIC_BASE_URL", BASE_URL);
   requireEnv("SUPABASE_URL", process.env.SUPABASE_URL);
   requireEnv("SUPABASE_SERVICE_ROLE_KEY", process.env.SUPABASE_SERVICE_ROLE_KEY);
-  requireEnv("ADMIN_PASSWORD", ADMIN_PASSWORD);
+  requireSmokeLogin();
 
   const { createClient } = await import("@supabase/supabase-js");
   supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
