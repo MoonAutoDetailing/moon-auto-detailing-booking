@@ -1,4 +1,4 @@
-// Add-on picker for the booking page (index.html, step 3 "Service Selection").
+// Add-on picker for the booking page (/booking/, step 3 "Service Selection").
 // Draws the add-ons that fit the chosen package, carpet/seat sections, quantities, the
 // photos some add-ons need, the starting-price notice and the Level 2 upgrade nudge.
 // Prices and time come from /lib/addOns.js — the same code the server checks them with.

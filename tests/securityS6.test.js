@@ -33,7 +33,7 @@ test("tests, scripts and docs stay off the public site; lib/ and package files s
 });
 
 test("no page uses the retired shared-password login", () => {
-  for (const p of ["admin.html", "crm.html", "staff.html", "staff-login.html", "index.html"]) {
+  for (const p of ["admin.html", "crm.html", "staff.html", "staff-login.html", "booking/index.html"]) {
     assert.ok(!read(p).includes("/api/admin-login"), `${p} still calls admin-login`);
   }
   assert.match(read("crm.html"), /\/api\/staff-login/);
@@ -53,9 +53,9 @@ test("owner/manager tokens aren't written to localStorage; sign-outs clear every
 });
 
 test("the booking page holds no Supabase key and loads no Supabase library", () => {
-  const html = read("index.html");
+  const html = read("booking/index.html");
   assert.ok(!html.includes("supabase-js"));
-  assert.ok(!/eyJhbGci/.test(html), "a Supabase JWT key is still in index.html");
+  assert.ok(!/eyJhbGci/.test(html), "a Supabase JWT key is still in booking/index.html");
   assert.ok(!html.includes("SUPABASE_ANON_KEY"));
   assert.match(html, /\/api\/get-service-variants/);
 });

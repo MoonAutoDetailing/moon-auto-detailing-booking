@@ -25,24 +25,24 @@ export function getPublicBaseUrl() {
 
 export function buildManageUrl(manageToken) {
   const baseUrl = getPublicBaseUrl();
-  return `${baseUrl}/manage-booking.html?token=${manageToken}`;
+  return `${baseUrl}/booking/manage?token=${manageToken}`;
 }
 
 /** Manage Subscription link: use activation booking manage_token (not subscription id). */
 export function buildManageSubscriptionUrl(manageToken) {
   const baseUrl = getPublicBaseUrl();
-  return `${baseUrl}/manage-subscription.html?token=${manageToken}`;
+  return `${baseUrl}/booking/my-plan?token=${manageToken}`;
 }
 
 /** Member booking page for a plan (same token as the plan portal). */
 export function buildMemberBookingUrl(manageToken) {
   const baseUrl = getPublicBaseUrl();
-  return `${baseUrl}/member-booking.html?token=${manageToken}`;
+  return `${baseUrl}/booking/member?token=${manageToken}`;
 }
 
 export function buildRescheduleUrl(rescheduleToken) {
   const baseUrl = getPublicBaseUrl();
-  return `${baseUrl}/index.html?reschedule_token=${rescheduleToken}`;
+  return `${baseUrl}/booking/?reschedule_token=${rescheduleToken}`;
 }
 
 export function formatServiceName(booking) {

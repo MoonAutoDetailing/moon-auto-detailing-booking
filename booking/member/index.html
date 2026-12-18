@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="/NewLogoColor.png" type="image/png" />
   <title>Book Your Maintenance Service — Moon Auto Detailing</title>
+  <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -109,7 +110,7 @@
     const $ = (id) => document.getElementById(id);
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const money = (n) => "$" + Number(n || 0).toFixed(2).replace(/\.00$/, "");
-    const portalUrl = "/manage-subscription.html?token=" + encodeURIComponent(token || "");
+    const portalUrl = "/booking/my-plan?token=" + encodeURIComponent(token || "");
     let ctx = null;
     let selectedDay = null;
     let selectedSlot = null; // { start, meta }
@@ -143,7 +144,7 @@
       $("content").hidden = true;
       $("error").hidden = false;
       $("error").innerHTML = `<h2 style="margin-top:0">We couldn't open your booking page</h2><p class="muted">${esc(msg)}</p>
-        <a class="btn btn-secondary" href="/subscription-login.html">Get a new access link</a>`;
+        <a class="btn btn-secondary" href="/booking/plan-login">Get a new access link</a>`;
     }
 
     function priceLine(price) {
@@ -172,7 +173,7 @@
         html = `<h2>You're booked</h2>
           <p>Your service for this window is scheduled for <strong>${esc(fmtDateTime(n.booking.scheduled_start))}</strong>.</p>
           <p class="muted">${esc(n.booking.service_address || "")}</p>
-          <a class="btn btn-secondary" href="/manage-booking.html?token=${encodeURIComponent(n.booking.manage_token)}">Manage this appointment</a>`;
+          <a class="btn btn-secondary" href="/booking/manage?token=${encodeURIComponent(n.booking.manage_token)}">Manage this appointment</a>`;
       } else if (n.phase === "upcoming") {
         html = `<h2>Your next service window</h2>
           <div class="window-banner"><strong>${esc(win)}</strong>Booking opens ${esc(fmtDate(n.opens_on, { weekday: "long", month: "long", day: "numeric" }))}. We'll email you a reminder then.</div>`;
@@ -315,7 +316,7 @@
         $("successCard").innerHTML = `<h2>You're all set!</h2>
           <p>We've received your request for <strong>${esc(fmtDateTime(selectedSlot.start))}</strong>. You'll get a confirmation email once it's confirmed.</p>
           <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
-            <a class="btn btn-secondary" href="/manage-booking.html?token=${encodeURIComponent(json.manage_token)}">Manage appointment</a>
+            <a class="btn btn-secondary" href="/booking/manage?token=${encodeURIComponent(json.manage_token)}">Manage appointment</a>
             <a class="btn btn-secondary" href="${portalUrl}">Back to your plan</a></p>`;
         $("successCard").scrollIntoView({ behavior: "smooth" });
       } catch (err) {

@@ -662,10 +662,10 @@ async function main() {
   }
 
   // ---------- Manage link / content note ----------
-  results.push({ name: "Manage link / email content", status: "SKIP", details: "Runtime smoke verifies business actions only. Verify manually in staging that subscription emails include /manage-subscription.html?token= (activation booking manage_token)." });
+  results.push({ name: "Manage link / email content", status: "SKIP", details: "Runtime smoke verifies business actions only. Verify manually in staging that subscription emails include /booking/my-plan?token= (activation booking manage_token)." });
   console.log("\n--- Manage link / email content ---");
   console.log("SKIP");
-  console.log("Runtime smoke verifies business actions only. Verify manually in staging that subscription emails include /manage-subscription.html?token= (activation booking manage_token).");
+  console.log("Runtime smoke verifies business actions only. Verify manually in staging that subscription emails include /booking/my-plan?token= (activation booking manage_token).");
 
   // ---------- Summary ----------
   const passed = results.filter((r) => r.status === "PASS").length;

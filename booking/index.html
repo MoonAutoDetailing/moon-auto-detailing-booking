@@ -4,7 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="icon" href="/NewLogoColor.png" type="image/png" />
-  <title>Moon Auto Detailing — Booking</title>
+  <title>Book a Mobile Car Detail | Moon Auto Detailing</title>
+  <meta name="description" content="Book mobile auto detailing with Moon Auto Detailing. Pick your service and an open time, and we come to you. Serving Columbia and Albany counties, NY." />
+  <link rel="canonical" href="https://moonautodetailingbooking.com/booking/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -1818,14 +1820,14 @@ body.help-modal-open {
         <p>Through the winter, we're exclusively servicing vehicles enrolled in our Maintenance Programs. New bookings will reopen in the spring.</p>
         <div class="off-season-members">
           <strong>Already a Maintenance member?</strong>
-          <p>Your service continues all winter. Book your next cycle from your <a href="/subscription-login.html">subscription portal</a>.</p>
+          <p>Your service continues all winter. Book your next cycle from your <a href="/booking/plan-login">subscription portal</a>.</p>
         </div>
         <div class="starter-actions">
           <a href="#waitlist" class="starter-action-card starter-action-card--primary" data-scroll-waitlist>
             <strong>Join the Waitlist</strong>
             <span>Get first access to next season's Maintenance Programs and spring openings.</span>
           </a>
-          <a href="/booking-lookup.html" class="starter-action-card">
+          <a href="/booking/find" class="starter-action-card">
             <strong>Find Existing Booking</strong>
             <span>Already on the calendar? Look up or manage your booking.</span>
           </a>
@@ -1908,7 +1910,7 @@ body.help-modal-open {
         <h2>How can we help today?</h2>
         <p>Choose the path that fits where you are. You can manage an existing request, get a quick package recommendation, or start a new booking.</p>
         <div class="starter-actions">
-          <a href="/booking-lookup.html" class="starter-action-card">
+          <a href="/booking/find" class="starter-action-card">
             <strong>Find Existing Booking</strong>
             <span>Look up or manage a booking you already requested.</span>
           </a>
@@ -1924,11 +1926,11 @@ body.help-modal-open {
       </div>
     </section>
 
-    <!-- Season switch: /season.js sets window.MAD_SEASON_CLOSED for this page, maintenance.html and the server. -->
+    <!-- Season switch: /season.js sets window.MAD_SEASON_CLOSED for this page, /booking/maintenance and the server. -->
     <script src="/season.js"></script>
     <script>
       // Off-season view for the booking page. Reschedule links still reach the booking form
-      // while closed. Maintenance members book through member-booking.html.
+      // while closed. Maintenance members book through /booking/member.
       (function () {
         var params = new URLSearchParams(window.location.search);
         var offSeasonView = window.MAD_SEASON_CLOSED && !params.get("reschedule_token");
@@ -2147,7 +2149,7 @@ Want to keep your vehicle consistently clean?
 <strong>Join a Maintenance Plan and save on recurring details.</strong>
 </div>
 
-<a href="/maintenance.html" style="
+<a href="/booking/maintenance" style="
 display:inline-block;
 margin-top:10px;
 background:#7fb8e6;
@@ -3639,10 +3641,10 @@ const response = await fetch("/api/submit-reschedule", {
    const manageToken = result.manage_token;
 
 if (manageToken) {
-  window.location.href = `/manage-booking.html?token=${manageToken}`;
+  window.location.href = `/booking/manage?token=${manageToken}`;
 } else {
   // hard fallback
-  window.location.href = "/manage-booking.html";
+  window.location.href = "/booking/manage";
 }
     return; // CRITICAL: prevent booking flow below
   } catch (err) {
@@ -4072,7 +4074,7 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
           has_starting_price: draft.has_starting_price ?? false
         };
         sessionStorage.setItem("moon_booking_confirmation", JSON.stringify(confirmationPayload));
-        window.location.href = "/booking-confirmed.html";
+        window.location.href = "/booking/confirmed";
         return;
       } catch (e) {
         setStatus("bad", e?.message || "Unknown error");

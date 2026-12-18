@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" href="/NewLogoColor.png" type="image/png" />
 <title>Manage Your Booking — Moon Auto Detailing</title>
+<meta name="robots" content="noindex" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -47,7 +48,7 @@ body { font-family: "Poppins", system-ui, sans-serif; margin: 0; background: #00
     <div id="errorState" class="error-state hidden">
       <h2>Invalid or missing link</h2>
       <p>This page requires a valid booking link. Please use the link from your confirmation email, or request a new access link below.</p>
-      <a href="/booking-lookup.html" class="btn-link">Request access link</a>
+      <a href="/booking/find" class="btn-link">Request access link</a>
       <p class="support-note">Need help? Reply to any email from us or contact us through our usual channels.</p>
     </div>
 
@@ -76,7 +77,7 @@ body { font-family: "Poppins", system-ui, sans-serif; margin: 0; background: #00
 </div>
 
 <script type="module">
-import { formatCurrency } from "./lib/formatCurrency.js";
+import { formatCurrency } from "/lib/formatCurrency.js";
 const token = new URLSearchParams(location.search).get("token");
 
 function showErrorState() {

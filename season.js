@@ -1,8 +1,8 @@
 // THE season switch for Moon Auto Detailing. This one line controls everything:
-//   - index.html shows the waitlist instead of the booking form (reschedule links still work)
-//   - maintenance.html turns plan buttons into "Join Waitlist"
+//   - /booking/ shows the waitlist instead of the booking form (reschedule links still work)
+//   - /booking/maintenance turns plan buttons into "Join Waitlist"
 //   - the server refuses public bookings and new subscriptions (api/_seasonStatus.js reads this file)
-// Maintenance members keep booking through member-booking.html either way.
+// Maintenance members keep booking through /booking/member either way.
 //
 // Closed for the season:  window.MAD_SEASON_CLOSED = true;
 // Open for the season:    window.MAD_SEASON_CLOSED = false;

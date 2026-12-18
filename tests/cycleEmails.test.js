@@ -58,7 +58,7 @@ test("book-now email: window dates, vehicle, member price, booking link", async 
   assert.match(e.subject, /Thu, Dec 10 – Wed, Dec 16/);
   assert.match(text(e.html), /2022 Cadillac Escalade/);
   assert.match(text(e.html), /member price is \$225/);
-  assert.match(e.html, /https:\/\/book\.example\.com\/member-booking\.html\?token=TOKEN123/);
+  assert.match(e.html, /https:\/\/book\.example\.com\/booking\/member\?token=TOKEN123/);
 });
 
 test("reminders use the extended end date and the right wording", async () => {
