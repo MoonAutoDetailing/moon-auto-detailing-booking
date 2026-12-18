@@ -2365,7 +2365,6 @@ const SUBSCRIPTION_CATEGORY = urlParams.get("category") || null;
 const OFF_SEASON_VIEW = window.MAD_OFF_SEASON_VIEW === true;
 
 
-    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/+esm";
     import { createAddOnPicker } from "/booking-add-ons.js";
     import { QUOTE_SERVICE_CATEGORY, serviceTakesAddOns } from "/lib/addOns.js";
     const DEBUG = false; // true shows the debug log panel and console output
@@ -2388,14 +2387,14 @@ const SLOT_MINUTES = 10;              // internal resolution
 const MIN_BOOKABLE_GAP_MINUTES = 120; // anti-fragment rule (2 hours)
 
     
-    const SUPABASE_URL = "https://qgmhugztrpiprnqmcyan.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnbWh1Z3p0cnBpcHJucW1jeWFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1MDk1NjMsImV4cCI6MjA4NjA4NTU2M30.Mo0uRGWCjU1fOa1br2P8j1ogEZf7mDm2JseV8DFnPwI";
-
-    if (!SUPABASE_URL.startsWith("http")) {
-      throw new Error("Set SUPABASE_URL and SUPABASE_ANON_KEY in index.html");
+    // The page reads its service list through /api (get-service-variants); it holds no
+    // Supabase key and loads no Supabase library.
+    async function fetchJson(url) {
+      const res = await fetch(url);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
     }
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // Elements
     const elVehicleSize = document.getElementById("vehicleSize");
@@ -3264,10 +3263,12 @@ function isBookingWithinBusinessRules(startLocal, endLocal) {
 
                                               // Explicit embedded relation; DO NOT rely on implicit joins returning null silently
                                               //THIS IS SERVICE_VARIANTS NOT LOADING DEBUG 
-      const { data, error } = await supabase
-        .from("service_variants")
-        .select("id, vehicle_size, price, duration_minutes, service:services(category, level)")
-        .eq("active", true);
+      let data = null, error = null;
+      try {
+        data = (await fetchJson("/api/get-service-variants")).variants;
+      } catch (e) {
+        error = e;
+      }
 
       if (error) {
         setStatus("bad", "Failed to load services. See log.");
@@ -3495,17 +3496,12 @@ try {
   setStatus("bad", "Booking is missing service information.");
   return;
 }
-  const { data: variant, error: variantErr } = await supabase
-    .from("service_variants")
-    .select(`
-      id,
-      vehicle_size,
-      price,
-      duration_minutes,
-      service:services(category, level)
-    `)
-    .eq("id", b.service_variant_id)
-    .single();
+  let variant = null, variantErr = null;
+  try {
+    variant = (await fetchJson(`/api/get-service-variants?id=${encodeURIComponent(b.service_variant_id)}`)).variant;
+  } catch (e) {
+    variantErr = e;
+  }
 
   if (variantErr || !variant) {
     throw new Error("Failed loading service variant for reschedule.");

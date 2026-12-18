@@ -52,6 +52,10 @@ test("owner/manager tokens aren't written to localStorage; sign-outs clear every
   assert.ok(!read("staff.html").includes("localStorage.setItem(TOKEN_KEY"), "crew app must not copy admin tokens to localStorage");
 });
 
-test("supabase-js on the booking page is pinned to an exact version", () => {
-  assert.match(read("index.html"), /@supabase\/supabase-js@\d+\.\d+\.\d+\/\+esm/);
+test("the booking page holds no Supabase key and loads no Supabase library", () => {
+  const html = read("index.html");
+  assert.ok(!html.includes("supabase-js"));
+  assert.ok(!/eyJhbGci/.test(html), "a Supabase JWT key is still in index.html");
+  assert.ok(!html.includes("SUPABASE_ANON_KEY"));
+  assert.match(html, /\/api\/get-service-variants/);
 });

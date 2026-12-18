@@ -94,6 +94,7 @@ const ROUTES = {
   "get-availability": () => import("./_handlers/get-availability.js"),
   "get-add-ons": () => import("./_handlers/get-add-ons.js"),
   "get-subscription-prices": () => import("./_handlers/get-subscription-prices.js"),
+  "get-service-variants": () => import("./_handlers/get-service-variants.js"),
   "get-booking-by-token": () => import("./_handlers/get-booking-by-token.js"),
   "get-member-booking-context": () => import("./_handlers/get-member-booking-context.js"),
   "get-subscription-by-token": () => import("./_handlers/get-subscription-by-token.js"),
