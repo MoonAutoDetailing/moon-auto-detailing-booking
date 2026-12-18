@@ -25,7 +25,7 @@ export default async function handler(req, res) {
 
   try {
     // Closed season: the public booking page only offers the waitlist. Maintenance members
-    // book through member-booking.html (create-member-booking), which this does not affect.
+    // book through /booking/member (create-member-booking), which this does not affect.
     if (isSeasonClosed()) {
       return res.status(403).json({ ok: false, seasonClosed: true, message: SEASON_CLOSED_MESSAGE });
     }

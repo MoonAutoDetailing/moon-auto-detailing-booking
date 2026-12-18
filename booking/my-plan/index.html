@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="/NewLogoColor.png" type="image/png" />
   <title>Your Subscription — Moon Auto Detailing</title>
+  <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -631,7 +632,7 @@
       <h2>Invalid or missing link</h2>
       <p>This page requires a valid subscription link. Please use the link from your email, or request a new access link below.</p>
       <div class="action-row" style="justify-content: center; margin-top: 20px;">
-        <a href="/subscription-login.html" class="btn btn-primary">Request access link</a>
+        <a href="/booking/plan-login" class="btn btn-primary">Request access link</a>
       </div>
       <p class="support-note-invalid">Need help? Reply to any email from us or contact us through our usual channels.</p>
     </div>
@@ -724,7 +725,7 @@
       function niceDateTime(iso) {
         return new Date(iso).toLocaleString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
       }
-      const bookUrl = function () { return '/member-booking.html?token=' + encodeURIComponent(TOKEN); };
+      const bookUrl = function () { return '/booking/member?token=' + encodeURIComponent(TOKEN); };
 
       async function loadSubscription() {
         if (!TOKEN) return null;
@@ -765,7 +766,7 @@
         if (n.phase === 'booked' && n.booking) {
           html += '<div class="next-banner booked"><span class="big">You’re booked for ' + esc(niceDateTime(n.booking.scheduled_start)) + '</span>';
           html += esc(n.booking.service_address || '') + '</div>';
-          html += '<div class="next-actions"><a class="btn btn-secondary" href="/manage-booking.html?token=' + encodeURIComponent(n.booking.manage_token) + '">Reschedule or cancel this appointment</a></div>';
+          html += '<div class="next-actions"><a class="btn btn-secondary" href="/booking/manage?token=' + encodeURIComponent(n.booking.manage_token) + '">Reschedule or cancel this appointment</a></div>';
           html += '<p class="fine">This appointment covers your ' + esc(windowText) + ' service window. Payment is due after service.</p>';
         } else if (n.phase === 'bookable') {
           html += '<div class="next-banner"><span class="big">Book your service: ' + esc(windowText) + '</span>';

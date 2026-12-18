@@ -4,7 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="/NewLogoColor.png" type="image/png" />
-  <title>Moon Auto Detailing — Vehicle Maintenance Plans</title>
+  <title>Vehicle Maintenance Plans | Moon Auto Detailing</title>
+  <meta name="description" content="Keep your vehicle clean all year with a Moon Auto Detailing maintenance plan: recurring mobile detailing visits at member pricing. Compare plans and sign up." />
+  <link rel="canonical" href="https://moonautodetailingbooking.com/booking/maintenance" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -390,7 +392,7 @@
   <div class="page-container">
     <div id="seasonBanner" class="season-banner" hidden>
       <strong>Enrollment reopens in the spring</strong>
-      Our Maintenance members are the only clients we service through the winter. Choose a plan below to join the waitlist and we'll reach out before enrollment opens. Current members: book your next cycle from your <a href="/subscription.html">subscription portal</a>.
+      Our Maintenance members are the only clients we service through the winter. Choose a plan below to join the waitlist and we'll reach out before enrollment opens. Current members: book your next cycle from your <a href="/booking/plan-signup">subscription portal</a>.
     </div>
     <!-- Section 1: Hero -->
     <section class="hero">
@@ -402,7 +404,7 @@
         <li>No upfront payment required</li>
       </ul>
       <a href="#plans" class="btn-primary">Choose Your Plan</a>
-      <a href="/subscription.html" class="btn-secondary-hero" style="display:inline-block; margin-top:12px;">Manage Subscription</a>
+      <a href="/booking/plan-signup" class="btn-secondary-hero" style="display:inline-block; margin-top:12px;">Manage Subscription</a>
     </section>
 
     <!-- Section 2: How It Works -->
@@ -545,10 +547,10 @@
 
     function startPlan(freq, category) {
       if (SEASON_CLOSED) {
-        window.location.href = "/index.html?waitlist_source=maintenance_page&waitlist_plan=" + encodeURIComponent(category + "-" + freq) + "#waitlist";
+        window.location.href = "/booking/?waitlist_source=maintenance_page&waitlist_plan=" + encodeURIComponent(category + "-" + freq) + "#waitlist";
         return;
       }
-      window.location.href = "/index.html?subscription=1&frequency=" + freq + "&category=" + category;
+      window.location.href = "/booking/?subscription=1&frequency=" + freq + "&category=" + category;
     }
 
     document.querySelectorAll(".btn-plan").forEach(function (btn) {

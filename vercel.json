@@ -5,6 +5,58 @@
       "destination": "/api/router?__route=:route"
     }
   ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/booking/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/booking/",
+      "permanent": true
+    },
+    {
+      "source": "/manage-booking.html",
+      "destination": "/booking/manage",
+      "permanent": true
+    },
+    {
+      "source": "/booking-lookup.html",
+      "destination": "/booking/find",
+      "permanent": true
+    },
+    {
+      "source": "/booking-confirmed.html",
+      "destination": "/booking/confirmed",
+      "permanent": true
+    },
+    {
+      "source": "/member-booking.html",
+      "destination": "/booking/member",
+      "permanent": true
+    },
+    {
+      "source": "/maintenance.html",
+      "destination": "/booking/maintenance",
+      "permanent": true
+    },
+    {
+      "source": "/subscription.html",
+      "destination": "/booking/plan-signup",
+      "permanent": true
+    },
+    {
+      "source": "/subscription-login.html",
+      "destination": "/booking/plan-login",
+      "permanent": true
+    },
+    {
+      "source": "/manage-subscription.html",
+      "destination": "/booking/my-plan",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -32,6 +84,24 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://*.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://maps.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co https://maps.googleapis.com https://*.googleapis.com; worker-src 'self' blob:"
+        }
+      ]
+    },
+    {
+      "source": "/(admin|crm|staff|staff-login).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/booking/(manage|member|my-plan|confirmed|plan-login|find)(/.*)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
