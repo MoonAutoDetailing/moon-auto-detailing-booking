@@ -2,7 +2,7 @@ import { rememberCustomerAddress } from "../_customerAddresses.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { createBookingCore } from "../_createBookingCore.js";
 import { confirmBookingCore } from "../_confirmBookingCore.js";
-import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
+import { sendBookingCreatedEmailCore } from "../_email/sendBookingCreatedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "../_crmWorkflow.js";
 import { getServiceClient } from "../_supabase.js";
 

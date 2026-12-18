@@ -1,6 +1,6 @@
 import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
-import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
-import { formatServiceName } from "../../lib/email/_shared.js";
+import { sendRescheduleLinkEmailCore } from "../_email/sendRescheduleLinkEmail.js";
+import { formatServiceName } from "../_email/_shared.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
 
@@ -28,9 +28,6 @@ export default async function handler(req, res) {
 
   const token = body.token || body.manage_token;
 
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   const rl = await rateLimit(req, { key: "token-action", limit: 20, windowMs: 10 * 60 * 1000 });
   if (refuseIfLimited(res, rl)) return;

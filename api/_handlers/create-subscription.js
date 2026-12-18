@@ -1,5 +1,5 @@
 import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
-import { sendSubscriptionCreatedEmailCore } from "../../lib/email/sendSubscriptionCreatedEmail.js";
+import { sendSubscriptionCreatedEmailCore } from "../_email/sendSubscriptionCreatedEmail.js";
 import { isSeasonClosed, SEASON_CLOSED_MESSAGE } from "../_seasonStatus.js";
 import { normalizePlanCategory } from "../_subscriptions/cycleState.js";
 import { getServiceClient } from "../_supabase.js";
@@ -7,9 +7,6 @@ import { getServiceClient } from "../_supabase.js";
 const VALID_FREQUENCIES = ["biweekly", "monthly", "quarterly"];
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   const rl = await rateLimit(req, { key: "token-action", limit: 20, windowMs: 10 * 60 * 1000 });
   if (refuseIfLimited(res, rl)) return;

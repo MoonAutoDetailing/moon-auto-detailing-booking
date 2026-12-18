@@ -3,7 +3,7 @@ import verifyAdmin from "../_verifyAdmin.js";
 import { ensureCancellationFollowUpTask, reconcileCustomerLifecycle } from "../_crmWorkflow.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
-import { sendBookingCancelledEmailCore } from "../../lib/email/sendBookingCancelledEmail.js";
+import { sendBookingCancelledEmailCore } from "../_email/sendBookingCancelledEmail.js";
 
 // Optional sendEmail: true also sends the customer cancellation email after a successful
 // cancel (what the admin page used to do with a second call). Email failure never fails the
@@ -30,9 +30,6 @@ async function deleteGoogleEvent(booking) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-admin-session");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed" });

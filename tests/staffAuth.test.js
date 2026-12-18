@@ -101,18 +101,19 @@ test("role changes apply immediately, not at token expiry", async () => {
   await assert.rejects(verifyAdmin(req(token)), (e) => e.status === 403);
 });
 
-test("legacy shared-password tokens still work until switched off", async () => {
+test("legacy shared-password tokens are refused unless LEGACY_ADMIN_LOGIN=on", async () => {
   seed();
   const expires = String(Date.now() + 60_000);
   const sig = crypto.createHmac("sha256", "test-secret").update(expires).digest("hex");
   const legacy = `${expires}.${sig}`;
-  const result = await verifyAdmin(req(legacy));
-  assert.equal(result.admin.id, "legacy-admin");
-  assert.equal(result.admin.role, "owner");
+  delete process.env.LEGACY_ADMIN_LOGIN;
+  await assert.rejects(verifyAdmin(req(legacy)), /disabled/);
 
-  process.env.LEGACY_ADMIN_LOGIN = "off";
+  process.env.LEGACY_ADMIN_LOGIN = "on";
   try {
-    await assert.rejects(verifyAdmin(req(legacy)), /disabled/);
+    const result = await verifyAdmin(req(legacy));
+    assert.equal(result.admin.id, "legacy-admin");
+    assert.equal(result.admin.role, "owner");
   } finally {
     delete process.env.LEGACY_ADMIN_LOGIN;
   }

@@ -10,7 +10,7 @@
 // booking's previous status instead of assuming "confirmed".
 
 import { onBookingCompleted } from "./_subscriptions/cycleState.js";
-import { sendBookingCompletedEmailCore } from "../lib/email/sendBookingCompletedEmail.js";
+import { sendBookingCompletedEmailCore } from "./_email/sendBookingCompletedEmail.js";
 import { createFollowUpTaskIfMissing, reconcileCustomerLifecycle, syncCrmProfileStage } from "./_crmWorkflow.js";
 
 export const ALLOWED_PAYMENT_METHODS = ["Cash", "PayPal", "Venmo", "Check"];

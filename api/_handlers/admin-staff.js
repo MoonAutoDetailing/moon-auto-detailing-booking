@@ -10,7 +10,7 @@ import {
 } from "../_staffAuth.js";
 import { syncSafely } from "../_teamCoverage.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
-import { sendPayRateChangeEmail, payRateChangeKind } from "../../lib/email/sendPayRateChangeEmail.js";
+import { sendPayRateChangeEmail, payRateChangeKind } from "../_email/sendPayRateChangeEmail.js";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

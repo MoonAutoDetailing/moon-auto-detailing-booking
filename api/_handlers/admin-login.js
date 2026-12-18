@@ -11,8 +11,6 @@ function samePassword(given, expected) {
 }
 
 export default async function handler(req, res) {
-  console.log("admin-login: handler start");
-
   try {
     if (req.method !== "POST") {
       return res.status(405).json({ error: "Method not allowed" });
@@ -25,9 +23,9 @@ export default async function handler(req, res) {
       return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });
     }
 
-    // Tokens from this login are refused when LEGACY_ADMIN_LOGIN=off, so don't issue them.
+    // Retired: everyone signs in with their email (/api/staff-login).
     if (!legacyLoginEnabled()) {
-      return res.status(403).json({ error: "Shared password login is turned off. Sign in with your email." });
+      return res.status(410).json({ error: "The shared password login has been retired. Sign in with your email." });
     }
 
     const ADMIN_PASSWORD = requireEnv("ADMIN_PASSWORD");

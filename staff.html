@@ -277,15 +277,28 @@ if (EMBED) {
     if (label[btn.dataset.tab]) btn.lastChild.textContent = label[btn.dataset.tab];
   });
 }
+// Employees' tokens live on the phone (localStorage). Owner/manager tokens live in this tab
+// only (sessionStorage): an owner/manager token found in localStorage (from before this
+// change) is moved into the tab, so closing the browser signs them out.
+function tokenRole(t) {
+  try {
+    const part = String(t || "").split(".")[1] || "";
+    return JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/"))).role || null;
+  } catch { return null; }
+}
 let token = null;
-try { token = localStorage.getItem(TOKEN_KEY); } catch {}
+try {
+  const stored = localStorage.getItem(TOKEN_KEY);
+  if (stored && tokenRole(stored) === "employee") token = stored;
+  else if (stored) {
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.setItem(TOKEN_KEY, stored);
+  }
+} catch {}
 if (!token) {
   try {
-    const adminToken = sessionStorage.getItem("moon_admin_session");
-    if (adminToken && adminToken.startsWith("v2.")) {
-      token = adminToken;
-      localStorage.setItem(TOKEN_KEY, token);
-    }
+    const tabToken = sessionStorage.getItem(TOKEN_KEY) || sessionStorage.getItem("moon_admin_session");
+    if (tabToken && tabToken.startsWith("v2.")) token = tabToken;
   } catch {}
 }
 
@@ -302,6 +315,7 @@ const SCOPE_LABEL = { general: "Arrival & handoff", interior: "Interior", exteri
 
 function signOut() {
   try { localStorage.removeItem(TOKEN_KEY); } catch {}
+  try { sessionStorage.removeItem(TOKEN_KEY); } catch {}
   // Inside the admin, the admin page owns sign-in: reload it so it asks again.
   if (EMBED) { window.top.location.reload(); return; }
   window.location.replace("/staff-login.html?next=crew");

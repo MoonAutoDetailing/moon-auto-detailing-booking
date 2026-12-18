@@ -1,7 +1,7 @@
 import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { validateCustomerReschedule } from "../_subscriptions/cycleState.js";
-import { sendRescheduleSubmittedEmailCore } from "../../lib/email/sendRescheduleSubmittedEmail.js";
-import { formatServiceName } from "../../lib/email/_shared.js";
+import { sendRescheduleSubmittedEmailCore } from "../_email/sendRescheduleSubmittedEmail.js";
+import { formatServiceName } from "../_email/_shared.js";
 import { getServiceClient } from "../_supabase.js";
 import { validateBookingSlot, effectiveDurationMinutes } from "../_validateBookingSlot.js";
 import { businessDayOf, parseInstant } from "../_bookingRules.js";

@@ -81,10 +81,10 @@ mock.module("../api/_discountCode.js", { namedExports: { getActiveDiscountCode: 
 mock.module("../api/_verifyAdmin.js", { defaultExport: async () => ({ ok: true, admin: { id: "o1", role: "owner" } }) });
 mock.module("../api/_seasonStatus.js", { namedExports: { isSeasonClosed: () => false, SEASON_CLOSED_MESSAGE: "closed", parseSeasonFile: () => false } });
 mock.module("../api/_crmWorkflow.js", { namedExports: { ensureCancellationFollowUpTask: async () => {}, reconcileCustomerLifecycle: async () => {} } });
-mock.module("../lib/email/sendSubscriptionCreatedEmail.js", { namedExports: { sendSubscriptionCreatedEmailCore: async () => {} } });
-mock.module("../lib/email/sendBookingCancelledEmail.js", { namedExports: { sendBookingCancelledEmailCore: async () => ({ success: true }) } });
-mock.module("../lib/email/sendRescheduleLinkEmail.js", { namedExports: { sendRescheduleLinkEmailCore: async () => ({ success: true }) } });
-mock.module("../lib/email/sendBookingRescheduledEmail.js", { namedExports: { sendBookingRescheduledEmailCore: async () => ({ success: true }) } });
+mock.module("../api/_email/sendSubscriptionCreatedEmail.js", { namedExports: { sendSubscriptionCreatedEmailCore: async () => {} } });
+mock.module("../api/_email/sendBookingCancelledEmail.js", { namedExports: { sendBookingCancelledEmailCore: async () => ({ success: true }) } });
+mock.module("../api/_email/sendRescheduleLinkEmail.js", { namedExports: { sendRescheduleLinkEmailCore: async () => ({ success: true }) } });
+mock.module("../api/_email/sendBookingRescheduledEmail.js", { namedExports: { sendBookingRescheduledEmailCore: async () => ({ success: true }) } });
 
 const { getDayStartUtcForBusinessTZ } = await import("../api/_businessRules.js");
 const { checkAvailability } = await import("../api/_availability.js");

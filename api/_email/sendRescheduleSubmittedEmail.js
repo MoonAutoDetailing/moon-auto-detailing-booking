@@ -1,5 +1,5 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
-import { formatBookingTimeRange } from "../time/formatBookingTime.js";
+import { sendBookingEmail } from "../_sendEmail.js";
+import { formatBookingTimeRange } from "../../lib/time/formatBookingTime.js";
 import { buildManageUrl, pricingBlockHtml, esc } from "./_shared.js";
 
 export async function sendRescheduleSubmittedEmailCore({

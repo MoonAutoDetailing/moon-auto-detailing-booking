@@ -1,5 +1,5 @@
 import twilio from "twilio";
-import { sendBookingConfirmedEmailCore } from "../lib/email/sendBookingConfirmedEmail.js";
+import { sendBookingConfirmedEmailCore } from "./_email/sendBookingConfirmedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "./_crmWorkflow.js";
 import { loadBookingAddOns, loadAddOnCatalog, addOnCalendarBlock } from "./_addOns.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "./_googleCalendar.js";

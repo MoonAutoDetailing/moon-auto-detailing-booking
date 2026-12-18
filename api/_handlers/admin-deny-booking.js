@@ -1,6 +1,6 @@
 import { onBookingCancelled } from "../_subscriptions/cycleState.js";
 import verifyAdmin from "../_verifyAdmin.js";
-import { sendBookingDeniedEmailCore } from "../../lib/email/sendBookingDeniedEmail.js";
+import { sendBookingDeniedEmailCore } from "../_email/sendBookingDeniedEmail.js";
 import { reconcileCustomerLifecycle } from "../_crmWorkflow.js";
 import { getServiceClient } from "../_supabase.js";
 

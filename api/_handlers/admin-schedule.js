@@ -5,7 +5,7 @@ import { todayNY } from "../_subscriptions/lifecycle.js";
 import { isIsoDate } from "../_jobs.js";
 import { payWeek } from "../_timeclock.js";
 import { availabilityOn, shiftWarnings, parseShift, dayWarnings, datesFrom, addDays, planAutoFill } from "../_schedule.js";
-import { sendWeekEmail } from "../../lib/email/crewEmails.js";
+import { sendWeekEmail } from "../_email/crewEmails.js";
 
 const SHIFT_COLS = "id, staff_id, shift_date, start_time, end_time, notes, published, published_at";
 const nyTime = (iso) =>

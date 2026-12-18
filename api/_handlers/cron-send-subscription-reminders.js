@@ -1,8 +1,8 @@
 import { isCycleAutomationEnabled } from "../_subscriptions/flags.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { runSendReminders } from "../_subscriptions/cycleJobs.js";
-import { sendCycleReminder1EmailCore } from "../../lib/email/sendCycleReminder1Email.js";
-import { sendCycleReminder2EmailCore } from "../../lib/email/sendCycleReminder2Email.js";
+import { sendCycleReminder1EmailCore } from "../_email/sendCycleReminder1Email.js";
+import { sendCycleReminder2EmailCore } from "../_email/sendCycleReminder2Email.js";
 import { isCronRequest } from "../_cronAuth.js";
 import { getServiceClient } from "../_supabase.js";
 

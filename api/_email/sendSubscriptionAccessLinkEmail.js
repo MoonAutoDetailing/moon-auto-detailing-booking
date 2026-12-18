@@ -1,4 +1,4 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 import { buildManageSubscriptionUrl, esc } from "./_shared.js";
 
 /**

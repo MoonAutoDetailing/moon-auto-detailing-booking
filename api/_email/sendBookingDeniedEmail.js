@@ -1,6 +1,6 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 import { formatServiceName, pricingBlockHtml, esc } from "./_shared.js";
-import { getServiceClient } from "../../api/_supabase.js";
+import { getServiceClient } from "../_supabase.js";
 
 export async function sendBookingDeniedEmailCore(bookingId) {
   const supabase = getServiceClient();

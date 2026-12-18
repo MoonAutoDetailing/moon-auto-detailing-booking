@@ -100,14 +100,16 @@ function showMessage(text, isError) {
   msg.className = "msg" + (isError ? " error" : "");
 }
 
-// Everyone gets the crew app session (token kept on the phone). Employees land in the crew
-// app; owners/managers also get the admin session (sessionStorage) and land on the admin page,
-// unless they came from the crew app (?next=crew), e.g. a crew-app home-screen icon.
+// Employees keep the crew app session on their phone (localStorage, 12 hours) and land in the
+// crew app. Owners/managers get it in this tab only (sessionStorage) and land on the admin
+// page, unless they came from the crew app (?next=crew), e.g. a crew-app home-screen icon.
 function goHome({ token, staff }) {
-  try { localStorage.setItem("moon_staff_session", token); } catch {}
   if (staff.role === "employee") {
+    try { localStorage.setItem("moon_staff_session", token); } catch {}
     window.location.replace("/staff.html");
   } else {
+    try { localStorage.removeItem("moon_staff_session"); } catch {}
+    sessionStorage.setItem("moon_staff_session", token);
     sessionStorage.setItem("moon_admin_session", token);
     sessionStorage.setItem("moon_admin_staff", JSON.stringify(staff));
     const next = new URLSearchParams(location.search).get("next");

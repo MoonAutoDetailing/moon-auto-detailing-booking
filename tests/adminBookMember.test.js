@@ -23,7 +23,7 @@ mock.module("../api/_createBookingCore.js", {
 mock.module("../api/_confirmBookingCore.js", {
   namedExports: { confirmBookingCore: async () => (confirmOk ? { ok: true } : { ok: false, statusCode: 500, body: { message: "Calendar error" } }) },
 });
-mock.module("../lib/email/sendBookingCreatedEmail.js", { namedExports: { sendBookingCreatedEmailCore: async () => ({}) } });
+mock.module("../api/_email/sendBookingCreatedEmail.js", { namedExports: { sendBookingCreatedEmailCore: async () => ({}) } });
 
 const { default: handler } = await import("../api/_handlers/admin-book-member.js");
 

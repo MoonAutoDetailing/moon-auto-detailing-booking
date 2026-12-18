@@ -1,4 +1,4 @@
-import { sendBookingCancelledEmailCore } from "../../lib/email/sendBookingCancelledEmail.js";
+import { sendBookingCancelledEmailCore } from "../_email/sendBookingCancelledEmail.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

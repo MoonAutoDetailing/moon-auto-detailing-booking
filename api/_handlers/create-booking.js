@@ -1,15 +1,12 @@
 import { rateLimit } from "../_rateLimit.js";
 import { createBookingCore } from "../_createBookingCore.js";
-import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
-import { sendAdminNewBookingAlertEmailCore } from "../../lib/email/sendAdminNewBookingAlertEmail.js";
+import { sendBookingCreatedEmailCore } from "../_email/sendBookingCreatedEmail.js";
+import { sendAdminNewBookingAlertEmailCore } from "../_email/sendAdminNewBookingAlertEmail.js";
 import { isSeasonClosed, SEASON_CLOSED_MESSAGE } from "../_seasonStatus.js";
 import { findOrCreatePublicCustomer, validatePublicCustomer, PublicCustomerError } from "../_publicCustomer.js";
 import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).end();
 

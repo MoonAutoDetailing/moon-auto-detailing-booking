@@ -41,11 +41,11 @@ console.log = (...args) => {
   else origLog(...args);
 };
 
-const { sendCycleOpenEmailCore } = await import("../lib/email/sendCycleOpenEmail.js");
-const { sendCycleReminder1EmailCore } = await import("../lib/email/sendCycleReminder1Email.js");
-const { sendCycleReminder2EmailCore } = await import("../lib/email/sendCycleReminder2Email.js");
-const { sendMissedCycleEmailCore } = await import("../lib/email/sendMissedCycleEmail.js");
-const { sendCyclePushbackEmailCore } = await import("../lib/email/sendCyclePushbackEmail.js");
+const { sendCycleOpenEmailCore } = await import("../api/_email/sendCycleOpenEmail.js");
+const { sendCycleReminder1EmailCore } = await import("../api/_email/sendCycleReminder1Email.js");
+const { sendCycleReminder2EmailCore } = await import("../api/_email/sendCycleReminder2Email.js");
+const { sendMissedCycleEmailCore } = await import("../api/_email/sendMissedCycleEmail.js");
+const { sendCyclePushbackEmailCore } = await import("../api/_email/sendCyclePushbackEmail.js");
 
 const last = () => sent[sent.length - 1];
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");

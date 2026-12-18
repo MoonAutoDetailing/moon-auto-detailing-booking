@@ -1,7 +1,7 @@
 import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { getEffectiveWindowEnd, addBusinessDays, PUSHBACK_BUSINESS_DAYS, todayNY } from "../_subscriptions/lifecycle.js";
 import { resolveSubscriptionByToken } from "../_subscriptions/resolveSubscriptionByToken.js";
-import { sendCyclePushbackEmailCore } from "../../lib/email/sendCyclePushbackEmail.js";
+import { sendCyclePushbackEmailCore } from "../_email/sendCyclePushbackEmail.js";
 import { getServiceClient } from "../_supabase.js";
 
 /**
@@ -98,9 +98,6 @@ async function computeFreePushback(req, activeCycle, subscription) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   const rl = await rateLimit(req, { key: "subscription-pushback", limit: 10, windowMs: 10 * 60 * 1000 });
   if (refuseIfLimited(res, rl)) return;

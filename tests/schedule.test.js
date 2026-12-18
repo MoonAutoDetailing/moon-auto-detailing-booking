@@ -8,7 +8,7 @@ mock.module("../api/_sendEmail.js", { namedExports: { sendBookingEmail: async ()
 
 const sched = await import("../api/_schedule.js");
 const { runCrewMorningEmails } = await import("../api/_crewMorning.js");
-const { renderWeekEmail, renderMorningEmail, niceTime } = await import("../lib/email/crewEmails.js");
+const { renderWeekEmail, renderMorningEmail, niceTime } = await import("../api/_email/crewEmails.js");
 
 // 2026-11-16 is a Monday.
 const weekly = [

@@ -12,7 +12,7 @@ mock.module("../api/_sendEmail.js", {
 mock.module("../api/_verifyAdmin.js", { defaultExport: async () => ({ ok: true, admin: { id: "owner-1", role: "owner" } }) });
 mock.module("../api/_teamCoverage.js", { namedExports: { syncSafely: async () => {} } });
 
-const { payRateChangeKind, renderPayRateEmail } = await import("../lib/email/sendPayRateChangeEmail.js");
+const { payRateChangeKind, renderPayRateEmail } = await import("../api/_email/sendPayRateChangeEmail.js");
 const auth = await import("../api/_staffAuth.js");
 
 test("kind: raise, decrease, or nothing", () => {

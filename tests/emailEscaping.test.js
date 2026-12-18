@@ -31,7 +31,7 @@ mock.module("../api/_sendEmail.js", {
   namedExports: { sendBookingEmail: async (m) => { sent.push(m); return { success: true }; } },
 });
 
-const load = (name) => import(`../lib/email/${name}.js`);
+const load = (name) => import(`../api/_email/${name}.js`);
 
 function assertNoLiveHtml(html, label) {
   assert.ok(!html.includes(EVIL), `${label}: raw link from customer data reached the email`);

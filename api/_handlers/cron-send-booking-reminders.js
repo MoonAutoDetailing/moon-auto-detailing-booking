@@ -1,7 +1,7 @@
-import { sendBookingReminder48EmailCore } from "../../lib/email/sendBookingReminder48Email.js";
-import { sendBookingReminder8EmailCore } from "../../lib/email/sendBookingReminder8Email.js";
+import { sendBookingReminder48EmailCore } from "../_email/sendBookingReminder48Email.js";
+import { sendBookingReminder8EmailCore } from "../_email/sendBookingReminder8Email.js";
 import { runCrewMorningEmails } from "../_crewMorning.js";
-import { sendMorningEmail } from "../../lib/email/crewEmails.js";
+import { sendMorningEmail } from "../_email/crewEmails.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { syncSafely } from "../_teamCoverage.js";
 import { isCronRequest } from "../_cronAuth.js";

@@ -5,8 +5,7 @@
 //
 // Accepts two session formats in the x-admin-session header:
 //   * v2 team tokens (api/_staffAuth.js) for owner and manager accounts — employees are rejected;
-//   * the legacy shared-password token "<expires>.<sig>" (kept during the cutover to
-//     individual logins; disable with LEGACY_ADMIN_LOGIN=off).
+//   * the legacy shared-password token "<expires>.<sig>", refused unless LEGACY_ADMIN_LOGIN=on.
 // Returns { ok: true, admin: { id, name, role } } — callers use admin.id for created_by /
 // recorded_by.
 
@@ -14,8 +13,10 @@ import crypto from "crypto";
 import { ADMIN_ROLES, isStaffToken, verifyStaff, AuthError, getSessionToken } from "./_staffAuth.js";
 import { requireEnv } from "./_supabase.js";
 
+// The shared owner password is retired (S6): off unless LEGACY_ADMIN_LOGIN=on is set in
+// Vercel, which is only an emergency way back in.
 export function legacyLoginEnabled() {
-  return String(process.env.LEGACY_ADMIN_LOGIN || "on").toLowerCase() !== "off";
+  return String(process.env.LEGACY_ADMIN_LOGIN || "").toLowerCase() === "on";
 }
 
 function verifyLegacyToken(token) {

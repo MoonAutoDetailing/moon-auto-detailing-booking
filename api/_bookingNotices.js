@@ -2,8 +2,8 @@
 // endpoints (delete-calendar-event, send-reschedule-link-email) and by the one-call
 // admin-request-reschedule flow, so both behave the same.
 // Each function returns { status, body } exactly as its stand-alone endpoint responds.
-import { sendRescheduleLinkEmailCore } from "../lib/email/sendRescheduleLinkEmail.js";
-import { formatServiceName } from "../lib/email/_shared.js";
+import { sendRescheduleLinkEmailCore } from "./_email/sendRescheduleLinkEmail.js";
+import { formatServiceName } from "./_email/_shared.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "./_googleCalendar.js";
 
 // Deletes the booking's Google Calendar event and clears its event fields. Hard failure.

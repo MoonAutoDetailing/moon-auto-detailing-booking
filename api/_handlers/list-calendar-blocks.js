@@ -22,10 +22,7 @@ function nextDay(dayStr) {
  */
 
 export default async function handler(req, res) {
-  // CORS (same-origin use; permissive enough for your own site)
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  // Same-origin only: no CORS headers, so other websites cannot read the response.
   if (req.method === "OPTIONS") return res.status(204).end();
   const rl = await rateLimit(req, { key: "list-calendar-blocks", limit: 120, windowMs: 10 * 60 * 1000 });
   if (refuseIfLimited(res, rl)) return;

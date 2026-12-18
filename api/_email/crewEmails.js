@@ -1,4 +1,4 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 
 // Emails to the crew: the published week's shifts, and a morning summary of the day's jobs.
 // Links point at the crew app; nothing customer-sensitive beyond what the app shows.

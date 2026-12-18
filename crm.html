@@ -106,7 +106,7 @@ button {
   font-weight: 700;
 }
 
-#loginPassword {
+#loginPassword, #loginEmail {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
@@ -118,7 +118,7 @@ button {
   font-size: 15px;
 }
 
-#loginPassword::placeholder {
+#loginPassword::placeholder, #loginEmail::placeholder {
   color: rgba(255,255,255,0.6);
 }
 
@@ -833,6 +833,7 @@ body {
 }
 
 #loginPassword,
+#loginEmail,
 .field input,
 .field select,
 .lead-form-card input,
@@ -3244,19 +3245,26 @@ a.mobile-top-chip {
     <img src="/NewLogoColor.png" id="loginLogo" alt="Moon Auto Detailing" />
     <h2 class="loginTitle">Moon Auto Detailing</h2>
     <p class="loginSubtitle">Secure CRM workspace for leads, follow-ups, and customer relationships.</p>
-    <input type="text" style="display:none">
-    <input type="password" style="display:none">
+    <input
+      id="loginEmail"
+      type="email"
+      placeholder="Email"
+      autocomplete="username"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+    />
     <input
       id="loginPassword"
       type="password"
       placeholder="Password"
-      autocomplete="new-password"
+      autocomplete="current-password"
       autocapitalize="off"
       autocorrect="off"
       spellcheck="false"
     />
     <button id="loginButton" class="act-primary" type="submit">Unlock CRM Dashboard</button>
-    <div id="loginError">Wrong password</div>
+    <div id="loginError">Incorrect email or password</div>
   </form>
 </div>
 
@@ -4111,21 +4119,30 @@ function hideLoginOverlay() {
   document.getElementById("loginOverlay").style.display = "none";
 }
 
+// Signing out clears every copy of the session, in this tab and on the device.
 function clearAdminSession() {
   ADMIN_SESSION = null;
   sessionStorage.removeItem("moon_admin_session");
+  sessionStorage.removeItem("moon_admin_staff");
+  sessionStorage.removeItem("moon_staff_session");
+  try { localStorage.removeItem("moon_staff_session"); } catch {}
 }
 
-async function performLogin(password) {
-  const res = await fetch("/api/admin-login", {
+// Same email sign-in as the admin page (/api/staff-login). The session stays in this tab.
+async function performLogin(email, password) {
+  if (!email || !password) throw new Error("Enter your email and password");
+  const res = await fetch("/api/staff-login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ password })
+    body: JSON.stringify({ email, password })
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error("Unauthorized");
+  if (!res.ok) throw new Error(data.error || "Incorrect email or password");
+  if (data.staff?.role === "employee") throw new Error("The CRM is for the owner. Use the crew app instead.");
+  if (data.staff?.must_change_password) throw new Error("Please set your new password on the admin page first.");
   ADMIN_SESSION = data.token;
   sessionStorage.setItem("moon_admin_session", ADMIN_SESSION);
+  sessionStorage.setItem("moon_admin_staff", JSON.stringify(data.staff));
 }
 
 async function requireLoginUI() {
@@ -4135,6 +4152,7 @@ async function requireLoginUI() {
   const newForm = oldForm.cloneNode(true);
   oldForm.parentNode.replaceChild(newForm, oldForm);
 
+  const emailInput = document.getElementById("loginEmail");
   const input = document.getElementById("loginPassword");
   const error = document.getElementById("loginError");
 
@@ -4142,9 +4160,10 @@ async function requireLoginUI() {
     async function attemptLogin() {
       error.style.display = "none";
       try {
-        await performLogin(input.value);
+        await performLogin(emailInput.value.trim(), input.value);
         resolve();
-      } catch {
+      } catch (e) {
+        error.textContent = e?.message || "Incorrect email or password";
         error.style.display = "block";
         input.value = "";
       }

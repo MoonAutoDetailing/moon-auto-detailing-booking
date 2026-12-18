@@ -1,4 +1,4 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 import { layout, loadCycleEmailContext, niceDate } from "./_cycleEmail.js";
 
 /** Sent the day before the window closes, only if the member hasn't booked. */

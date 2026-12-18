@@ -32,7 +32,7 @@ mock.module("../api/_createBookingCore.js", {
 });
 mock.module("../api/_customerAddresses.js", { namedExports: { rememberCustomerAddress: async () => {}, loadSavedAddresses: async () => [] } });
 mock.module("../api/_crmWorkflow.js", { namedExports: { reconcileCustomerLifecycle: async () => {}, syncCrmProfileStage: async () => {} } });
-mock.module("../lib/email/sendBookingCreatedEmail.js", { namedExports: { sendBookingCreatedEmailCore: async (id) => emails.push(id) } });
+mock.module("../api/_email/sendBookingCreatedEmail.js", { namedExports: { sendBookingCreatedEmailCore: async (id) => emails.push(id) } });
 
 const { default: staffBook } = await import("../api/_handlers/staff-book.js");
 const { default: searchCustomers } = await import("../api/_handlers/admin-search-customers.js");

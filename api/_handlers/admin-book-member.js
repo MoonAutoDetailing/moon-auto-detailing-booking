@@ -4,7 +4,7 @@ import { confirmBookingCore } from "../_confirmBookingCore.js";
 import { resolveSubscriptionById } from "../_subscriptions/resolveSubscriptionById.js";
 import { buildNextService } from "../_subscriptions/memberContext.js";
 import { validateMemberSlot } from "../_subscriptions/cycleState.js";
-import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
+import { sendBookingCreatedEmailCore } from "../_email/sendBookingCreatedEmail.js";
 import { getServiceClient } from "../_supabase.js";
 
 /**

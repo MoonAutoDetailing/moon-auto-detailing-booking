@@ -19,7 +19,7 @@ mock.module("@supabase/supabase-js", { namedExports: { createClient: () => sbPro
 mock.module("../api/_subscriptions/cycleState.js", {
   namedExports: { validateCustomerReschedule: async () => ({ ok: true }) },
 });
-mock.module("../lib/email/sendRescheduleSubmittedEmail.js", {
+mock.module("../api/_email/sendRescheduleSubmittedEmail.js", {
   namedExports: { sendRescheduleSubmittedEmailCore: async () => emailResult },
 });
 mock.module("../api/_validateBookingSlot.js", {

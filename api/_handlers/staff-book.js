@@ -1,7 +1,7 @@
 import { requireRole, ROLES, serviceClient, sendAuthError, parseBody } from "../_staffAuth.js";
 import { createBookingCore } from "../_createBookingCore.js";
 import { rememberCustomerAddress } from "../_customerAddresses.js";
-import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
+import { sendBookingCreatedEmailCore } from "../_email/sendBookingCreatedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "../_crmWorkflow.js";
 
 // Only these fields are read from the crew app; prices, travel, manual times and status come

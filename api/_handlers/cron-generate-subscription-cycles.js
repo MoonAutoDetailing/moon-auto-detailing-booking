@@ -1,7 +1,7 @@
 import { isCycleAutomationEnabled } from "../_subscriptions/flags.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { runGenerateCycles } from "../_subscriptions/cycleJobs.js";
-import { sendCycleOpenEmailCore } from "../../lib/email/sendCycleOpenEmail.js";
+import { sendCycleOpenEmailCore } from "../_email/sendCycleOpenEmail.js";
 import { isCronRequest } from "../_cronAuth.js";
 import { getServiceClient } from "../_supabase.js";
 

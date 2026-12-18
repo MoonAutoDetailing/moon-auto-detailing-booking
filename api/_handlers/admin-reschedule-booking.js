@@ -1,7 +1,7 @@
 import { onAdminReschedule } from "../_subscriptions/cycleState.js";
 import { checkAvailability } from "../_availability.js";
 import verifyAdmin from "../_verifyAdmin.js";
-import { sendBookingRescheduledEmailCore } from "../../lib/email/sendBookingRescheduledEmail.js";
+import { sendBookingRescheduledEmailCore } from "../_email/sendBookingRescheduledEmail.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
 

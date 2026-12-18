@@ -1,8 +1,8 @@
-import { getEffectiveWindowEnd } from "../../api/_subscriptions/lifecycle.js";
-import { resolveMemberPrice } from "../../api/_subscriptions/cycleState.js";
-import { planLabel, vehicleLabel } from "../../api/_subscriptions/memberContext.js";
+import { getEffectiveWindowEnd } from "../_subscriptions/lifecycle.js";
+import { resolveMemberPrice } from "../_subscriptions/cycleState.js";
+import { planLabel, vehicleLabel } from "../_subscriptions/memberContext.js";
 import { buildManageSubscriptionUrl, buildMemberBookingUrl, esc } from "./_shared.js";
-import { getServiceClient } from "../../api/_supabase.js";
+import { getServiceClient } from "../_supabase.js";
 
 // Shared loader + layout for maintenance-cycle emails (open, reminders, pushback, missed).
 

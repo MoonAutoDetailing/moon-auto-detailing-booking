@@ -1,4 +1,4 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 import { layout, loadCycleEmailContext, niceDate, priceSentence } from "./_cycleEmail.js";
 
 /** Sent once, 7 days before a member's service window starts: booking is open. */

@@ -1,2 +1,7 @@
-# Not needed at runtime; keep database schema and migrations off the public site.
+# Not needed at runtime; keep these off the public site.
+# Do NOT add lib/ or package*.json: function bundles need them.
 supabase/
+tests/
+scripts/
+docs/
+ADD_ONS_DEPLOY.md

@@ -32,7 +32,7 @@ const sb = createFakeSupabase({
   service_variants: [{ id: "sv1", services: { category: "Combined Package" } }],
 });
 mock.module("@supabase/supabase-js", { namedExports: { createClient: () => sb } });
-mock.module("../lib/email/sendSubscriptionCreatedEmail.js", { namedExports: { sendSubscriptionCreatedEmailCore: async () => ({ success: true }) } });
+mock.module("../api/_email/sendSubscriptionCreatedEmail.js", { namedExports: { sendSubscriptionCreatedEmailCore: async () => ({ success: true }) } });
 mock.module("../api/_verifyAdmin.js", {
   defaultExport: async (req) => {
     const h = req.headers["x-admin-session"] || "";

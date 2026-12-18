@@ -19,8 +19,8 @@ mock.module("../api/_createBookingCore.js", {
     createBookingCore: async (args) => { coreCalls.push(args); return coreResult(args); },
   },
 });
-mock.module("../lib/email/sendBookingCreatedEmail.js", { namedExports: { sendBookingCreatedEmailCore: async () => {} } });
-mock.module("../lib/email/sendAdminNewBookingAlertEmail.js", { namedExports: { sendAdminNewBookingAlertEmailCore: async () => {} } });
+mock.module("../api/_email/sendBookingCreatedEmail.js", { namedExports: { sendBookingCreatedEmailCore: async () => {} } });
+mock.module("../api/_email/sendAdminNewBookingAlertEmail.js", { namedExports: { sendAdminNewBookingAlertEmailCore: async () => {} } });
 
 const { default: handler } = await import("../api/_handlers/create-booking.js");
 

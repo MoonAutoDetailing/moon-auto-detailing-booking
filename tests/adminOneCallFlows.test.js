@@ -30,7 +30,7 @@ mock.module("../api/_googleCalendar.js", {
     }),
   },
 });
-mock.module("../lib/email/sendRescheduleLinkEmail.js", {
+mock.module("../api/_email/sendRescheduleLinkEmail.js", {
   namedExports: {
     sendRescheduleLinkEmailCore: async ({ email, manageToken }) => {
       log.push(`email.reschedule ${email} ${manageToken}`);
@@ -38,7 +38,7 @@ mock.module("../lib/email/sendRescheduleLinkEmail.js", {
     },
   },
 });
-mock.module("../lib/email/sendBookingCancelledEmail.js", {
+mock.module("../api/_email/sendBookingCancelledEmail.js", {
   namedExports: {
     sendBookingCancelledEmailCore: async (id) => {
       log.push(`email.cancelled ${id}`);

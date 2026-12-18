@@ -1,4 +1,4 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 
 // Email to a team member when the owner changes their hourly pay rate:
 // a congratulations email for a raise, a respectful notice for a decrease.

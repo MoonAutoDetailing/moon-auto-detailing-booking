@@ -3,8 +3,8 @@ import { createBookingCore } from "../_createBookingCore.js";
 import { resolveSubscriptionByToken } from "../_subscriptions/resolveSubscriptionByToken.js";
 import { buildNextService } from "../_subscriptions/memberContext.js";
 import { validateMemberSlot } from "../_subscriptions/cycleState.js";
-import { sendBookingCreatedEmailCore } from "../../lib/email/sendBookingCreatedEmail.js";
-import { sendAdminNewBookingAlertEmailCore } from "../../lib/email/sendAdminNewBookingAlertEmail.js";
+import { sendBookingCreatedEmailCore } from "../_email/sendBookingCreatedEmail.js";
+import { sendAdminNewBookingAlertEmailCore } from "../_email/sendAdminNewBookingAlertEmail.js";
 import { getServiceClient } from "../_supabase.js";
 
 /**
@@ -14,9 +14,6 @@ import { getServiceClient } from "../_supabase.js";
  * travel checks in createBookingCore, and the booking is attached to the cycle.
  */
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).end();
 

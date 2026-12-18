@@ -1,4 +1,4 @@
-import { formatCurrency } from "../formatCurrency.js";
+import { formatCurrency } from "../../lib/formatCurrency.js";
 
 // Shared, non-invasive helpers for customer communications.
 // This file is intentionally small to avoid touching stable booking logic.

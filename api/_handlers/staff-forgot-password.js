@@ -2,7 +2,7 @@ import { rateLimit } from "../_rateLimit.js";
 import { serviceClient, parseBody } from "../_staffAuth.js";
 import { newResetToken, renderResetEmail } from "../_passwordReset.js";
 import { sendBookingEmail } from "../_sendEmail.js";
-import { getPublicBaseUrl } from "../../lib/email/_shared.js";
+import { getPublicBaseUrl } from "../_email/_shared.js";
 
 /**
  * POST { email } → always { ok: true } (never reveals whether an account exists).

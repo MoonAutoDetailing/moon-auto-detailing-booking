@@ -1,6 +1,6 @@
 import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { onBookingCancelled } from "../_subscriptions/cycleState.js";
-import { sendBookingCancelledEmailCore } from "../../lib/email/sendBookingCancelledEmail.js";
+import { sendBookingCancelledEmailCore } from "../_email/sendBookingCancelledEmail.js";
 import { ensureCancellationFollowUpTask, reconcileCustomerLifecycle } from "../_crmWorkflow.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
 import { getServiceClient, requireEnv } from "../_supabase.js";
@@ -12,9 +12,6 @@ const WITHIN_24_HOURS_RESPONSE = {
 };
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   const rl = await rateLimit(req, { key: "token-action", limit: 20, windowMs: 10 * 60 * 1000 });
   if (refuseIfLimited(res, rl)) return;

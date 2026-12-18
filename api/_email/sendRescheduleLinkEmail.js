@@ -1,4 +1,4 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
+import { sendBookingEmail } from "../_sendEmail.js";
 import { buildManageUrl, buildRescheduleUrl, pricingBlockHtml, esc } from "./_shared.js";
 
 export async function sendRescheduleLinkEmailCore({

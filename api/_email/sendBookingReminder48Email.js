@@ -1,7 +1,7 @@
-import { sendBookingEmail } from "../../api/_sendEmail.js";
-import { formatBookingTimeRange } from "../time/formatBookingTime.js";
+import { sendBookingEmail } from "../_sendEmail.js";
+import { formatBookingTimeRange } from "../../lib/time/formatBookingTime.js";
 import { formatServiceName, buildManageUrl, esc } from "./_shared.js";
-import { getServiceClient } from "../../api/_supabase.js";
+import { getServiceClient } from "../_supabase.js";
 
 export async function sendBookingReminder48EmailCore(bookingId) {
   const supabase = getServiceClient();

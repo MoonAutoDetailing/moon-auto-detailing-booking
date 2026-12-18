@@ -1,5 +1,6 @@
-// Security S1: shared-password login is rate limited, timing-safe and honors
-// LEGACY_ADMIN_LOGIN=off; the preview owner bypass is gone.
+// Security S1: shared-password login is rate limited and timing-safe; the preview owner bypass
+// is gone. Since S6 the shared password is retired (off by default), so these tests run it in
+// its emergency mode, LEGACY_ADMIN_LOGIN=on.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
@@ -8,6 +9,7 @@ process.env.SUPABASE_URL ||= "http://supabase.test";
 process.env.SUPABASE_SERVICE_ROLE_KEY ||= "test-service-key";
 process.env.ADMIN_PASSWORD = "correct horse battery staple";
 process.env.SESSION_SECRET = "s1-test-secret";
+process.env.LEGACY_ADMIN_LOGIN = "on";
 
 const { default: login } = await import("../api/_handlers/admin-login.js");
 const { default: verifyAdmin } = await import("../api/_verifyAdmin.js");
@@ -45,12 +47,14 @@ test("11th attempt from one address in 15 minutes is blocked, even with the righ
   assert.equal((await call({ password: "correct horse battery staple" }, "203.0.113.10")).statusCode, 200);
 });
 
-test("LEGACY_ADMIN_LOGIN=off: no token is issued", async () => {
-  process.env.LEGACY_ADMIN_LOGIN = "off";
+test("by default (setting unset) the shared password is retired: 410 and no token", async () => {
+  delete process.env.LEGACY_ADMIN_LOGIN;
   try {
-    assert.equal((await call({ password: "correct horse battery staple" })).statusCode, 403);
+    const res = await call({ password: "correct horse battery staple" });
+    assert.equal(res.statusCode, 410);
+    assert.equal(res.body.token, undefined);
   } finally {
-    delete process.env.LEGACY_ADMIN_LOGIN;
+    process.env.LEGACY_ADMIN_LOGIN = "on";
   }
 });
 

@@ -15,7 +15,7 @@ mock.module("../api/_crmWorkflow.js", {
     syncCrmProfileStage: async () => {},
   },
 });
-mock.module("../lib/email/sendBookingCompletedEmail.js", {
+mock.module("../api/_email/sendBookingCompletedEmail.js", {
   namedExports: { sendBookingCompletedEmailCore: async () => ({ success: true }) },
 });
 

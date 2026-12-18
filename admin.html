@@ -2184,7 +2184,7 @@ style="
 <input
   id="loginEmail"
   type="email"
-  placeholder="Email (leave blank for the shared owner password)"
+  placeholder="Email"
   autocomplete="username"
   autocapitalize="off"
   autocorrect="off"
@@ -2392,22 +2392,11 @@ function isLoggedIn() {
   return !!ADMIN_SESSION;
 }
 
-// Team accounts sign in with email + password (/api/staff-login). Leaving the email blank
-// uses the legacy shared owner password (/api/admin-login) until it is retired.
-// Employees are sent to the crew app; must_change_password asks for a new password first.
+// Everyone signs in with email + password (/api/staff-login); the shared owner password is
+// retired. Employees are sent to the crew app; must_change_password asks for a new password
+// first. Owner/manager tokens stay in this tab only (sessionStorage), never on the device.
 async function performLogin(email, password) {
-  if (!email) {
-    const res = await fetch("/api/admin-login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error("Wrong password");
-    ADMIN_SESSION = data.token;
-    sessionStorage.setItem("moon_admin_session", ADMIN_SESSION);
-    return { staff: null };
-  }
+  if (!email) throw new Error("Enter your email");
 
   const res = await fetch("/api/staff-login", {
     method: "POST",
@@ -2426,8 +2415,8 @@ async function performLogin(email, password) {
   ADMIN_SESSION = data.token;
   sessionStorage.setItem("moon_admin_session", ADMIN_SESSION);
   sessionStorage.setItem("moon_admin_staff", JSON.stringify(data.staff));
-  // Same token signs managers/owner into the crew app (clock in, Start job, time off).
-  try { localStorage.setItem("moon_staff_session", data.token); } catch {}
+  // The embedded crew app (clock in, Start job, time off) reads this tab's admin session.
+  try { localStorage.removeItem("moon_staff_session"); } catch {}
   return { staff: data.staff };
 }
 
@@ -2544,6 +2533,7 @@ function clearAdminSession() {
   sessionStorage.removeItem("moon_admin_staff");
   sessionStorage.removeItem("moon_admin_view");
   sessionStorage.removeItem("moon_admin_area");
+  sessionStorage.removeItem("moon_staff_session");
   try { localStorage.removeItem("moon_staff_session"); } catch {}
 }
 

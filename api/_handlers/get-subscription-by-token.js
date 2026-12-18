@@ -5,9 +5,6 @@ import { resolveSubscriptionByToken } from "../_subscriptions/resolveSubscriptio
 import { getServiceClient } from "../_supabase.js";
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   const rl = await rateLimit(req, { key: "token-read", limit: 60, windowMs: 10 * 60 * 1000 });
   if (refuseIfLimited(res, rl)) return;
