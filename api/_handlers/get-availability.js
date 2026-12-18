@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import getTravelMinutes from "../_routing/getTravelMinutes.js";
 import { getDateEligibility } from "../_availabilityOverrides.js";
 import { isSoloMode } from "../_staffingOverrides.js";
@@ -361,6 +362,8 @@ function getNextBooking(bookingsByStart, end) {
 // Main handler
 // --------------------
 export default async function handler(req, res) {
+  const rl = await rateLimit(req, { key: "get-availability", limit: 300, windowMs: 10 * 60 * 1000 });
+  if (refuseIfLimited(res, rl)) return;
   try {
     const { day, duration_minutes, service_address, service_variant_id } = req.query;
     if (!isValidDayString(day)) {

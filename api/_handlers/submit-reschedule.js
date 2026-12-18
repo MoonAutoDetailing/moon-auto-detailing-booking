@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { validateCustomerReschedule } from "../_subscriptions/cycleState.js";
 import { sendRescheduleSubmittedEmailCore } from "../../lib/email/sendRescheduleSubmittedEmail.js";
 import { formatServiceName } from "../../lib/email/_shared.js";
@@ -8,6 +9,8 @@ import { businessDayOf, parseInstant } from "../_bookingRules.js";
 const supabase = getServiceClient();
 
 export default async function handler(req, res) {
+  const rl = await rateLimit(req, { key: "token-action", limit: 20, windowMs: 10 * 60 * 1000 });
+  if (refuseIfLimited(res, rl)) return;
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }

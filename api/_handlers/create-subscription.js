@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { sendSubscriptionCreatedEmailCore } from "../../lib/email/sendSubscriptionCreatedEmail.js";
 import { isSeasonClosed, SEASON_CLOSED_MESSAGE } from "../_seasonStatus.js";
 import { normalizePlanCategory } from "../_subscriptions/cycleState.js";
@@ -10,6 +11,8 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
+  const rl = await rateLimit(req, { key: "token-action", limit: 20, windowMs: 10 * 60 * 1000 });
+  if (refuseIfLimited(res, rl)) return;
   if (req.method !== "POST") return res.status(405).end();
 
   // New maintenance enrollments go to the waitlist while closed.

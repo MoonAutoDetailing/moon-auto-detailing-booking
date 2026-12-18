@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { sendRescheduleLinkEmailCore } from "../../lib/email/sendRescheduleLinkEmail.js";
 import { formatServiceName } from "../../lib/email/_shared.js";
 import { getCalendarClient, CALENDAR_READWRITE } from "../_googleCalendar.js";
@@ -31,10 +32,14 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
+  const rl = await rateLimit(req, { key: "token-action", limit: 20, windowMs: 10 * 60 * 1000 });
+  if (refuseIfLimited(res, rl)) return;
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   try {
     if (!token) return res.status(400).json({ message: "Missing token" });
+    const perLink = await rateLimit(req, { key: "reschedule-link-email", id: token, limit: 5, windowMs: 60 * 60 * 1000 });
+    if (refuseIfLimited(res, perLink, "Too many requests for this booking. Please try again later.")) return;
 
     const supabase = getServiceClient();
 

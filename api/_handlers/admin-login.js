@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     }
 
     // Shared-password login: same guess limit as staff-login.
-    const limit = rateLimit(req, { key: "admin-login", limit: 10, windowMs: 15 * 60 * 1000 });
+    const limit = await rateLimit(req, { key: "admin-login", limit: 10, windowMs: 15 * 60 * 1000 });
     if (!limit.allowed) {
       res.setHeader("Retry-After", String(limit.retryAfterSeconds));
       return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });

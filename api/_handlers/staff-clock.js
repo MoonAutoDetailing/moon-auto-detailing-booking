@@ -1,4 +1,4 @@
-import { rateLimit } from "../_rateLimit.js";
+import { rateLimit, rateLimitAll } from "../_rateLimit.js";
 import { requireRole, ROLES, serviceClient, sendAuthError, parseBody, verifySecret, ADMIN_ROLES, canManageWorkOf } from "../_staffAuth.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { nyDayRange } from "../_jobs.js";
@@ -134,8 +134,15 @@ export default async function handler(req, res) {
       } else if (CLOCK_ANYWHERE_ROLES.includes(staff.role)) {
         verify_method = "anywhere";
       } else if (body.pin) {
-        const limit = rateLimit(req, { key: `clock-pin:${staff.id}`, limit: 5, windowMs: 15 * 60 * 1000 });
-        if (!limit.allowed) return res.status(429).json({ error: "Too many PIN attempts. Wait a few minutes or call your manager." });
+        // Counted per employee across every device and IP: 5 per 15 minutes, 20 per day.
+        const limit = await rateLimitAll(req, [
+          { key: "clock-pin", id: staff.id, limit: 5, windowMs: 15 * 60 * 1000 },
+          { key: "clock-pin-day", id: staff.id, limit: 20, windowMs: 24 * 60 * 60 * 1000 }
+        ]);
+        if (!limit.allowed) {
+          console.warn("[CLOCK_PIN_LIMIT] staff_id=" + staff.id);
+          return res.status(429).json({ error: "Too many PIN attempts. Wait a while or call your manager." });
+        }
         const manager = await approverForPin(sb, body.pin, staff);
         if (!manager) {
           const who = staff.role === "employee" ? "a manager" : "the owner";

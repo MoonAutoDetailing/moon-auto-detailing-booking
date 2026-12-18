@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).end();
 
-  const rl = rateLimit(req, { key: "create-member-booking", limit: 6, windowMs: 15 * 60 * 1000 });
+  const rl = await rateLimit(req, { key: "create-member-booking", limit: 6, windowMs: 15 * 60 * 1000 });
   if (!rl.allowed) {
     res.setHeader("Retry-After", String(rl.retryAfterSeconds));
     return res.status(429).json({ ok: false, message: "Too many booking attempts. Please try again in a few minutes." });

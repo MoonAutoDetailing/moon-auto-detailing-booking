@@ -9,7 +9,7 @@ import { hashResetToken, isResetToken } from "../_passwordReset.js";
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const limit = rateLimit(req, { key: "staff-reset", limit: 10, windowMs: 15 * 60 * 1000 });
+  const limit = await rateLimit(req, { key: "staff-reset", limit: 10, windowMs: 15 * 60 * 1000 });
   if (!limit.allowed) return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });
 
   const body = parseBody(req);

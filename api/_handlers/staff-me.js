@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import {
   serviceClient,
   verifyStaff,
@@ -29,6 +30,9 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
+      // The current-password check is a guessing target if a session is stolen.
+      const rl = await rateLimit(req, { key: "staff-password-change", id: staff.id, limit: 10, windowMs: 15 * 60 * 1000 });
+      if (refuseIfLimited(res, rl, "Too many attempts. Try again in a few minutes.")) return;
       const body = parseBody(req);
       const problem = validatePassword(body.new_password);
       if (problem) return res.status(400).json({ error: problem });

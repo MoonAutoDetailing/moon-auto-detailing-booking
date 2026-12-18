@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).end();
 
-  const rl = rateLimit(req, {
+  const rl = await rateLimit(req, {
     key: "create-booking",
     limit: 5,
     windowMs: 15 * 60 * 1000

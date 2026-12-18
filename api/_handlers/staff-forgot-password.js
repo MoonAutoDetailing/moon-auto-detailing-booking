@@ -11,7 +11,7 @@ import { getPublicBaseUrl } from "../../lib/email/_shared.js";
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const limit = rateLimit(req, { key: "staff-forgot", limit: 5, windowMs: 15 * 60 * 1000 });
+  const limit = await rateLimit(req, { key: "staff-forgot", limit: 5, windowMs: 15 * 60 * 1000 });
   if (!limit.allowed) {
     res.setHeader("Retry-After", String(limit.retryAfterSeconds));
     return res.status(429).json({ error: "Too many requests. Try again in a few minutes." });
@@ -19,6 +19,9 @@ export default async function handler(req, res) {
 
   const email = String(parseBody(req).email || "").trim().toLowerCase();
   if (!email || !email.includes("@")) return res.status(400).json({ error: "Enter the email you sign in with" });
+  // At most 3 reset emails per address per hour; the reply is the same either way.
+  const perEmail = await rateLimit(req, { key: "staff-forgot-email", id: email, limit: 3, windowMs: 60 * 60 * 1000 });
+  if (!perEmail.allowed) return res.status(200).json({ ok: true });
 
   try {
     const sb = serviceClient();

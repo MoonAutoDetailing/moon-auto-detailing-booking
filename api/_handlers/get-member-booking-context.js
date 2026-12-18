@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { resolveSubscriptionByToken } from "../_subscriptions/resolveSubscriptionByToken.js";
 import { buildNextService, planLabel, vehicleLabel } from "../_subscriptions/memberContext.js";
 import { getServiceClient } from "../_supabase.js";
@@ -8,6 +9,8 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
+  const rl = await rateLimit(req, { key: "token-read", limit: 60, windowMs: 10 * 60 * 1000 });
+  if (refuseIfLimited(res, rl)) return;
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
   const token = req.query.token;

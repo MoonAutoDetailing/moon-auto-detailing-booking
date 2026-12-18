@@ -1,3 +1,4 @@
+import { rateLimit, refuseIfLimited } from "../_rateLimit.js";
 import { serviceClient } from "../_staffAuth.js";
 import { loadAddOnCatalog } from "../_addOns.js";
 
@@ -6,6 +7,8 @@ import { loadAddOnCatalog } from "../_addOns.js";
  * Public: the booking page uses it to draw the add-on step.
  */
 export default async function handler(req, res) {
+  const rl = await rateLimit(req, { key: "get-add-ons", limit: 120, windowMs: 10 * 60 * 1000 });
+  if (refuseIfLimited(res, rl)) return;
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
     const catalog = await loadAddOnCatalog(serviceClient(), { activeOnly: true });

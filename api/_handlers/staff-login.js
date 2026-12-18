@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const limit = rateLimit(req, { key: "staff-login", limit: 10, windowMs: 15 * 60 * 1000 });
+  const limit = await rateLimit(req, { key: "staff-login", limit: 10, windowMs: 15 * 60 * 1000 });
   if (!limit.allowed) {
     res.setHeader("Retry-After", String(limit.retryAfterSeconds));
     return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });
@@ -25,6 +25,12 @@ export default async function handler(req, res) {
     const password = String(body.password || "");
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are required" });
+    }
+    // Per account too, so guesses spread over many IPs still run out.
+    const perAccount = await rateLimit(req, { key: "staff-login-account", id: email, limit: 10, windowMs: 15 * 60 * 1000 });
+    if (!perAccount.allowed) {
+      res.setHeader("Retry-After", String(perAccount.retryAfterSeconds));
+      return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });
     }
 
     const sb = serviceClient();

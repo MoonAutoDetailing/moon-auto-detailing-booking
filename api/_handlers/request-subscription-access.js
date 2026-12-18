@@ -87,7 +87,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const rl = rateLimit(req, {
+  const rl = await rateLimit(req, {
     key: "request-subscription-access",
     limit: 5,
     windowMs: 15 * 60 * 1000
@@ -110,6 +110,9 @@ export default async function handler(req, res) {
     if (!normalizedEmail || !normalizedPhone) {
       return res.status(200).json({ ok: true });
     }
+    // At most 3 link emails per address per hour; the reply is the same either way.
+    const perEmail = await rateLimit(req, { key: "subscription-access-email", id: normalizedEmail, limit: 3, windowMs: 60 * 60 * 1000 });
+    if (!perEmail.allowed) return res.status(200).json({ ok: true });
 
     const supabase = getServiceClient();
 
