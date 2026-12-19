@@ -8,6 +8,19 @@
   "redirects": [
     {
       "source": "/",
+      "has": [{ "type": "query", "key": "reschedule_token" }],
+      "destination": "/booking/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "subscription" }],
+      "destination": "/booking/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "waitlist_source" }],
       "destination": "/booking/",
       "permanent": false
     },

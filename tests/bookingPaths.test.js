@@ -36,9 +36,10 @@ const PUBLIC = ["/booking/", "/booking/maintenance", "/booking/plan-signup"];
 const PRIVATE = ["/booking/manage", "/booking/member", "/booking/my-plan", "/booking/confirmed", "/booking/plan-login", "/booking/find"];
 
 // Vercel passes the incoming query string through to the redirect destination.
+// A rule with "has" only matches when the query has that key.
 function follow(url) {
   const u = new URL(url, "https://example.com");
-  const r = cfg.redirects.find((x) => x.source === u.pathname);
+  const r = cfg.redirects.find((x) => x.source === u.pathname && (x.has || []).every((h) => h.type === "query" && u.searchParams.has(h.key)));
   if (!r) return null;
   return { status: r.permanent ? 308 : 307, location: r.destination + u.search + u.hash };
 }
@@ -66,9 +67,19 @@ test("every old booking address redirects permanently to its new one, keeping th
   for (const r of cfg.redirects) assert.ok(!r.destination.includes("?"), `${r.source} must not replace the query`);
 });
 
-test("/ redirects temporarily to /booking/ (it becomes the marketing home page later)", () => {
-  assert.deepEqual(follow("/"), { status: 307, location: "/booking/" });
+test("/ is the marketing home page; old booking links to / with booking query keys still reach /booking/", () => {
+  assert.equal(follow("/"), null);
+  assert.equal(follow("/?utm_source=google"), null);
   assert.deepEqual(follow("/?subscription=1&frequency=monthly"), { status: 307, location: "/booking/?subscription=1&frequency=monthly" });
+  assert.deepEqual(follow("/?reschedule_token=r1"), { status: 307, location: "/booking/?reschedule_token=r1" });
+  assert.deepEqual(follow("/?waitlist_source=maintenance_page&waitlist_plan=combined-monthly"), { status: 307, location: "/booking/?waitlist_source=maintenance_page&waitlist_plan=combined-monthly" });
+  // The booking page reads these query keys; each one must be covered by a / redirect.
+  const keys = new Set(cfg.redirects.filter((r) => r.source === "/").flatMap((r) => r.has.map((h) => h.key)));
+  const page = read("booking/index.html") + read("booking-add-ons.js");
+  for (const m of page.matchAll(/(?:params|urlParams)\.get\(["']([a-z_]+)["']\)/g)) {
+    if (m[1] === "waitlist_plan" || m[1] === "frequency" || m[1] === "category") continue; // only sent together with a covered key
+    assert.ok(keys.has(m[1]), `/?${m[1]}= links would land on the home page`);
+  }
 });
 
 test("no redirect chains, loops, or redirects of admin, CRM, crew, API or season addresses", () => {
@@ -86,7 +97,11 @@ test("no redirect chains, loops, or redirects of admin, CRM, crew, API or season
 
 test("each new address is a real file and the old files are gone (one page, one address)", () => {
   for (const f of Object.values(NEW_FILES)) assert.ok(existsSync(new URL(f, root)), `${f} missing`);
-  for (const old of Object.keys(MOVES)) assert.ok(!existsSync(new URL(old.slice(1), root)), `${old} still exists`);
+  for (const old of Object.keys(MOVES)) {
+    if (old === "/index.html") continue; // index.html is now the marketing home page (checked below)
+    assert.ok(!existsSync(new URL(old.slice(1), root)), `${old} still exists`);
+  }
+  assert.doesNotMatch(read("index.html"), /booking-add-ons|get-service-variants/, "index.html must be the marketing home, not the booking app");
   for (const p of ["admin.html", "crm.html", "staff.html", "staff-login.html", "season.js"]) {
     assert.ok(existsSync(new URL(p, root)), `${p} must stay where it is`);
   }

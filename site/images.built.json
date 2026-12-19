@@ -1,0 +1,114 @@
+{
+ "logo": {
+  "widths": [
+   200,
+   400
+  ],
+  "w": 400,
+  "h": 248
+ },
+ "logo-png": {
+  "widths": [
+   512
+  ],
+  "w": 512,
+  "h": 512
+ },
+ "favicon": {
+  "widths": [
+   32,
+   180,
+   192,
+   512
+  ],
+  "w": 512,
+  "h": 512
+ },
+ "hero-corvette": {
+  "widths": [
+   480,
+   900
+  ],
+  "w": 900,
+  "h": 1199
+ },
+ "og-corvette": {
+  "widths": [
+   1200
+  ],
+  "w": 1200,
+  "h": 630
+ },
+ "card-longevity": {
+  "widths": [
+   360,
+   686
+  ],
+  "w": 686,
+  "h": 516
+ },
+ "card-deep-cleaned": {
+  "widths": [
+   360,
+   686
+  ],
+  "w": 686,
+  "h": 516
+ },
+ "card-resale": {
+  "widths": [
+   360,
+   686
+  ],
+  "w": 686,
+  "h": 516
+ },
+ "home-interior": {
+  "widths": [
+   388,
+   776
+  ],
+  "w": 776,
+  "h": 583
+ },
+ "home-exterior": {
+  "widths": [
+   388,
+   776
+  ],
+  "w": 776,
+  "h": 584
+ },
+ "home-full": {
+  "widths": [
+   388,
+   776
+  ],
+  "w": 776,
+  "h": 583
+ },
+ "home-paint": {
+  "widths": [
+   388,
+   776
+  ],
+  "w": 776,
+  "h": 388
+ },
+ "home-maintenance": {
+  "widths": [
+   388,
+   776
+  ],
+  "w": 776,
+  "h": 388
+ },
+ "hero-corvette-wide": {
+  "widths": [
+   1024,
+   1576
+  ],
+  "w": 1576,
+  "h": 985
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "logo": {
+  "src": "NewLogoColor.png",
+  "alpha": true,
+  "widths": [
+   200,
+   400
+  ],
+  "q": 90,
+  "trim": true
+ },
+ "logo-png": {
+  "src": "NewLogoColor.png",
+  "alpha": true,
+  "fmt": "png",
+  "widths": [
+   512
+  ]
+ },
+ "favicon": {
+  "src": "favicon_29b8824e-a789-4777-9b83-6d62065cc249_593b0ed0-33a0-45d6-b3c0-7e9de22f9e7d.png",
+  "fmt": "png",
+  "widths": [
+   32,
+   180,
+   192,
+   512
+  ]
+ },
+ "hero-corvette": {
+  "src": "IMG_3277.jpeg",
+  "widths": [
+   480,
+   900
+  ],
+  "q": 72
+ },
+ "og-corvette": {
+  "src": "IMG_3277.jpeg",
+  "fmt": "jpg",
+  "aspect": 1.905,
+  "widths": [
+   1200
+  ]
+ },
+ "card-longevity": {
+  "src": "Longevity.png",
+  "crop": [
+   14.21,
+   0,
+   100,
+   60.4
+  ],
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "card-deep-cleaned": {
+  "src": "Deep_Cleaned_Interiors.png",
+  "crop": [
+   13.86,
+   0,
+   100,
+   60.4
+  ],
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "card-resale": {
+  "src": "Resale.png",
+  "crop": [
+   14.21,
+   0,
+   100,
+   60.4
+  ],
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "home-interior": {
+  "src": "IMG_1838.jpeg",
+  "crop": [
+   5.22,
+   0,
+   100,
+   56.39
+  ],
+  "widths": [
+   388,
+   776
+  ]
+ },
+ "home-exterior": {
+  "src": "blob-e7fcd38.png",
+  "crop": [
+   9.46,
+   0,
+   100,
+   56.39
+  ],
+  "widths": [
+   388,
+   776
+  ]
+ },
+ "home-full": {
+  "src": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+  "crop": [
+   31.55,
+   0,
+   100,
+   42.29
+  ],
+  "widths": [
+   388,
+   776
+  ]
+ },
+ "home-paint": {
+  "src": "IMG_3865.JPG",
+  "crop": [
+   41.07,
+   0,
+   100,
+   28.13
+  ],
+  "widths": [
+   388,
+   776
+  ]
+ },
+ "home-maintenance": {
+  "src": "IMG_0012-708f7ef.jpeg",
+  "crop": [
+   34.51,
+   0,
+   100,
+   37.5
+  ],
+  "widths": [
+   388,
+   776
+  ]
+ },
+ "hero-corvette-wide": {
+  "src": "IMG_3277.jpeg",
+  "aspect": 1.6,
+  "widths": [
+   1024,
+   1576
+  ],
+  "q": 70
+ }
+}
