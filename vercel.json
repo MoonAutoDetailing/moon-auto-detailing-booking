@@ -25,6 +25,11 @@
       "permanent": false
     },
     {
+      "source": "/ola/:path*",
+      "destination": "/booking/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/booking/",
       "permanent": true
