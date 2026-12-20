@@ -127,3 +127,12 @@ test("fonts and scripts are self-hosted, so the content security policy needs no
     for (const m of h.matchAll(/<script[^>]+src="(https?:[^"]+)"|<link[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="(https?:[^"]+)"/g)) assert.fail(`${p.path} loads ${m[1] || m[2]}`);
   }
 });
+
+test("public booking pages are in the sitemap with canonicals on moonautodetailing.com", () => {
+  const sm = read("sitemap.xml");
+  for (const [path, file] of [["/booking/", "booking/index.html"], ["/booking/maintenance", "booking/maintenance/index.html"], ["/booking/plan-signup", "booking/plan-signup/index.html"]]) {
+    assert.equal(sm.split(`<loc>${ORIGIN}${path}</loc>`).length - 1, 1, path);
+    assert.match(read(file), new RegExp(`<link rel="canonical" href="https://moonautodetailing\\.com${path.replace(/\//g, "\\/")}" />`), file);
+  }
+  assert.doesNotMatch(sm, /booking\/(manage|find|confirmed|member|my-plan|plan-login)/, "personal booking pages stay out of the sitemap");
+});

@@ -38,9 +38,9 @@ import { ORIGIN, BUSINESS } from "./site.mjs";
 import { LLMS } from "./llms.mjs";
 
 const today = new Date().toISOString().slice(0, 10);
-// The public booking pages (/booking/, /booking/maintenance, /booking/plan-signup) still have canonicals
-// on moonautodetailingbooking.com. W3 (the domain move) switches those canonicals and adds them here.
-const BOOKING_PUBLIC = [];
+// The public booking pages (their canonicals are on moonautodetailing.com too). The other /booking/ pages
+// are personal (manage, find, confirmed, member, my-plan, plan-login) and stay out of the sitemap.
+const BOOKING_PUBLIC = ["/booking/", "/booking/maintenance", "/booking/plan-signup"];
 const urls = [...pages.map((p) => p.path), ...BOOKING_PUBLIC];
 writeFileSync(
   join(root, "sitemap.xml"),
