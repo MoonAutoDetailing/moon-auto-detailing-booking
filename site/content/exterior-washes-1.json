@@ -1,0 +1,415 @@
+[
+ {
+  "type": "content-6",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Exterior Car Washes | Moon Auto Detailing"
+   },
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Exterior Washes"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing offers exterior wash services for drivers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, Columbia County, and nearby areas who want their vehicle cleaned, better maintained, and easier to stay on top of over time. Exterior washes are designed to remove dirt, road film, salt, and buildup while improving the overall appearance of the vehicle.",
+    "html": "<p><strong>Moon Auto Detailing offers exterior wash services for drivers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, Columbia County, and nearby areas who want their vehicle cleaned, better maintained, and easier to stay on top of over time. Exterior washes are designed to remove dirt, road film, salt, and buildup while improving the overall appearance of the vehicle.</strong></p>"
+   },
+   "CONTENT_IMAGE1_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_IMAGE1_RENDERED"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_3304.jpeg",
+    "crop": [
+     19.52,
+     0.0,
+     100.0,
+     56.39
+    ],
+    "rs": [
+     400,
+     301
+    ],
+    "alt": "A red sports car covered in soap suds during washing.",
+    "aid": "CONTENT_IMAGE1_RENDERED",
+    "name": "img-3304-t1952"
+   }
+  ]
+ },
+ {
+  "type": "about-6",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "What Exterior Wash Service Includes"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Exterior wash service focuses on cleaning the outside of the vehicle and helping restore a better overall appearance. Depending on the service level and vehicle condition, this may include hand washing, surface cleaning, wheel and tire attention, and removal of road film, seasonal grime, and general buildup that collects through regular driving.",
+    "html": "<p><strong>Exterior wash service focuses on cleaning the outside of the vehicle and helping restore a better overall appearance. Depending on the service level and vehicle condition, this may include hand washing, surface cleaning, wheel and tire attention, and removal of road film, seasonal grime, and general buildup that collects through regular driving.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Who Exterior Washes Are For"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Exterior washes are a strong fit for customers who want their vehicle to stay cleaner on the outside, improve its day-to-day appearance, and reduce the buildup that comes from weather, road conditions, and regular use. This service is a practical fit for daily drivers, commuter vehicles, family SUVs, and customers who want regular exterior upkeep without waiting until the vehicle looks heavily neglected.",
+    "html": "<p><strong>Exterior washes are a strong fit for customers who want their vehicle to stay cleaner on the outside, improve its day-to-day appearance, and reduce the buildup that comes from weather, road conditions, and regular use. This service is a practical fit for daily drivers, commuter vehicles, family SUVs, and customers who want regular exterior upkeep without waiting until the vehicle looks heavily neglected.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED2": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "What Exterior Washes Help Remove or Improve"
+   },
+   "ABOUT_DESCRIPTION_RENDERED2": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Road film Surface dirt Salt and seasonal buildup General exterior grime Cleaner wheels and tires Better overall appearance",
+    "html": "<ul><li><strong>Road film </strong></li><li><strong>Surface dirt </strong></li><li><strong>Salt and seasonal buildup </strong></li><li><strong>General exterior grime </strong></li><li><strong>Cleaner wheels and tires </strong></li><li><strong>Better overall appearance</strong></li></ul>"
+   }
+  },
+  "order": [
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED2",
+   "ABOUT_DESCRIPTION_RENDERED2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "menu-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "MENU_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Exterior Washes"
+   },
+   "MENU_CATEGORY_LEVEL1EXTE": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Level 1 Exterior Wash Our \"Level 1 Exterior Wash\" includes a pre-wash, hand wash, wheel cleaning, along with, tire shine, exterior plastic shine, and a wax. This package is great for your vehicles regular maintenance. Compact Vehicle $120 Midsized Vehicle $140 Oversized Vehicle $160",
+    "html": "<div><div><div><div><h3>Level 1 Exterior Wash</h3></div><div><p>Our \"Level 1 Exterior Wash\" includes a pre-wash, hand wash, wheel cleaning, along with, tire shine, exterior plastic shine, and a wax. This package is great for your vehicles regular maintenance. </p></div></div><div><div><div><div><div><h4>Compact Vehicle</h4><div>$120</div></div></div></div></div><div><div><div><div><h4>Midsized Vehicle</h4><div>$140</div></div></div></div></div><div><div><div><div><h4>Oversized Vehicle</h4><div>$160</div></div></div></div></div></div></div></div><hr/>"
+   },
+   "MENU_SECTION_TITLE_0": {
+    "tag": "h3",
+    "ux": "HeadingMiddle",
+    "text": "Level 1 Exterior Wash"
+   },
+   "MENU_SECTION_DESCRIPTION_0": {
+    "tag": "p",
+    "ux": "Details",
+    "text": "Our \"Level 1 Exterior Wash\" includes a pre-wash, hand wash, wheel cleaning, along with, tire shine, exterior plastic shine, and a wax. This package is great for your vehicles regular maintenance."
+   },
+   "MENU_ITEM_CONTAINER_0": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Compact Vehicle $120 Midsized Vehicle $140 Oversized Vehicle $160"
+   },
+   "MENU_ITEM_COMPACTVEH": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Compact Vehicle $120"
+   },
+   "MENU_SECTION0_ITEM0_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Compact Vehicle"
+   },
+   "MENU_SECTION0_ITEM0_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$120"
+   },
+   "MENU_ITEM_MIDSIZEDVE": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Midsized Vehicle $140"
+   },
+   "MENU_SECTION0_ITEM1_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Midsized Vehicle"
+   },
+   "MENU_SECTION0_ITEM1_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$140"
+   },
+   "MENU_ITEM_OVERSIZEDV": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Oversized Vehicle $160"
+   },
+   "MENU_SECTION0_ITEM2_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Oversized Vehicle"
+   },
+   "MENU_SECTION0_ITEM2_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$160"
+   },
+   "MENU_CATEGORY_LEVEL2EXTE": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Level 2 Exterior Wash Our \"Level 2 Exterior Wash includes a pre-wash, hand wash, wheel cleaning, tire shine, exterior plastic shine, clay bar, iron removal, hand wax, undercarriage cleaning, and an engine bay cleaning. This package is perfect for thorough cleaning and protection of your vehicle. Compact Vehicle $200 Midsized Vehicle $220 Oversized Vehicle $240",
+    "html": "<div><div><div><div><h3>Level 2 Exterior Wash</h3></div><div><p>Our \"Level 2 Exterior Wash includes a pre-wash, hand wash, wheel cleaning, tire shine, exterior plastic shine, clay bar, iron removal, hand wax, undercarriage cleaning, and an engine bay cleaning. This package is perfect for thorough cleaning and protection of your vehicle.</p></div></div><div><div><div><div><div><h4>Compact Vehicle</h4><div>$200</div></div></div></div></div><div><div><div><div><h4>Midsized Vehicle</h4><div>$220</div></div></div></div></div><div><div><div><div><h4>Oversized Vehicle</h4><div>$240</div></div></div></div></div></div></div></div>"
+   },
+   "MENU_SECTION_TITLE_1": {
+    "tag": "h3",
+    "ux": "HeadingMiddle",
+    "text": "Level 2 Exterior Wash"
+   },
+   "MENU_SECTION_DESCRIPTION_1": {
+    "tag": "p",
+    "ux": "Details",
+    "text": "Our \"Level 2 Exterior Wash includes a pre-wash, hand wash, wheel cleaning, tire shine, exterior plastic shine, clay bar, iron removal, hand wax, undercarriage cleaning, and an engine bay cleaning. This package is perfect for thorough cleaning and protection of your vehicle."
+   },
+   "MENU_ITEM_CONTAINER_1": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Compact Vehicle $200 Midsized Vehicle $220 Oversized Vehicle $240"
+   },
+   "MENU_SECTION1_ITEM0_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Compact Vehicle"
+   },
+   "MENU_SECTION1_ITEM0_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$200"
+   },
+   "MENU_SECTION1_ITEM1_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Midsized Vehicle"
+   },
+   "MENU_SECTION1_ITEM1_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$220"
+   },
+   "MENU_SECTION1_ITEM2_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Oversized Vehicle"
+   },
+   "MENU_SECTION1_ITEM2_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$240"
+   }
+  },
+  "order": [
+   "MENU_SECTION_TITLE_RENDERED",
+   "MENU_CATEGORY_LEVEL1EXTE",
+   "MENU_SECTION_TITLE_0",
+   "MENU_SECTION_DESCRIPTION_0",
+   "MENU_ITEM_CONTAINER_0",
+   "MENU_ITEM_COMPACTVEH",
+   "MENU_SECTION0_ITEM0_TITLE",
+   "MENU_SECTION0_ITEM0_PRICE",
+   "MENU_ITEM_MIDSIZEDVE",
+   "MENU_SECTION0_ITEM1_TITLE",
+   "MENU_SECTION0_ITEM1_PRICE",
+   "MENU_ITEM_OVERSIZEDV",
+   "MENU_SECTION0_ITEM2_TITLE",
+   "MENU_SECTION0_ITEM2_PRICE",
+   "MENU_CATEGORY_LEVEL2EXTE",
+   "MENU_SECTION_TITLE_1",
+   "MENU_SECTION_DESCRIPTION_1",
+   "MENU_ITEM_CONTAINER_1",
+   "MENU_SECTION1_ITEM0_TITLE",
+   "MENU_SECTION1_ITEM0_PRICE",
+   "MENU_SECTION1_ITEM1_TITLE",
+   "MENU_SECTION1_ITEM1_PRICE",
+   "MENU_SECTION1_ITEM2_TITLE",
+   "MENU_SECTION1_ITEM2_PRICE"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "about-9",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Important to Know Before Booking"
+   },
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Exterior washes improve the overall look and cleanliness of the vehicle, but they are not the same as paint correction or defect removal. If your vehicle has heavier paint issues, swirl marks, or deeper surface defects, a more advanced service may be the better fit. Exterior washes are best for regular maintenance and appearance-focused upkeep.",
+    "html": "<p><strong>Exterior washes improve the overall look and cleanliness of the vehicle, but they are not the same as paint correction or defect removal. If your vehicle has heavier paint issues, swirl marks, or deeper surface defects, a more advanced service may be the better fit. Exterior washes are best for regular maintenance and appearance-focused upkeep.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_3298.jpeg",
+    "crop": [
+     29.67,
+     0.0,
+     100.0,
+     56.39
+    ],
+    "rs": [
+     600,
+     451
+    ],
+    "alt": "Red Ford Mustang convertible with shiny paint after an exterior wash",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "img-3298-t2967"
+   }
+  ]
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What does an exterior wash help remove?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Exterior washes help remove dirt, road film, salt, and general buildup while improving the overall appearance of the vehicle.",
+    "html": "<p><strong>Exterior washes help remove dirt, road film, salt, and general buildup while improving the overall appearance of the vehicle.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Is an exterior wash the same as paint correction?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "No. Exterior washing focuses on cleaning the outside of the vehicle, while paint correction is aimed at improving the appearance of the paint by reducing visible imperfections.",
+    "html": "<p><strong>No. Exterior washing focuses on cleaning the outside of the vehicle, while paint correction is aimed at improving the appearance of the paint by reducing visible imperfections.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do you provide exterior wash service at my location?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing is mobile, so exterior wash appointments are scheduled at your home or location within the service area.",
+    "html": "<p><strong>Yes. Moon Auto Detailing is mobile, so exterior wash appointments are scheduled at your home or location within the service area.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_3": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "How do I know which exterior package to choose?"
+   },
+   "FAQ_ANSWER_RENDERED_3": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Choose the package that best fits the condition of the vehicle and the level of cleaning you want. If you are unsure, contact Moon Auto Detailing before booking.",
+    "html": "<p><strong>Choose the package that best fits the condition of the vehicle and the level of cleaning you want. If you are unsure, contact Moon Auto Detailing before booking.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2",
+   "FAQ_QUESTION_RENDERED_3",
+   "FAQ_ANSWER_RENDERED_3"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-7",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Need a Mobile Exterior Wash?"
+   },
+   "CONTENT_MEDIA_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Book an exterior wash with Moon Auto Detailing and keep your vehicle spotless"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_HEADLINE2_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ }
+]

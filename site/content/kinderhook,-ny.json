@@ -1,0 +1,181 @@
+[
+ {
+  "type": "content-11",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Mobile Auto Detailing in Kinderhook, NY"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing provides mobile auto detailing in Kinderhook, NY for drivers who want professional interior and exterior car care without the inconvenience of visiting a shop. We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service for customers in Kinderhook and nearby areas.",
+    "html": "<p><strong>Moon Auto Detailing provides mobile auto detailing in Kinderhook, NY for drivers who want professional interior and exterior car care without the inconvenience of visiting a shop. We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service for customers in Kinderhook and nearby areas.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-11",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Professional Car Detailing at Your Location"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Our mobile setup makes it easier to keep your vehicle clean and maintained while staying focused on your day. Whether you are dealing with dirt, debris, winter salt, a neglected interior, or you simply want to stay on top of your vehicle’s condition, Moon Auto Detailing brings the service directly to you in Kinderhook.",
+    "html": "<p><strong>Our mobile setup makes it easier to keep your vehicle clean and maintained while staying focused on your day. Whether you are dealing with dirt, debris, winter salt, a neglected interior, or you simply want to stay on top of your vehicle’s condition, Moon Auto Detailing brings the service directly to you in Kinderhook.</strong></p>"
+   },
+   "CONTENT_MEDIA_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Popular Detailing Services in Kinderhook"
+   },
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Customers in Kinderhook commonly book us for interior detailing, full detailing packages, exterior washes, and recurring maintenance service. We are built for everyday drivers who want a cleaner vehicle and a process that is straightforward from booking to completion.",
+    "html": "<p><strong>Customers in Kinderhook commonly book us for interior detailing, full detailing packages, exterior washes, and recurring maintenance service. We are built for everyday drivers who want a cleaner vehicle and a process that is straightforward from booking to completion.</strong></p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "See our Services",
+    "href": "/combined-packages-1"
+   }
+  },
+  "order": [
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_MEDIA_HEADLINE2_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "See our Services",
+    "href": "/combined-packages-1",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "A Better Fit for Busy Drivers"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Mobile detailing is often the best option for people who do not want to lose time driving to a shop, waiting around, or arranging extra transportation. Moon Auto Detailing is designed to remove that friction while still providing the kind of hands-on detailing service customers expect.",
+    "html": "<p><strong>Mobile detailing is often the best option for people who do not want to lose time driving to a shop, waiting around, or arranging extra transportation. Moon Auto Detailing is designed to remove that friction while still providing the kind of hands-on detailing service customers expect.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do you travel to Kinderhook for detailing appointments?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing serves Kinderhook as part of our mobile service area.",
+    "html": "<p><strong>Yes. Moon Auto Detailing serves Kinderhook as part of our mobile service area.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What services can I book in Kinderhook?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service.",
+    "html": "<p><strong>We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Is Moon Auto Detailing mobile?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. We are a mobile detailing business, which means we come to your location for scheduled appointments.",
+    "html": "<p><strong>Yes. We are a mobile detailing business, which means we come to your location for scheduled appointments.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Need mobile detailing in Kinderhook?"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

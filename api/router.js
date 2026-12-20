@@ -101,6 +101,7 @@ const ROUTES = {
   "join-waitlist": () => import("./_handlers/join-waitlist.js"),
   "list-calendar-blocks": () => import("./_handlers/list-calendar-blocks.js"),
   "manage-booking-get": () => import("./_handlers/manage-booking-get.js"),
+  "quote-request": () => import("./_handlers/quote-request.js"),
   "receipt-upload-url": () => import("./_handlers/receipt-upload-url.js"),
   "request-booking-access": () => import("./_handlers/request-booking-access.js"),
   "request-subscription-access": () => import("./_handlers/request-subscription-access.js"),

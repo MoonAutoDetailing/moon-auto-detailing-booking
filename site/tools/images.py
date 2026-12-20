@@ -22,9 +22,11 @@ def crop(im, c):
 
 made = {}
 for name, spec in MANIFEST.items():
-    im = Image.open(os.path.join(SRC, spec["src"]))
+    src = spec["src"]
+    im = Image.open(os.path.join(ROOT, src[5:]) if src.startswith("repo:") else os.path.join(SRC, src))
     im = ImageOps.exif_transpose(im)
-    keep_alpha = spec.get("alpha", False)
+    # keep see-through parts of PNGs (GoDaddy shows them on the page background)
+    keep_alpha = spec.get("alpha", False) or im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
     im = im.convert("RGBA" if keep_alpha else "RGB")
     im = crop(im, spec.get("crop"))
     if spec.get("trim"):

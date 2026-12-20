@@ -1,0 +1,437 @@
+[
+ {
+  "type": "about-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Paint Correction | Moon Auto Detailing"
+   },
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Paint correction is designed to improve gloss and reduce visible swirl marks, light paint defects, and surface imperfections. Moon Auto Detailing offers paint correction services for drivers in the Capital Region and nearby areas who want their vehicle’s finish to look sharper, clearer, and better maintained.",
+    "html": "<p><strong>Paint correction is designed to improve gloss and reduce visible swirl marks, light paint defects, and surface imperfections. Moon Auto Detailing offers paint correction services for drivers in the Capital Region and nearby areas who want their vehicle’s finish to look sharper, clearer, and better maintained.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED1": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "What Is Paint Correction?"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Paint correction is the process of polishing the vehicle’s paint to reduce visible imperfections such as swirl marks, light scratches, oxidation, haze, and dullness. The goal is to improve the clarity, depth, and overall appearance of the finish without simply covering problems up temporarily.",
+    "html": "<p><strong>Paint correction is the process of polishing the vehicle’s paint to reduce visible imperfections such as swirl marks, light scratches, oxidation, haze, and dullness. The goal is to improve the clarity, depth, and overall appearance of the finish without simply covering problems up temporarily.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED2": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED2": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Who Paint Correction Is For"
+   },
+   "ABOUT_DESCRIPTION_RENDERED2": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "This service is best for customers whose vehicle paint looks dull, lightly scratched, swirled, or less reflective than it should. It is often a strong fit for darker-colored vehicles, vehicles that have gone through automatic car washes, and vehicles that need a more refined finish than a standard exterior wash can provide.",
+    "html": "<p><strong>This service is best for customers whose vehicle paint looks dull, lightly scratched, swirled, or less reflective than it should. It is often a strong fit for darker-colored vehicles, vehicles that have gone through automatic car washes, and vehicles that need a more refined finish than a standard exterior wash can provide.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_IMAGE_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_IMAGE_RENDERED2",
+   "ABOUT_HEADLINE_RENDERED2",
+   "ABOUT_DESCRIPTION_RENDERED2"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_3671.jpeg",
+    "crop": [
+     35.49,
+     0.0,
+     100.0,
+     37.5
+    ],
+    "rs": [
+     600,
+     300
+    ],
+    "alt": "Black Range Rover with glossy paint after paint correction",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "img-3671-t3549"
+   },
+   {
+    "file": "IMG_3816.jpeg",
+    "crop": [
+     31.25,
+     0.0,
+     100.0,
+     37.5
+    ],
+    "rs": [
+     600,
+     300
+    ],
+    "alt": "Dark blue BMW X5 with glossy paint after paint correction",
+    "aid": "ABOUT_IMAGE_RENDERED1",
+    "name": "img-3816-t3125"
+   },
+   {
+    "file": "IMG_3304.jpeg",
+    "crop": [
+     29.62,
+     0.0,
+     100.0,
+     37.5
+    ],
+    "rs": [
+     600,
+     300
+    ],
+    "alt": "Orange Chevrolet Corvette covered in foam during a hand wash",
+    "aid": "ABOUT_IMAGE_RENDERED2",
+    "name": "img-3304-t2962"
+   }
+  ]
+ },
+ {
+  "type": "about-6",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "What Paint Correction Can Help Improve"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Swirl marks Light surface scratches Oxidation and haze Loss of gloss Dull or tired-looking paint",
+    "html": "<ul><li><strong>Swirl marks</strong> </li><li><strong>Light surface scratches</strong> </li><li><strong>Oxidation and haze</strong> </li><li><strong>Loss of gloss</strong> </li><li><strong>Dull or tired-looking paint</strong></li></ul>"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Important to Know Before Booking"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Paint correction results depend on the condition of the vehicle, the severity of the defects, and the type of paint. Not every scratch can be fully removed, and some defects may be too deep to safely correct completely. For that reason, paint correction should be treated as a condition-based service rather than a one-size-fits-all package.",
+    "html": "<p><strong>Paint correction results depend on the condition of the vehicle, the severity of the defects, and the type of paint. Not every scratch can be fully removed, and some defects may be too deep to safely correct completely. For that reason, paint correction should be treated as a condition-based service rather than a one-size-fits-all package.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "about-6",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Why Customers Book Paint Correction"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "It is designed to improve the visual quality of the paint, restore a better finish, and help the vehicle look sharper overall. For drivers who care about appearance, resale presentation, or maintaining a cleaner-looking finish, paint correction can make a major difference.",
+    "html": "<p><strong>It is designed to improve the visual quality of the paint, restore a better finish, and help the vehicle look sharper overall. For drivers who care about appearance, resale presentation, or maintaining a cleaner-looking finish, paint correction can make a major difference.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Serving Valatie and Nearby Areas"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Moon Auto Detailing provides paint correction services for customers in the Capital Region, specifically in: Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk and Columbia County. If you are looking for paint correction and want to speak about whether your vehicle is a good candidate, contact us before booking.",
+    "html": "<p><strong>Moon Auto Detailing provides paint correction services for customers in the Capital Region, specifically in: Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk and Columbia County. If you are looking for paint correction and want to speak about whether your vehicle is a good candidate, contact us before booking.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Can paint correction remove all scratches?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "No. Paint correction can improve many light defects and swirl marks, but deeper scratches may not be fully removable without more aggressive correction or other repair work.",
+    "html": "<p><strong>No. Paint correction can improve many light defects and swirl marks, but deeper scratches may not be fully removable without more aggressive correction or other repair work.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Is paint correction the same as a car wash or wax?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "No. A wash cleans the surface, while paint correction is focused on improving the condition and appearance of the paint itself by reducing visible imperfections.",
+    "html": "<p><strong>No. A wash cleans the surface, while paint correction is focused on improving the condition and appearance of the paint itself by reducing visible imperfections.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do I need paint correction if my car still looks decent?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Not always. Paint correction is usually best for vehicles with noticeable swirl marks, dullness, haze, or reduced gloss.",
+    "html": "<p><strong>Not always. Paint correction is usually best for vehicles with noticeable swirl marks, dullness, haze, or reduced gloss.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_3": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Should I contact you before booking paint correction?"
+   },
+   "FAQ_ANSWER_RENDERED_3": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Because paint correction depends on vehicle condition, it is best to contact Moon Auto Detailing first so we can discuss whether the service is the right fit.",
+    "html": "<p><strong>Yes. Because paint correction depends on vehicle condition, it is best to contact Moon Auto Detailing first so we can discuss whether the service is the right fit.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_4": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "How do I know if my vehicle is a good candidate for paint correction?"
+   },
+   "FAQ_ANSWER_RENDERED_4": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "If your vehicle has visible swirl marks, dullness, haze, or light surface defects, paint correction may be a good fit. Contact Moon Auto Detailing if you want help deciding before booking.",
+    "html": "<p><strong>If your vehicle has visible swirl marks, dullness, haze, or light surface defects, paint correction may be a good fit. Contact Moon Auto Detailing if you want help deciding before booking.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2",
+   "FAQ_QUESTION_RENDERED_3",
+   "FAQ_ANSWER_RENDERED_3",
+   "FAQ_QUESTION_RENDERED_4",
+   "FAQ_ANSWER_RENDERED_4"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "contact-7",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTACT_SECTION_TITLE_REND": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Contact Moon Auto Detailing About Paint Correction"
+   },
+   "CONTACT_FORM_CONTAINER_REND": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Message us to start your quote! Name* Email* Phone Number* Address* Preferred date and time of service* Send This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.",
+    "html": "<div><div><form><input autocomplete=\"off\" name=\"_app_id\" type=\"text\" value=\"\"/><h4>Message us to start your quote!</h4><div><div><div type=\"text\"><input type=\"text\" value=\"\"/><label for=\"input58392\">Name*</label></div></div></div><div><div><div type=\"text\"><input type=\"text\" value=\"\"/><label for=\"input58393\">Email*</label></div></div></div><div><div><div type=\"text\"><input type=\"text\" value=\"\"/><label for=\"input58394\">Phone Number*</label></div></div></div><div><div><div type=\"text\"><input type=\"text\" value=\"\"/><label for=\"input58395\">Address*</label></div></div></div><div><div><div type=\"text\"><input type=\"text\" value=\"\"/><label for=\"input58396\">Preferred date and time of service*</label></div></div></div><div><div><textarea placeholder=\"Vehicle size and important service details*\" rows=\"6\"></textarea></div></div><div><div><div><button decoration=\"NONE\" fill=\"SOLID\" shadow=\"NONE\" shape=\"PILL\" state=\"default\" type=\"submit\">Send</button></div></div></div><div><p>This site is protected by reCAPTCHA and the Google <a href=\"https://policies.google.com/privacy\">Privacy Policy</a> and <a href=\"https://policies.google.com/terms\">Terms of Service</a> apply.</p></div></form></div></div>"
+   },
+   "CONTACT_FORM_TITLE_REND": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Message us to start your quote!"
+   },
+   "CONTACT_FORM_NAME": {
+    "tag": "div",
+    "ux": "InputFloatLabel",
+    "text": "Name*"
+   },
+   "CONTACT_FORM_EMAIL": {
+    "tag": "div",
+    "ux": "InputFloatLabel",
+    "text": "Email*"
+   },
+   "Phone Number": {
+    "tag": "div",
+    "ux": "InputFloatLabel",
+    "text": "Phone Number*"
+   },
+   "Address": {
+    "tag": "div",
+    "ux": "InputFloatLabel",
+    "text": "Address*"
+   },
+   "Preferred date and time of service": {
+    "tag": "div",
+    "ux": "InputFloatLabel",
+    "text": "Preferred date and time of service*"
+   },
+   "Vehicle size and important service details": {
+    "tag": "textarea",
+    "ux": "InputTextArea",
+    "text": ""
+   },
+   "CONTACT_SUBMIT_BUTTON_REND": {
+    "tag": "button",
+    "ux": "ButtonPrimary",
+    "text": "Send"
+   },
+   "CONTACT_INFO_CONTAINER_REND": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Moon Auto Detailing Valatie, NY 12184, USA (518) 496-3691 Hours Mon 08:00 am – 06:00 pm Tue 08:00 am – 06:00 pm Wed 08:00 am – 06:00 pm Thu 08:00 am – 06:00 pm Fri 08:00 am – 06:00 pm Sat 08:00 am – 06:00 pm Sun 08:00 am – 06:00 pm **Locations further than 30 minutes will have added travel fee**",
+    "html": "<div><h4>Moon Auto Detailing </h4><p>Valatie, NY 12184, USA</p><p><a href=\"tel:5184963691\">(518) 496-3691</a></p></div><div><div><h4>Hours</h4><div><div><table><tr><td><p>Mon</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Tue</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Wed</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Thu</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Fri</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Sat</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Sun</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr></table></div></div><div><p><em><strong>**Locations further than 30 minutes will have added travel fee**</strong></em></p></div></div></div>"
+   },
+   "CONTACT_INFO_BIZ_NAME_REND": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Moon Auto Detailing"
+   },
+   "CONTACT_INFO_ADDRESS_REND": {
+    "tag": "p",
+    "ux": "ContentText",
+    "text": "Valatie, NY 12184, USA"
+   },
+   "CONTACT_INFO_PHONE_REND": {
+    "tag": "a",
+    "ux": "Link",
+    "text": "(518) 496-3691",
+    "href": "tel:5184963691"
+   },
+   "CONTACT_HOURS_TITLE_REND": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Hours"
+   },
+   "CONTACT_HOURS_REND": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Mon 08:00 am – 06:00 pm Tue 08:00 am – 06:00 pm Wed 08:00 am – 06:00 pm Thu 08:00 am – 06:00 pm Fri 08:00 am – 06:00 pm Sat 08:00 am – 06:00 pm Sun 08:00 am – 06:00 pm",
+    "html": "<div><table><tr><td><p>Mon</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Tue</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Wed</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Thu</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Fri</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Sat</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr><tr><td><p>Sun</p></td><td><p>08:00 am – 06:00 pm</p></td><td></td></tr></table></div>"
+   },
+   "CONTACT_HOURS_DAY_REND_1": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Mon 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_DAY_REND_2": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Tue 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_DAY_REND_3": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Wed 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_DAY_REND_4": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Thu 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_DAY_REND_5": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Fri 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_DAY_REND_6": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Sat 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_DAY_REND_0": {
+    "tag": "tr",
+    "ux": null,
+    "text": "Sun 08:00 am – 06:00 pm"
+   },
+   "CONTACT_HOURS_CUST_MSG_REND": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "**Locations further than 30 minutes will have added travel fee**",
+    "html": "<p><em><strong>**Locations further than 30 minutes will have added travel fee**</strong></em></p>"
+   }
+  },
+  "order": [
+   "CONTACT_SECTION_TITLE_REND",
+   "CONTACT_FORM_CONTAINER_REND",
+   "CONTACT_FORM_TITLE_REND",
+   "CONTACT_FORM_NAME",
+   "CONTACT_FORM_EMAIL",
+   "Phone Number",
+   "Address",
+   "Preferred date and time of service",
+   "Vehicle size and important service details",
+   "CONTACT_SUBMIT_BUTTON_REND",
+   "CONTACT_INFO_CONTAINER_REND",
+   "CONTACT_INFO_BIZ_NAME_REND",
+   "CONTACT_INFO_ADDRESS_REND",
+   "CONTACT_INFO_PHONE_REND",
+   "CONTACT_HOURS_TITLE_REND",
+   "CONTACT_HOURS_REND",
+   "CONTACT_HOURS_DAY_REND_1",
+   "CONTACT_HOURS_DAY_REND_2",
+   "CONTACT_HOURS_DAY_REND_3",
+   "CONTACT_HOURS_DAY_REND_4",
+   "CONTACT_HOURS_DAY_REND_5",
+   "CONTACT_HOURS_DAY_REND_6",
+   "CONTACT_HOURS_DAY_REND_0",
+   "CONTACT_HOURS_CUST_MSG_REND"
+  ],
+  "buttons": [],
+  "images": []
+ }
+]

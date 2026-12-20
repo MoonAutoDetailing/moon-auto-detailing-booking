@@ -1,0 +1,215 @@
+[
+ {
+  "type": "content-4",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_WELCOME_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "FeaturedHeading",
+    "text": "Moon Auto Detailing Reviews | 80+ Google Reviews"
+   },
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "FeaturedText",
+    "text": "Moon Auto Detailing is trusted by drivers in Valatie, Kinderhook, Chatham, Ghent, Delmar, Selkirk, Bethlehem and nearby areas for mobile interior detailing, exterior washes, full detailing packages, and recurring maintenance service. Read what local customers are saying and see why so many drivers choose us when they need professional car detailing brought to their location.",
+    "html": "<p>Moon Auto Detailing is trusted by drivers in Valatie, Kinderhook, Chatham, Ghent, Delmar, Selkirk, Bethlehem and nearby areas for mobile interior detailing, exterior washes, full detailing packages, and recurring maintenance service. Read what local customers are saying and see why so many drivers choose us when they need professional car detailing brought to their location.</p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ButtonSecondary",
+    "text": "Read Reviews on google",
+    "href": "https://www.google.com/search?q=moon+auto+detailing+reviews&oq=moon+auto+detailing&gs_lcrp=EgZjaHJvbWUqBggBECMYJzIOCAAQRRgnGDsYgAQYigUyBggBECMYJzIICAIQABgWGB4yBggDEEUYPTIGCAQQRRhBMgYIBRBFGEEyBggGEEUYPDIGCAcQRRhB0gEIMzU2OWowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#mpd=~12391205477450215459/customers/reviews"
+   }
+  },
+  "order": [
+   "CONTENT_WELCOME_TITLE_RENDERED",
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Read Reviews on google",
+    "href": "https://www.google.com/search?q=moon+auto+detailing+reviews&oq=moon+auto+detailing&gs_lcrp=EgZjaHJvbWUqBggBECMYJzIOCAAQRRgnGDsYgAQYigUyBggBECMYJzIICAIQABgWGB4yBggDEEUYPTIGCAQQRRhBMgYIBRBFGEEyBggGEEUYPDIGCAcQRRhB0gEIMzU2OWowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#mpd=~12391205477450215459/customers/reviews",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-4",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_WELCOME_TITLE_RENDERED": {
+    "tag": "h4",
+    "ux": "FeaturedHeading",
+    "text": "Rated by Local Customers"
+   },
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "FeaturedText",
+    "text": "We are proud to have 80+ 5 star Google reviews from customers who value convenience, communication, and real results. Whether it is a deep interior cleanup, salt removal after winter, or a full inside-and-out detail, our goal is simple: make the vehicle look better, feel cleaner, and make the process easy from start to finish.",
+    "html": "<p>We are proud to have 80+ 5 star Google reviews from customers who value convenience, communication, and real results. Whether it is a deep interior cleanup, salt removal after winter, or a full inside-and-out detail, our goal is simple: make the vehicle look better, feel cleaner, and make the process easy from start to finish.</p>"
+   }
+  },
+  "order": [
+   "CONTENT_WELCOME_TITLE_RENDERED",
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "reviews-1",
+  "bg": null,
+  "fields": {
+   "SECTION_BACKGROUND": {
+    "tag": "div",
+    "ux": "Background",
+    "text": "Below are examples of feedback we consistently receive."
+   },
+   "REVIEWS_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionBannerHeading",
+    "text": "Below are examples of feedback we consistently receive."
+   },
+   "REVIEWS_LOADER": {
+    "tag": "div",
+    "ux": "Loader",
+    "text": ""
+   }
+  },
+  "order": [
+   "SECTION_BACKGROUND",
+   "REVIEWS_SECTION_TITLE_RENDERED",
+   "REVIEWS_LOADER"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "gallery-1",
+  "bg": null,
+  "fields": {
+   "GALLERY_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "See the Results"
+   },
+   "THUMBNAIL_NAV_LIST": {
+    "tag": "ul",
+    "ux": null,
+    "text": ""
+   },
+   "GALLERY_SCROLL_LEFT_ARROW": {
+    "tag": "button",
+    "ux": "CarouselButtonPrevious",
+    "text": ""
+   },
+   "GALLERY_SCROLL_RIGHT_ARROW": {
+    "tag": "button",
+    "ux": "CarouselButtonNext",
+    "text": ""
+   }
+  },
+  "order": [
+   "GALLERY_SECTION_TITLE_RENDERED",
+   "THUMBNAIL_NAV_LIST",
+   "GALLERY_SCROLL_LEFT_ARROW",
+   "GALLERY_SCROLL_RIGHT_ARROW"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "about-6",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Why Customers Recommend Moon Auto Detailing"
+   },
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Convenience"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "We bring detailing to the customer, making it easier to keep a vehicle clean without losing time at a shop.",
+    "html": "<p><strong>We bring detailing to the customer, making it easier to keep a vehicle clean without losing time at a shop.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Results"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "From dirty interiors and winter salt to full detailing packages, customers book us when they want visible improvement and a cleaner vehicle overall.",
+    "html": "<p><strong>From dirty interiors and winter salt to full detailing packages, customers book us when they want visible improvement and a cleaner vehicle overall.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED2": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Consistency"
+   },
+   "ABOUT_DESCRIPTION_RENDERED2": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Many customers return because they want a dependable local detailer with clear service options and simple booking.",
+    "html": "<p><strong>Many customers return because they want a dependable local detailer with clear service options and simple booking.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED2",
+   "ABOUT_DESCRIPTION_RENDERED2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Ready to book mobile detailing at yur location?"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now!",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   },
+   {
+    "text": "Interior Details",
+    "href": "/interior-details-1",
+    "aid": null
+   },
+   {
+    "text": "Exterior Washes",
+    "href": "/exterior-washes-1",
+    "aid": null
+   },
+   {
+    "text": "Combined Packages",
+    "href": "/combined-packages-1",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

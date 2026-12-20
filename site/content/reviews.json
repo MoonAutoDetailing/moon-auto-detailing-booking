@@ -1,0 +1,9 @@
+{
+ "_note": "Static copies of the review cards GoDaddy shows on the Reviews page (as they appear there, shortened with ...). The full reviews are on Google.",
+ "google": "https://www.google.com/search?q=moon+auto+detailing+reviews",
+ "reviews": [
+  { "title": "Detail in Valatie", "text": "\"Incredibly thorough, an acute attention to detail, very acco...\"", "name": "Emily Vandenburgh", "date": "3/16/2026", "initial": "E", "color": "rgb(7, 138, 124)" },
+  { "title": "Detail in Kinderhook", "text": "\"Excellent service!!! Really friendly, the car looks like ne...\"", "name": "Jennifer Brennan", "date": "8/24/2025", "initial": "J", "color": "rgb(243, 81, 32)" },
+  { "title": "Detail in Chatham", "text": "\"Darren did an absolutely fantastic job. We have two pu...\"", "name": "Christopher Warnasch", "date": "8/10/2025", "photo": "review-christopher" }
+ ]
+}

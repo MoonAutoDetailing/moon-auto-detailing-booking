@@ -155,5 +155,1024 @@
    1576
   ],
   "q": 70
+ },
+ "52f57bc7-0c2-t2750": {
+  "src": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   27.5,
+   0.0,
+   100.0,
+   56.25
+  ],
+  "auto": true
+ },
+ "img-3896-t1739": {
+  "src": "IMG_3896.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   17.39,
+   0.0,
+   100.0,
+   75.0
+  ],
+  "auto": true
+ },
+ "screenshot-2-t2050": {
+  "src": "Screenshot_2026-03-15_at_5.54.24_PM.png",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   20.5,
+   0.0,
+   100.0,
+   58.99
+  ],
+  "auto": true
+ },
+ "img-3277-t1248": {
+  "src": "IMG_3277.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   12.48,
+   0.0,
+   100.0,
+   75.05
+  ],
+  "auto": true
+ },
+ "img-1244-t1250": {
+  "src": "IMG_1244.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   12.5,
+   0.0,
+   100.0,
+   75.0
+  ],
+  "auto": true
+ },
+ "blob-56988bb-t3257": {
+  "src": "blob-56988bb.png",
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "crop": [
+   32.57,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "52f57bc7-0c2-t3961": {
+  "src": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   39.61,
+   0.0,
+   100.0,
+   28.13
+  ],
+  "auto": true
+ },
+ "8ad91a2c-25f-t3057": {
+  "src": "8AD91A2C-25FC-4D9A-8E19-8879F4C3CD35.jpg",
+  "widths": [
+   400,
+   800
+  ],
+  "crop": [
+   30.57,
+   0.0,
+   100.0,
+   42.29
+  ],
+  "auto": true
+ },
+ "52f57bc7-0c2-t3936": {
+  "src": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   39.36,
+   0.0,
+   100.0,
+   28.13
+  ],
+  "auto": true
+ },
+ "img-3304-t1952": {
+  "src": "IMG_3304.jpeg",
+  "widths": [
+   400,
+   800
+  ],
+  "crop": [
+   19.52,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "img-3298-t2967": {
+  "src": "IMG_3298.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   29.67,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "img-1163-t1076": {
+  "src": "IMG_1163.jpeg",
+  "widths": [
+   400,
+   800
+  ],
+  "crop": [
+   10.76,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "img-1261-t1560": {
+  "src": "IMG_1261.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   15.6,
+   0.0,
+   100.0,
+   37.5
+  ],
+  "auto": true
+ },
+ "blob-1a8e721-t2592": {
+  "src": "blob-1a8e721.png",
+  "widths": [
+   400,
+   800
+  ],
+  "crop": [
+   25.92,
+   0.0,
+   100.0,
+   56.25
+  ],
+  "auto": true
+ },
+ "img-0012-708-t2180": {
+  "src": "IMG_0012-708f7ef.jpeg",
+  "widths": [
+   400,
+   800
+  ],
+  "crop": [
+   21.8,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "img-3810-t1474": {
+  "src": "IMG_3810.jpeg",
+  "widths": [
+   400,
+   800
+  ],
+  "crop": [
+   14.74,
+   41.99,
+   52.63,
+   52.63
+  ],
+  "auto": true
+ },
+ "img-3845-t2837": {
+  "src": "IMG_3845.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   28.37,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "img-3885-t4038": {
+  "src": "IMG_3885.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   40.38,
+   0.0,
+   100.0,
+   37.5
+  ],
+  "auto": true
+ },
+ "img-3207-t1887": {
+  "src": "IMG_3207.jpeg",
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "crop": [
+   18.87,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "52f57bc7-0c2-t4058": {
+  "src": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   40.58,
+   0.0,
+   100.0,
+   28.13
+  ],
+  "auto": true
+ },
+ "img-1261-t1250": {
+  "src": "IMG_1261.jpeg",
+  "widths": [
+   365,
+   730
+  ],
+  "crop": [
+   12.5,
+   0.0,
+   100.0,
+   75.0
+  ],
+  "auto": true
+ },
+ "blob-1a8e721-t2652": {
+  "src": "blob-1a8e721.png",
+  "widths": [
+   365,
+   730
+  ],
+  "crop": [
+   26.52,
+   0.0,
+   100.0,
+   56.25
+  ],
+  "auto": true
+ },
+ "img-3671-t3549": {
+  "src": "IMG_3671.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   35.49,
+   0.0,
+   100.0,
+   37.5
+  ],
+  "auto": true
+ },
+ "img-3816-t3125": {
+  "src": "IMG_3816.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   31.25,
+   0.0,
+   100.0,
+   37.5
+  ],
+  "auto": true
+ },
+ "img-3304-t2962": {
+  "src": "IMG_3304.jpeg",
+  "widths": [
+   600,
+   1200
+  ],
+  "crop": [
+   29.62,
+   0.0,
+   100.0,
+   37.5
+  ],
+  "auto": true
+ },
+ "blob-2fde292-t181": {
+  "src": "blob-2fde292.png",
+  "widths": [
+   388,
+   776
+  ],
+  "crop": [
+   1.81,
+   2.05,
+   94.34,
+   47.17
+  ],
+  "auto": true
+ },
+ "blob-57a1b10-t2543": {
+  "src": "blob-57a1b10.png",
+  "widths": [
+   388,
+   776
+  ],
+  "crop": [
+   25.43,
+   0.0,
+   100.0,
+   50.0
+  ],
+  "auto": true
+ },
+ "blob-ce16612-t5000": {
+  "src": "blob-ce16612.png",
+  "widths": [
+   388,
+   776
+  ],
+  "crop": [
+   50.0,
+   0.0,
+   100.0,
+   50.0
+  ],
+  "auto": true
+ },
+ "img-3885-t3224": {
+  "src": "IMG_3885.jpeg",
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "crop": [
+   32.24,
+   0.0,
+   100.0,
+   56.39
+  ],
+  "auto": true
+ },
+ "img-3304-t1250": {
+  "src": "IMG_3304.jpeg",
+  "widths": [
+   365,
+   730
+  ],
+  "crop": [
+   12.5,
+   0.0,
+   100.0,
+   75.0
+  ],
+  "auto": true
+ },
+ "img-3217-t2326": {
+  "src": "IMG_3217.jpeg",
+  "widths": [
+   365,
+   730
+  ],
+  "crop": [
+   23.26,
+   0.0,
+   100.0,
+   75.0
+  ],
+  "auto": true
+ },
+ "review-christopher": {
+  "src": "repo:site/content/review-christopher.png",
+  "widths": [
+   100
+  ]
+ },
+ "bg-reviews": {
+  "src": "stock_103635",
+  "widths": [
+   768,
+   1280,
+   1920
+  ],
+  "q": 70
+ },
+ "bg-about": {
+  "src": "stock_Zz63mYW",
+  "widths": [
+   768,
+   1280,
+   1920
+  ],
+  "q": 70
+ },
+ "gal-01": {
+  "src": "gallery-IMG_1254.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-01": {
+  "src": "gallery-IMG_1254.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-02": {
+  "src": "gallery-IMG_1252.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-02": {
+  "src": "gallery-IMG_1252.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-03": {
+  "src": "gallery-IMG_1255.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-03": {
+  "src": "gallery-IMG_1255.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-04": {
+  "src": "gallery-IMG_1256.jpeg",
+  "widths": [
+   560,
+   800,
+   1600
+  ],
+  "q": 72
+ },
+ "galt-04": {
+  "src": "gallery-IMG_1256.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-05": {
+  "src": "gallery-IMG_1260.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-05": {
+  "src": "gallery-IMG_1260.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-06": {
+  "src": "gallery-IMG_1261.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-06": {
+  "src": "gallery-IMG_1261.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-07": {
+  "src": "gallery-IMG_1246.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-07": {
+  "src": "gallery-IMG_1246.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-08": {
+  "src": "gallery-IMG_1258.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-08": {
+  "src": "gallery-IMG_1258.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-09": {
+  "src": "gallery-IMG_1262.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-09": {
+  "src": "gallery-IMG_1262.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-10": {
+  "src": "gallery-IMG_1247.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-10": {
+  "src": "gallery-IMG_1247.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-11": {
+  "src": "gallery-IMG_1249.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-11": {
+  "src": "gallery-IMG_1249.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-12": {
+  "src": "gallery-IMG_1251.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-12": {
+  "src": "gallery-IMG_1251.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-13": {
+  "src": "gallery-IMG_1244.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-13": {
+  "src": "gallery-IMG_1244.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-14": {
+  "src": "gallery-IMG_1259.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-14": {
+  "src": "gallery-IMG_1259.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-15": {
+  "src": "gallery-IMG_3026.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-15": {
+  "src": "gallery-IMG_3026.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-16": {
+  "src": "gallery-IMG_3253.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-16": {
+  "src": "gallery-IMG_3253.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-17": {
+  "src": "gallery-IMG_3044.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-17": {
+  "src": "gallery-IMG_3044.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-18": {
+  "src": "gallery-IMG_3242.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-18": {
+  "src": "gallery-IMG_3242.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-19": {
+  "src": "gallery-IMG_1164.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-19": {
+  "src": "gallery-IMG_1164.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-20": {
+  "src": "gallery-IMG_1139.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-20": {
+  "src": "gallery-IMG_1139.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-21": {
+  "src": "gallery-IMG_1163.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-21": {
+  "src": "gallery-IMG_1163.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-22": {
+  "src": "gallery-IMG_1142.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-22": {
+  "src": "gallery-IMG_1142.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-23": {
+  "src": "gallery-IMG_1140.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-23": {
+  "src": "gallery-IMG_1140.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-24": {
+  "src": "gallery-IMG_1160.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-24": {
+  "src": "gallery-IMG_1160.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-25": {
+  "src": "gallery-IMG_3213.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-25": {
+  "src": "gallery-IMG_3213.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-26": {
+  "src": "gallery-IMG_0012-708f7ef.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-26": {
+  "src": "gallery-IMG_0012-708f7ef.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-27": {
+  "src": "gallery-IMG_3207.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-27": {
+  "src": "gallery-IMG_3207.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-28": {
+  "src": "gallery-IMG_3351.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-28": {
+  "src": "gallery-IMG_3351.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-29": {
+  "src": "gallery-IMG_3354.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-29": {
+  "src": "gallery-IMG_3354.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-30": {
+  "src": "gallery-IMG_0006-947387c.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-30": {
+  "src": "gallery-IMG_0006-947387c.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
+ },
+ "gal-31": {
+  "src": "gallery-IMG_3044-849ff05.jpeg",
+  "widths": [
+   320,
+   450,
+   900
+  ],
+  "q": 72
+ },
+ "galt-31": {
+  "src": "gallery-IMG_3044-849ff05.jpeg",
+  "widths": [
+   70,
+   140
+  ],
+  "aspect": 1,
+  "q": 70
  }
 }

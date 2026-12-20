@@ -5,6 +5,7 @@ import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { render } from "./lib.mjs";
+import { typeCss } from "./widgets.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -28,6 +29,8 @@ for (const page of pages) {
   mkdirSync(dirname(join(root, out)), { recursive: true });
   writeFileSync(join(root, out), render(page));
 }
+// Font sizes and colours measured from the GoDaddy pages (classes used by the inner pages).
+writeFileSync(join(root, "assets", "type.css"), typeCss());
 console.log("built", pages.length, "pages:", pages.map((p) => outFile(p.path)).join(", "));
 
 // robots.txt, sitemap.xml and llms.txt come from the same page list, so they never go stale.
