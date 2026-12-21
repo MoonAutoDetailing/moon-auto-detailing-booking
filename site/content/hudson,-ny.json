@@ -1,0 +1,181 @@
+[
+ {
+  "type": "content-11",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Mobile Auto Detailing in Hudson, NY"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Interior detailing, exterior washes, full detailing packages, paint correction, and recurring maintenance detailing in Hudson, NY and nearby areas. Moon Auto Detailing brings professional mobile service directly to your home, apartment, workplace, or other location so you can get quality results without the hassle of going to a shop.",
+    "html": "<p><strong>Interior detailing, exterior washes, full detailing packages, paint correction, and recurring maintenance detailing in Hudson, NY and nearby areas. Moon Auto Detailing brings professional mobile service directly to your home, apartment, workplace, or other location so you can get quality results without the hassle of going to a shop.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-11",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Interior and Exterior Detailing in Hudson"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Whether your vehicle needs a deeper interior cleanup, a full inside-and-out detail, regular upkeep, or help removing seasonal dirt and buildup, Moon Auto Detailing offers practical mobile detailing services in Hudson built around real vehicle needs. We work with daily drivers, family vehicles, and customers who want their vehicle kept in better condition without having to leave it at a shop.",
+    "html": "<p><strong>Whether your vehicle needs a deeper interior cleanup, a full inside-and-out detail, regular upkeep, or help removing seasonal dirt and buildup, Moon Auto Detailing offers practical mobile detailing services in Hudson built around real vehicle needs. We work with daily drivers, family vehicles, and customers who want their vehicle kept in better condition without having to leave it at a shop.</strong></p>"
+   },
+   "CONTENT_MEDIA_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Why Hudson Drivers Choose Mobile Detailing"
+   },
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "For many drivers in Hudson, mobile detailing is the easier and more practical option. Instead of planning your day around a shop visit, you can book service at your home, apartment, workplace, or other location and have the vehicle handled there. That convenience, combined with clear service options and straightforward online booking, makes it easier to stay on top of vehicle care.",
+    "html": "<p><strong>For many drivers in Hudson, mobile detailing is the easier and more practical option. Instead of planning your day around a shop visit, you can book service at your home, apartment, workplace, or other location and have the vehicle handled there. That convenience, combined with clear service options and straightforward online booking, makes it easier to stay on top of vehicle care.</strong></p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "See our Services",
+    "href": "/combined-packages-1"
+   }
+  },
+  "order": [
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_MEDIA_HEADLINE2_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "See our Services",
+    "href": "/combined-packages-1",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Professional Service at Your Location"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Moon Auto Detailing serves Hudson as part of our local mobile detailing service area. Our goal is to keep the process simple: choose the service that fits your vehicle, request an appointment online, and get professional detailing at your location. Whether you need interior detailing, a full detail, or recurring upkeep, our service is built around convenience and consistent results.",
+    "html": "<p><strong>Moon Auto Detailing serves Hudson as part of our local mobile detailing service area. Our goal is to keep the process simple: choose the service that fits your vehicle, request an appointment online, and get professional detailing at your location. Whether you need interior detailing, a full detail, or recurring upkeep, our service is built around convenience and consistent results.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do you provide mobile detailing in Hudson, NY?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing serves Hudson and nearby areas with mobile detailing appointments at your location.",
+    "html": "<p><strong>Yes. Moon Auto Detailing serves Hudson and nearby areas with mobile detailing appointments at your location.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What services can I book in Hudson?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service in Hudson.",
+    "html": "<p><strong>We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service in Hudson.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do I need to bring my vehicle anywhere?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "No. Moon Auto Detailing is mobile, so we come to your location for the appointment.",
+    "html": "<p><strong>No. Moon Auto Detailing is mobile, so we come to your location for the appointment.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Book Mobile Detailing in Hudson"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

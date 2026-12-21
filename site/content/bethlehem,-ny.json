@@ -1,0 +1,181 @@
+[
+ {
+  "type": "content-11",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Mobile Auto Detailing in Bethlehem, NY"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing provides mobile detailing services throughout Bethlehem, NY including Delmar, Glenmont, Selkirk, and nearby communities. We help drivers keep their vehicles cleaner and easier to maintain by bringing professional detailing directly to their location.",
+    "html": "<p><strong>Moon Auto Detailing provides mobile detailing services throughout Bethlehem, NY including Delmar, Glenmont, Selkirk, and nearby communities. We help drivers keep their vehicles cleaner and easier to maintain by bringing professional detailing directly to their location.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-11",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Mobile Detailing for Bethlehem Families and Daily Drivers"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Between school drop-offs, commuting, road salt, pets, food spills, and daily use, vehicle interiors can get out of control quickly. Our mobile detailing services are designed to help Bethlehem drivers stay ahead of buildup and maintain a cleaner, more comfortable vehicle year-round. We offer interior detailing, exterior washes, full detailing packages, paint correction, and maintenance detailing plans for customers who want consistent upkeep without the inconvenience of a traditional shop visit.",
+    "html": "<p><strong>Between school drop-offs, commuting, road salt, pets, food spills, and daily use, vehicle interiors can get out of control quickly. Our mobile detailing services are designed to help Bethlehem drivers stay ahead of buildup and maintain a cleaner, more comfortable vehicle year-round.  We offer interior detailing, exterior washes, full detailing packages, paint correction, and maintenance detailing plans for customers who want consistent upkeep without the inconvenience of a traditional shop visit. </strong></p>"
+   },
+   "CONTENT_MEDIA_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Popular Services for Bethlehem Drivers"
+   },
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Many customers in Bethlehem book interior detailing when the inside of the vehicle starts feeling overdue, while others choose a full detail to clean up both the interior and exterior at once. Exterior washes, paint correction, and recurring upkeep are also available for drivers who want to stay ahead of buildup and keep the vehicle looking better over time.",
+    "html": "<p><strong>Many customers in Bethlehem book interior detailing when the inside of the vehicle starts feeling overdue, while others choose a full detail to clean up both the interior and exterior at once. Exterior washes, paint correction, and recurring upkeep are also available for drivers who want to stay ahead of buildup and keep the vehicle looking better over time.</strong></p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "See our Services",
+    "href": "/combined-packages-1"
+   }
+  },
+  "order": [
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_MEDIA_HEADLINE2_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "See our Services",
+    "href": "/combined-packages-1",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Mobile Service That Keeps the Process Simple"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Moon Auto Detailing serves Bethlehem as part of our local service area, with appointments completed right at the customer’s location. That means no drop-off, no waiting room, and no need to rearrange the day around a shop visit. You choose the service that fits your vehicle, request the appointment online, and we bring the detailing service to you.",
+    "html": "<p><strong>Moon Auto Detailing serves Bethlehem as part of our local service area, with appointments completed right at the customer’s location. That means no drop-off, no waiting room, and no need to rearrange the day around a shop visit. You choose the service that fits your vehicle, request the appointment online, and we bring the detailing service to you.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Can I book a mobile detailing appointment in Bethlehem?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing offers mobile detailing appointments in Bethlehem and nearby parts of the local service area.",
+    "html": "<p><strong>Yes. Moon Auto Detailing offers mobile detailing appointments in Bethlehem and nearby parts of the local service area.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What type of detailing do customers usually book in Bethlehem?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Interior detailing and full detailing packages are two of the most common services, but exterior washes, paint correction, and monthly detailing service are also available.",
+    "html": "<p><strong>Interior detailing and full detailing packages are two of the most common services, but exterior washes, paint correction, and monthly detailing service are also available.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do appointments happen at my home or do I have to go somewhere?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Appointments are completed at your location. Moon Auto Detailing is a mobile business, so we come to you.",
+    "html": "<p><strong>Appointments are completed at your location. Moon Auto Detailing is a mobile business, so we come to you.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Book Mobile Detailing in Bethlehem"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

@@ -1,0 +1,413 @@
+[
+ {
+  "type": "introduction-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SPLIT_LAYOUT_RENDERED": {
+    "tag": "div",
+    "ux": "SplitLayout",
+    "text": "Mothers Day Detail Gift | Moo Auto Detailing Mothers Day Detail Gift Book Mom a mobile detail for next week. We come to her driveway with water and power for an hands free experience. Use code MOM20 for 20% off Interior Details and Full Details.",
+    "html": "<div><div><div><picture><source media=\"(max-width: 450px)\" srcset=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:403,h:303, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:806,h:606 2x, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:1209,h:909 3x\"/><source media=\"(min-width: 451px) and (max-width: 767px)\" srcset=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:719,h:541, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:1438,h:1081 2x, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:2157,h:1622 3x\"/><source media=\"(min-width: 768px) and (max-width: 1023px)\" srcset=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:1023,h:769, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:2046,h:1538 2x\"/><source media=\"(min-width: 1024px) and (max-width: 1279px)\" srcset=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:984,h:740, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:1968,h:1480 2x\"/><source media=\"(min-width: 1280px) and (max-width: 1535px)\" srcset=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:1160,h:872, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:2320,h:1744 2x\"/><source media=\"(min-width: 1536px)\" srcset=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:1280,h:962, //img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25/rs=w:2560,h:1925 2x\"/><img alt=\"Interior of a Subaru car with beige leather seats and black dashboard.\" src=\"//img1.wsimg.com/isteam/ip/8643e6f0-d961-4e69-acd2-c33b4960ca93/IMG_3207.jpeg/:/cr=t:18.87%25,l:0%25,w:100%25,h:56.39%25\"/></picture></div></div><div><div><div><div><h6>Mothers Day Detail Gift | Moo Auto Detailing</h6><h1>Mothers Day Detail Gift </h1><div><div><p><strong>Book Mom a mobile detail for next week. We come to her driveway with water and power for an hands free experience. </strong>Use code MOM20 for 20% off Interior Details and Full Details.</p></div></div></div></div></div></div></div>"
+   },
+   "IMAGE_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "SECONDARY_TITLE_RENDERED": {
+    "tag": "h6",
+    "ux": "Details",
+    "text": "Mothers Day Detail Gift | Moo Auto Detailing"
+   },
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "HeadingMajor",
+    "text": "Mothers Day Detail Gift"
+   },
+   "DESCRIPTION_TEXT": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Book Mom a mobile detail for next week. We come to her driveway with water and power for an hands free experience. Use code MOM20 for 20% off Interior Details and Full Details.",
+    "html": "<p><strong>Book Mom a mobile detail for next week. We come to her driveway with water and power for an hands free experience. </strong>Use code MOM20 for 20% off Interior Details and Full Details.</p>"
+   }
+  },
+  "order": [
+   "SPLIT_LAYOUT_RENDERED",
+   "IMAGE_RENDERED",
+   "SECONDARY_TITLE_RENDERED",
+   "SECTION_TITLE_RENDERED",
+   "DESCRIPTION_TEXT"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_3207.jpeg",
+    "crop": [
+     18.87,
+     0.0,
+     100.0,
+     56.39
+    ],
+    "rs": null,
+    "alt": "Interior of a Subaru car with beige leather seats and black dashboard.",
+    "aid": "IMAGE_RENDERED",
+    "name": "img-3207-t1887"
+   }
+  ]
+ },
+ {
+  "type": "content-4",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_WELCOME_TITLE_RENDERED": {
+    "tag": "h4",
+    "ux": "FeaturedHeading",
+    "text": "Only a few spots are available for next week."
+   },
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "FeaturedText",
+    "text": "55+ 5-star Google reviews • Valatie-based mobile detailing",
+    "html": "<p>55+ 5-star Google reviews • Valatie-based mobile detailing</p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ButtonSecondary",
+    "text": "Book Mother’s Day Detail",
+    "href": "https://moonautodetailingbooking.com/"
+   }
+  },
+  "order": [
+   "CONTENT_WELCOME_TITLE_RENDERED",
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book Mother’s Day Detail",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "55+ 5-star Google Reviews"
+   },
+   "CONTENT_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Mobile Service at Your Location"
+   },
+   "CONTENT_HEADLINE3_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Fast Online Booking"
+   }
+  },
+  "order": [
+   "CONTENT_HEADLINE1_RENDERED",
+   "CONTENT_HEADLINE2_RENDERED",
+   "CONTENT_HEADLINE3_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "about-2",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "A clean car is a gift she’ll actually use"
+   },
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Mother’s Day is this Sunday. Instead of giving another gift that gets used once, book a professional mobile detail that makes her vehicle cleaner, fresher, and easier to enjoy every day. Moon Auto Detailing comes directly to her home or location, brings the water and power, and completes the detail on-site. No drop-off, no waiting room, and no extra errand for her."
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED0"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+    "crop": [
+     40.58,
+     0.0,
+     100.0,
+     28.13
+    ],
+    "rs": [
+     600,
+     300
+    ],
+    "alt": "Moon Auto Detailing trailer and blue canopy set up beside a silver Honda CR-V",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "52f57bc7-0c2-t4058"
+   }
+  ]
+ },
+ {
+  "type": "about-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Best Mother’s Day Detail Options"
+   },
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "ContentCardImageThumbnail",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Interior Detailing"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Best for daily drivers, family vehicles, crumbs, stains, dust, pet hair, salt, and everyday interior buildup. Recommended if the inside of the vehicle needs the most attention.",
+    "html": "<p>Best for daily drivers, family vehicles, crumbs, stains, dust, pet hair, salt, and everyday interior buildup.</p><p><strong>Recommended if the inside of the vehicle needs the most attention.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED1": {
+    "tag": "img",
+    "ux": "ContentCardImageThumbnail",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Full Detail Packages"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Best for a complete inside-and-out reset. This is the strongest gift option if you want the vehicle cleaned more thoroughly. Recommended for the most complete Mother’s Day gift.",
+    "html": "<p>Best for a complete inside-and-out reset. This is the strongest gift option if you want the vehicle cleaned more thoroughly.</p><p><strong>Recommended for the most complete Mother’s Day gift.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_IMAGE_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_1261.jpeg",
+    "crop": [
+     12.5,
+     0.0,
+     100.0,
+     75.0
+    ],
+    "rs": [
+     365,
+     365
+    ],
+    "alt": "Clean Nissan interior with leather seats and a Thanks for Coming In floor mat after an interior detail",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "img-1261-t1250"
+   },
+   {
+    "file": "blob-1a8e721.png",
+    "crop": [
+     26.52,
+     0.0,
+     100.0,
+     56.25
+    ],
+    "rs": [
+     365,
+     365
+    ],
+    "alt": "Black Ford Bronco parked under a white canopy next to the Moon Auto Detailing trailer",
+    "aid": "ABOUT_IMAGE_RENDERED1",
+    "name": "blob-1a8e721-t2652"
+   }
+  ]
+ },
+ {
+  "type": "about-6",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Book Interior Detail"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Use code MOM20 at booking for 20% off eligible details.",
+    "html": "<p>Use code MOM20 at booking for 20% off eligible details.</p>"
+   },
+   "ABOUT_CTA_BTN_RENDERED0": {
+    "tag": "a",
+    "ux": "ContentOverlayCardButton",
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Book Full Detail"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Use code MOM20 at booking for 20% off eligible details.",
+    "html": "<p>Use code MOM20 at booking for 20% off eligible details.</p>"
+   },
+   "ABOUT_CTA_BTN_RENDERED1": {
+    "tag": "a",
+    "ux": "ContentOverlayCardButton",
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/"
+   }
+  },
+  "order": [
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_CTA_BTN_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_CTA_BTN_RENDERED1"
+  ],
+  "buttons": [
+   {
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": "ABOUT_CTA_BTN_RENDERED0"
+   },
+   {
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": "ABOUT_CTA_BTN_RENDERED1"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-10",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "How It Works"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Simple Mobile Detailing",
+    "html": "<p><strong>Simple Mobile Detailing</strong></p>"
+   },
+   "CONTENT_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "1. Choose a detail package"
+   },
+   "CONTENT_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Pick an interior detail or full detail for the vehicle.",
+    "html": "<p>Pick an interior detail or full detail for the vehicle.</p>"
+   },
+   "CONTENT_HEADLINE3_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "2. Reserve a spot for next week"
+   },
+   "CONTENT_DESCRIPTION3_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Submit the booking request through the Mother’s Day booking page.",
+    "html": "<p>Submit the booking request through the Mother’s Day booking page.</p>"
+   },
+   "CONTENT_HEADLINE4_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "3. We come to her driveway"
+   },
+   "CONTENT_DESCRIPTION4_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing brings the water, power, tools, and products needed to complete the service on-site.",
+    "html": "<p>Moon Auto Detailing brings the water, power, tools, and products needed to complete the service on-site.</p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED",
+   "CONTENT_HEADLINE2_RENDERED",
+   "CONTENT_DESCRIPTION2_RENDERED",
+   "CONTENT_HEADLINE3_RENDERED",
+   "CONTENT_DESCRIPTION3_RENDERED",
+   "CONTENT_HEADLINE4_RENDERED",
+   "CONTENT_DESCRIPTION4_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "introduction-4",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h4",
+    "ux": "FeaturedHeading",
+    "text": "Book before next week fills up"
+   },
+   "DESCRIPTION_TEXT": {
+    "tag": "div",
+    "ux": "FeaturedText",
+    "text": "Appointments for next week are limited. Book now to reserve a Mother’s Day detail spot. Use code MOM20 for 20% off Interior Details and Full Details.",
+    "html": "<p>Appointments for next week are limited. Book now to reserve a Mother’s Day detail spot. Use code MOM20 for 20% off Interior Details and Full Details.</p>"
+   },
+   "CTA_BUTTON_RENDERED": {
+    "tag": "a",
+    "ux": "ButtonSecondary",
+    "text": "[Book Mother’s Day Detail]",
+    "href": "https://moonautodetailingbooking.com/"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED",
+   "DESCRIPTION_TEXT",
+   "CTA_BUTTON_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "[Book Mother’s Day Detail]",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": "CTA_BUTTON_RENDERED"
+   }
+  ],
+  "images": []
+ }
+]

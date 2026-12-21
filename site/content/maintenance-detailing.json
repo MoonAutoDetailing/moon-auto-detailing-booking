@@ -1,0 +1,602 @@
+[
+ {
+  "type": "content-6",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Vehicle Maintenance Plans"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing offers recurring vehicle maintenance plans for drivers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, and Columbia County who want their vehicle kept cleaner, better maintained, and easier to stay on top of over time. Instead of waiting until your vehicle needs a major reset, a maintenance plan helps you stay ahead of buildup with recurring interior, exterior, or combined service.",
+    "html": "<p><strong>Moon Auto Detailing offers recurring vehicle maintenance plans for drivers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, and Columbia County who want their vehicle kept cleaner, better maintained, and easier to stay on top of over time. Instead of waiting until your vehicle needs a major reset, a maintenance plan helps you stay ahead of buildup with recurring interior, exterior, or combined service.</strong></p>"
+   },
+   "CONTENT_IMAGE1_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_IMAGE1_RENDERED"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "blob-1a8e721.png",
+    "crop": [
+     25.92,
+     0.0,
+     100.0,
+     56.25
+    ],
+    "rs": [
+     400,
+     400
+    ],
+    "alt": "Black Bronco parked under a white canopy near a Moon Auto Detailing trailer.",
+    "aid": "CONTENT_IMAGE1_RENDERED",
+    "name": "blob-1a8e721-t2592"
+   }
+  ]
+ },
+ {
+  "type": "content-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_IMAGE1_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "CONTENT_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "How Vehicle Maintenance Plans Work"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Our maintenance plans are built for customers who want regular mobile detailing on a recurring schedule. You can choose the maintenance plan that fits your needs, select the frequency that works best for your vehicle and driving habits, and book recurring service with a structured system designed for long-term upkeep instead of one-time cleanup.",
+    "html": "<p><strong>Our maintenance plans are built for customers who want regular mobile detailing on a recurring schedule. You can choose the maintenance plan that fits your needs, select the frequency that works best for your vehicle and driving habits, and book recurring service with a structured system designed for long-term upkeep instead of one-time cleanup.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_IMAGE1_RENDERED",
+   "CONTENT_HEADLINE1_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_0012-708f7ef.jpeg",
+    "crop": [
+     21.8,
+     0.0,
+     100.0,
+     56.39
+    ],
+    "rs": [
+     400,
+     301
+    ],
+    "alt": "Clean black Porsche wheel with a red brake caliper after a maintenance detail",
+    "aid": "CONTENT_IMAGE1_RENDERED",
+    "name": "img-0012-708-t2180"
+   }
+  ]
+ },
+ {
+  "type": "about-5",
+  "bg": null,
+  "fields": {
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "1. Choose Your Plan"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Pick the type of recurring maintenance that fits your vehicle: interior, exterior, or combined.",
+    "html": "<p><strong>Pick the type of recurring maintenance that fits your vehicle: interior, exterior, or combined.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "2. Choose Your Frequency"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Select biweekly, monthly, or quarterly service based on how often you want your vehicle maintained.",
+    "html": "<p><strong>Select biweekly, monthly, or quarterly service based on how often you want your vehicle maintained.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED2": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "3. Complete Your First Service"
+   },
+   "ABOUT_DESCRIPTION_RENDERED2": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Your plan becomes active after the first maintenance service is completed.",
+    "html": "<p><strong>Your plan becomes active after the first maintenance service is completed.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED3": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "4. Maintain Your Vehicle Over Time"
+   },
+   "ABOUT_DESCRIPTION_RENDERED3": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Book each cycle within your active service window and keep your vehicle in better condition with ongoing maintenance.",
+    "html": "<p><strong>Book each cycle within your active service window and keep your vehicle in better condition with ongoing maintenance.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED2",
+   "ABOUT_DESCRIPTION_RENDERED2",
+   "ABOUT_HEADLINE_RENDERED3",
+   "ABOUT_DESCRIPTION_RENDERED3"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Maintenance Plan Options"
+   },
+   "CONTENT_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Combined Maintenance"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Combined Maintenance is designed for customers who want both the interior and exterior of the vehicle maintained on a recurring basis. This is the best fit for customers who want the most complete ongoing upkeep and want to avoid letting either side of the vehicle fall behind. Starting at $170 per visit Biweekly: $170 Monthly: $200 Quarterly: $240",
+    "html": "<p><strong>Combined Maintenance is designed for customers who want both the interior and exterior of the vehicle maintained on a recurring basis. This is the best fit for customers who want the most complete ongoing upkeep and want to avoid letting either side of the vehicle fall behind.</strong></p><p><strong>Starting at $170 per visit</strong></p><p><br/></p><p><br/>Biweekly: <strong>$170</strong><br/>Monthly: <strong>$200</strong><br/>Quarterly: <strong>$240</strong></p>"
+   },
+   "CONTENT_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Interior Maintenance"
+   },
+   "CONTENT_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Interior Maintenance is designed for customers who want to keep the inside of the vehicle cleaner and easier to maintain over time. This is a strong fit for daily drivers, family vehicles, and customers who care most about interior cleanliness, comfort, and upkeep. Starting at $130 per visit Biweekly: $130 Monthly: $150 Quarterly: $180",
+    "html": "<p><strong>Interior Maintenance is designed for customers who want to keep the inside of the vehicle cleaner and easier to maintain over time. This is a strong fit for daily drivers, family vehicles, and customers who care most about interior cleanliness, comfort, and upkeep.</strong></p><p><strong>Starting at $130 per visit</strong></p><p><br/></p><p><br/>Biweekly: <strong>$130</strong><br/>Monthly: <strong>$150</strong><br/>Quarterly: <strong>$180</strong></p>"
+   },
+   "CONTENT_HEADLINE3_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Exterior Maintenance"
+   },
+   "CONTENT_DESCRIPTION3_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Exterior Maintenance is designed for customers who want regular exterior upkeep to help control road film, dirt, seasonal buildup, and overall appearance. This is a strong fit for customers who want their vehicle to stay cleaner on the outside with recurring service. Starting at $70 per visit Biweekly: $70 Monthly: $90 Quarterly: $110",
+    "html": "<p><strong>Exterior Maintenance is designed for customers who want regular exterior upkeep to help control road film, dirt, seasonal buildup, and overall appearance. This is a strong fit for customers who want their vehicle to stay cleaner on the outside with recurring service.</strong></p><p><strong>Starting at $70 per visit</strong></p><p><br/>Biweekly: <strong>$70</strong><br/>Monthly: <strong>$90</strong><br/>Quarterly: <strong>$110</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_HEADLINE1_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED",
+   "CONTENT_HEADLINE2_RENDERED",
+   "CONTENT_DESCRIPTION2_RENDERED",
+   "CONTENT_HEADLINE3_RENDERED",
+   "CONTENT_DESCRIPTION3_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-6",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Choose the Frequency That Fits Your Vehicle"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Each maintenance plan can be booked on a biweekly, monthly, or quarterly schedule. The right frequency depends on how often you drive, how quickly your vehicle gets dirty, and how consistently you want it maintained.",
+    "html": "<p><strong>Each maintenance plan can be booked on a biweekly, monthly, or quarterly schedule. The right frequency depends on how often you drive, how quickly your vehicle gets dirty, and how consistently you want it maintained.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Biweekly"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Best for customers who want the most frequent upkeep and the least buildup between visits.",
+    "html": "<p><strong>Best for customers who want the most frequent upkeep and the least buildup between visits.</strong></p>"
+   },
+   "CONTENT_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Monthly"
+   },
+   "CONTENT_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Best for customers who want consistent recurring maintenance on a manageable schedule.",
+    "html": "<p><strong>Best for customers who want consistent recurring maintenance on a manageable schedule.</strong></p>"
+   },
+   "CONTENT_HEADLINE3_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Quarterly"
+   },
+   "CONTENT_DESCRIPTION3_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Best for customers who want periodic upkeep throughout the year without committing to more frequent service.",
+    "html": "<p><strong>Best for customers who want periodic upkeep throughout the year without committing to more frequent service.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_HEADLINE1_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED",
+   "CONTENT_HEADLINE2_RENDERED",
+   "CONTENT_DESCRIPTION2_RENDERED",
+   "CONTENT_HEADLINE3_RENDERED",
+   "CONTENT_DESCRIPTION3_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "about-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Why Customers Choose Maintenance Plans"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Customers choose vehicle maintenance plans because it is easier to keep a vehicle in good condition than to restore it after months of neglect. Recurring maintenance helps control buildup, reduces the need for larger reset details, and keeps the vehicle cleaner and easier to manage over time. It also gives customers a more structured and predictable way to stay on top of vehicle care.",
+    "html": "<p><strong>Customers choose vehicle maintenance plans because it is easier to keep a vehicle in good condition than to restore it after months of neglect. Recurring maintenance helps control buildup, reduces the need for larger reset details, and keeps the vehicle cleaner and easier to manage over time. It also gives customers a more structured and predictable way to stay on top of vehicle care.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_DESCRIPTION_RENDERED0"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-6",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Important Program Rules"
+   },
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Maintenance plans follow a structured recurring system, so it is important to understand the key rul"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "A minimum of 3 completed service cycles is required The plan activates only after the first service is completed Each cycle has a limited booking window Each cycle allows one pushback only A pushback extends the booking window by 5 business days A pushback adds a 15% upcharge The pushback fee is waived only if no valid booking slots were available during the original window If a cycle expires without a booking, that cycle is marked missed After a missed cycle, the next maintenance booking is charged at full price Travel fees still apply and are not waived by the maintenance plan Pricing may vary slightly by vehicle size No upfront payment is required",
+    "html": "<ul><li><strong>A minimum of 3 completed service cycles is required</strong> </li><li><strong>The plan activates only after the first service is completed</strong> </li><li><strong>Each cycle has a limited booking window</strong> </li><li><strong>Each cycle allows one pushback only</strong> </li><li><strong>A pushback extends the booking window by 5 business days</strong> </li><li><strong>A pushback adds a 15% upcharge</strong> </li><li><strong>The pushback fee is waived only if no valid booking slots were available during the original window</strong> </li><li><strong>If a cycle expires without a booking, that cycle is marked missed</strong> </li><li><strong>After a missed cycle, the next maintenance booking is charged at full price</strong> </li><li><strong>Travel fees still apply and are not waived by the maintenance plan</strong> </li><li><strong>Pricing may vary slightly by vehicle size</strong> </li><li><strong>No upfront payment is required</strong></li></ul>"
+   },
+   "CONTENT_IMAGE1_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_IMAGE1_RENDERED"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_3810.jpeg",
+    "crop": [
+     14.74,
+     41.99,
+     52.63,
+     52.63
+    ],
+    "rs": [
+     400,
+     533
+    ],
+    "alt": "BMW interior with orange leather seats and a protected steering wheel after an interior detail",
+    "aid": "CONTENT_IMAGE1_RENDERED",
+    "name": "img-3810-t1474"
+   }
+  ]
+ },
+ {
+  "type": "about-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Who Maintenance Plans Are Best For"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Vehicle maintenance plans are best for customers who want recurring mobile detailing instead of one-time cleanup only. They are especially useful for daily drivers, family vehicles, work vehicles, and customers who want their vehicle kept in better condition throughout the year instead of letting dirt, debris, and buildup pile up.",
+    "html": "<p><strong>Vehicle maintenance plans are best for customers who want recurring mobile detailing instead of one-time cleanup only. They are especially useful for daily drivers, family vehicles, work vehicles, and customers who want their vehicle kept in better condition throughout the year instead of letting dirt, debris, and buildup pile up.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED1": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Serving Valatie and Nearby Areas"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing provides recurring vehicle maintenance plans for customers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, Columbia County. If you want recurring mobile detailing at your home or location, our maintenance plans are designed to make that process more consistent and easier to manage over time.",
+    "html": "<p><strong>Moon Auto Detailing provides recurring vehicle maintenance plans for customers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, Columbia County. If you want recurring mobile detailing at your home or location, our maintenance plans are designed to make that process more consistent and easier to manage over time.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_IMAGE_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "IMG_3845.jpeg",
+    "crop": [
+     28.37,
+     0.0,
+     100.0,
+     56.39
+    ],
+    "rs": [
+     600,
+     451
+    ],
+    "alt": "Dark gray Ford Mustang Mach-E parked on grass after a detail",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "img-3845-t2837"
+   },
+   {
+    "file": "IMG_3885.jpeg",
+    "crop": [
+     40.38,
+     0.0,
+     100.0,
+     37.5
+    ],
+    "rs": [
+     600,
+     300
+    ],
+    "alt": "Moon Auto Detailing trailer and canopy set up beside a pickup truck in a parking lot",
+    "aid": "ABOUT_IMAGE_RENDERED1",
+    "name": "img-3885-t4038"
+   }
+  ]
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What types of maintenance plans do you offer?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Moon Auto Detailing offers Combined Maintenance, Interior Maintenance, and Exterior Maintenance plans.",
+    "html": "<p><strong>Moon Auto Detailing offers Combined Maintenance, Interior Maintenance, and Exterior Maintenance plans.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "How often can I book maintenance service?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Maintenance plans are available on biweekly, monthly, and quarterly schedules.",
+    "html": "<p><strong>Maintenance plans are available on biweekly, monthly, and quarterly schedules.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Does the plan start immediately when I sign up?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "No. The maintenance plan becomes active only after the first service is completed.",
+    "html": "<p><strong>No. The maintenance plan becomes active only after the first service is completed.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_3": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Is there a minimum commitment?"
+   },
+   "FAQ_ANSWER_RENDERED_3": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. A minimum of 3 completed service cycles is required.",
+    "html": "<p><strong>Yes. A minimum of 3 completed service cycles is required.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_4": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What happens if I miss a cycle?"
+   },
+   "FAQ_ANSWER_RENDERED_4": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "If a cycle expires without a booking, it is marked missed, and the next maintenance booking is charged at full price.",
+    "html": "<p><strong>If a cycle expires without a booking, it is marked missed, and the next maintenance booking is charged at full price.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_5": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Can I reschedule a maintenance cycle?"
+   },
+   "FAQ_ANSWER_RENDERED_5": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Each cycle allows one pushback only. A pushback extends the window by 5 business days and adds a 15% up-charge unless the fee is waived because no valid booking slots were available in the original window.",
+    "html": "<p><strong>Each cycle allows one pushback only. A pushback extends the window by 5 business days and adds a 15% up-charge unless the fee is waived because no valid booking slots were available in the original window.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_6": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do travel fees still apply with a maintenance plan?"
+   },
+   "FAQ_ANSWER_RENDERED_6": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Travel fees still apply when applicable and are not waived by the maintenance plan.",
+    "html": "<p><strong>Yes. Travel fees still apply when applicable and are not waived by the maintenance plan.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_7": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Does pricing depend on vehicle size?"
+   },
+   "FAQ_ANSWER_RENDERED_7": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Pricing may vary slightly by vehicle size.",
+    "html": "<p><strong>Yes. Pricing may vary slightly by vehicle size.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2",
+   "FAQ_QUESTION_RENDERED_3",
+   "FAQ_ANSWER_RENDERED_3",
+   "FAQ_QUESTION_RENDERED_4",
+   "FAQ_ANSWER_RENDERED_4",
+   "FAQ_QUESTION_RENDERED_5",
+   "FAQ_ANSWER_RENDERED_5",
+   "FAQ_QUESTION_RENDERED_6",
+   "FAQ_ANSWER_RENDERED_6",
+   "FAQ_QUESTION_RENDERED_7",
+   "FAQ_ANSWER_RENDERED_7"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "introduction-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Choose a Vehicle Maintenance Plan That Fits Your Needs"
+   },
+   "DESCRIPTION_TEXT": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Whether you want interior upkeep, exterior upkeep, or full recurring maintenance, Moon Auto Detailing offers structured maintenance plans designed to keep your vehicle cleaner over time.",
+    "html": "<p><strong>Whether you want interior upkeep, exterior upkeep, or full recurring maintenance, Moon Auto Detailing offers structured maintenance plans designed to keep your vehicle cleaner over time.</strong></p>"
+   },
+   "CTA_BUTTON_RENDERED": {
+    "tag": "a",
+    "ux": "ButtonSecondary",
+    "text": "Book Maintenance Service",
+    "href": "https://moonautodetailingbooking.com/maintenance.html"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED",
+   "DESCRIPTION_TEXT",
+   "CTA_BUTTON_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book Maintenance Service",
+    "href": "https://moonautodetailingbooking.com/maintenance.html",
+    "aid": "CTA_BUTTON_RENDERED"
+   }
+  ],
+  "images": []
+ }
+]

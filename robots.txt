@@ -1,0 +1,23 @@
+# Moon Auto Detailing: search engines and AI assistants are welcome to read the whole public site.
+# Staff, admin and CRM pages carry noindex; /api/ is the booking system's server and has nothing to read.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Googlebot
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://moonautodetailing.com/sitemap.xml

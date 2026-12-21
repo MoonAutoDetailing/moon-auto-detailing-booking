@@ -1,0 +1,260 @@
+[
+ {
+  "type": "introduction-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECONDARY_TITLE_RENDERED": {
+    "tag": "h6",
+    "ux": "Details",
+    "text": "Vehicle Size Guide for Mobile Detailing |Moon Auto Detailing"
+   },
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "HeadingMajor",
+    "text": "Vehicle Size Guide"
+   },
+   "DESCRIPTION_TEXT": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Not sure which vehicle size to select when booking? Use this guide to choose the category that best matches your vehicle. Selecting the correct size helps us price the appointment properly and makes the booking process smoother from the start.",
+    "html": "<p><strong>Not sure which vehicle size to select when booking? Use this guide to choose the category that best matches your vehicle. Selecting the correct size helps us price the appointment properly and makes the booking process smoother from the start.</strong></p>"
+   }
+  },
+  "order": [
+   "SECONDARY_TITLE_RENDERED",
+   "SECTION_TITLE_RENDERED",
+   "DESCRIPTION_TEXT"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-4",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_WELCOME_TITLE_RENDERED": {
+    "tag": "h4",
+    "ux": "FeaturedHeading",
+    "text": "Why Vehicle Size Matters"
+   },
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "FeaturedText",
+    "text": "Vehicle size affects the time, labor, and materials required for detailing. Choosing the correct size helps ensure accurate pricing and helps us prepare properly for your appointment.",
+    "html": "<p><strong>Vehicle size affects the time, labor, and materials required for detailing. Choosing the correct size helps ensure accurate pricing and helps us prepare properly for your appointment.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_WELCOME_TITLE_RENDERED",
+   "CONTENT_WELCOME_DESCRIPTION_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Vehicle Size Categories"
+   },
+   "CONTENT_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Small Vehicle"
+   },
+   "CONTENT_IMAGE1_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Choose this category for compact cars, smaller sedans, coupes, and smaller hatchbacks. These vehicles usually have a smaller interior and exterior footprint and require less time than larger SUVs or trucks. Examples: Honda Civic Toyota Corolla Mazda3 Hyundai Elantra Volkswagen Jetta",
+    "html": "<p><strong>Choose this category for compact cars, smaller sedans, coupes, and smaller hatchbacks. These vehicles usually have a smaller interior and exterior footprint and require less time than larger SUVs or trucks.</strong></p><p><br/></p><p><strong>Examples:</strong><br/>Honda Civic<br/>Toyota Corolla<br/>Mazda3<br/>Hyundai Elantra<br/>Volkswagen Jetta</p>"
+   },
+   "CONTENT_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Medium Vehicles"
+   },
+   "CONTENT_IMAGE2_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "CONTENT_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Choose this category for midsize sedans, small SUVs, and crossovers. This is often the most common category for daily drivers that are larger than a compact car but smaller than a full-size truck or SUV. Examples: Honda CR-V Toyota RAV4 Nissan Rogue Subaru Outback Chevy Traverse",
+    "html": "<p><strong>Choose this category for midsize sedans, small SUVs, and crossovers. This is often the most common category for daily drivers that are larger than a compact car but smaller than a full-size truck or SUV.</strong></p><p><br/></p><p><strong>Examples:</strong><br/>Honda CR-V<br/>Toyota RAV4<br/>Nissan Rogue<br/>Subaru Outback</p><p>Chevy Traverse</p>"
+   },
+   "CONTENT_HEADLINE3_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Large Vehicle"
+   },
+   "CONTENT_IMAGE3_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "CONTENT_DESCRIPTION3_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Choose this category for full-size SUVs, trucks, vans, and vehicles with third-row seating. These vehicles require more time, more interior coverage, and more overall surface-area cleaning. Examples: Chevy Tahoe Ford Expedition GMC Sierra Ram 1500 Honda Odyssey Toyota Sequoia",
+    "html": "<p><strong>Choose this category for full-size SUVs, trucks, vans, and vehicles with third-row seating. These vehicles require more time, more interior coverage, and more overall surface-area cleaning.</strong></p><p><br/></p><p><strong>Examples:</strong><br/>Chevy Tahoe<br/>Ford Expedition<br/>GMC Sierra<br/>Ram 1500<br/>Honda Odyssey<br/>Toyota Sequoia</p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_HEADLINE1_RENDERED",
+   "CONTENT_IMAGE1_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED",
+   "CONTENT_HEADLINE2_RENDERED",
+   "CONTENT_IMAGE2_RENDERED",
+   "CONTENT_DESCRIPTION2_RENDERED",
+   "CONTENT_HEADLINE3_RENDERED",
+   "CONTENT_IMAGE3_RENDERED",
+   "CONTENT_DESCRIPTION3_RENDERED"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "blob-2fde292.png",
+    "crop": [
+     1.81,
+     2.05,
+     94.34,
+     47.17
+    ],
+    "rs": [
+     388,
+     194
+    ],
+    "alt": "Small vehicle size: most 2 door coupes, convertibles, and 4 door sedans",
+    "aid": "CONTENT_IMAGE1_RENDERED",
+    "name": "blob-2fde292-t181"
+   },
+   {
+    "file": "blob-57a1b10.png",
+    "crop": [
+     25.43,
+     0.0,
+     100.0,
+     50.0
+    ],
+    "rs": [
+     388,
+     194
+    ],
+    "alt": "Medium vehicle size: most crossovers, small trucks, and small SUVs",
+    "aid": "CONTENT_IMAGE2_RENDERED",
+    "name": "blob-57a1b10-t2543"
+   },
+   {
+    "file": "blob-ce16612.png",
+    "crop": [
+     50.0,
+     0.0,
+     100.0,
+     50.0
+    ],
+    "rs": [
+     388,
+     194
+    ],
+    "alt": "Large vehicle size: most vehicles with 3 rows of seating, large trucks, SUVs, and mini vans",
+    "aid": "CONTENT_IMAGE3_RENDERED",
+    "name": "blob-ce16612-t5000"
+   }
+  ]
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What if I choose the wrong vehicle size?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "If the wrong size is selected, we may need to adjust pricing or appointment details before confirming the booking.",
+    "html": "<p><strong>If the wrong size is selected, we may need to adjust pricing or appointment details before confirming the booking.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Can I contact you before booking?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. If you are unsure which category fits your vehicle, reach out before submitting your request.",
+    "html": "<p><strong>Yes. If you are unsure which category fits your vehicle, reach out before submitting your request.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do trucks and third-row SUVs count as large vehicles?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "In most cases, yes. Larger trucks, vans, and SUVs usually fall into the oversized vehicle category.",
+    "html": "<p><strong>In most cases, yes. Larger trucks, vans, and SUVs usually fall into the oversized vehicle category.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Ready to Book Your Detail?"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

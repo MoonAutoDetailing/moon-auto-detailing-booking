@@ -1,0 +1,432 @@
+[
+ {
+  "type": "content-6",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Full Detailing Packages | Moon Auto Detailing"
+   },
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Combined Packages"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing offers combined detailing packages for drivers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, Columbia County, and nearby areas who want both interior and exterior service in one appointment. Combined packages are designed for customers who want a more complete reset and a cleaner vehicle overall without booking separate services.",
+    "html": "<p><strong>Moon Auto Detailing offers combined detailing packages for drivers in Valatie, Kinderhook, Chatham, Bethlehem, Delmar, Selkirk, Columbia County, and nearby areas who want both interior and exterior service in one appointment. Combined packages are designed for customers who want a more complete reset and a cleaner vehicle overall without booking separate services.</strong></p>"
+   },
+   "CONTENT_IMAGE1_RENDERED": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_IMAGE1_RENDERED"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "8AD91A2C-25FC-4D9A-8E19-8879F4C3CD35.jpg",
+    "crop": [
+     30.57,
+     0.0,
+     100.0,
+     42.29
+    ],
+    "rs": [
+     400,
+     301
+    ],
+    "alt": "Black Ford Bronco parked under a white canopy with a Moon Auto Detailing trailer nearby.",
+    "aid": "CONTENT_IMAGE1_RENDERED",
+    "name": "8ad91a2c-25f-t3057"
+   }
+  ]
+ },
+ {
+  "type": "about-6",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "What Combined Packages Include"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Combined packages are built for customers who want the inside and outside of the vehicle handled together. These services combine interior and exterior work into one package so the vehicle can be cleaned more thoroughly and restored to a better overall condition in one visit.",
+    "html": "<p><strong>Combined packages are built for customers who want the inside and outside of the vehicle handled together. These services combine interior and exterior work into one package so the vehicle can be cleaned more thoroughly and restored to a better overall condition in one visit.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Who Combined Packages Are For"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Combined packages are a strong fit for customers whose vehicle needs more than a quick cleanup. They are ideal for vehicles with both interior buildup and exterior grime, for customers preparing for a seasonal reset, and for anyone who wants a more complete detailing service instead of booking interior and exterior work separately.",
+    "html": "<p><strong>Combined packages are a strong fit for customers whose vehicle needs more than a quick cleanup. They are ideal for vehicles with both interior buildup and exterior grime, for customers preparing for a seasonal reset, and for anyone who wants a more complete detailing service instead of booking interior and exterior work separately.</strong></p>"
+   },
+   "ABOUT_HEADLINE_RENDERED2": {
+    "tag": "h3",
+    "ux": "ContentOverlayCardHeading",
+    "text": "Why Customers Choose Combined Packages"
+   },
+   "ABOUT_DESCRIPTION_RENDERED2": {
+    "tag": "div",
+    "ux": "ContentOverlayCardText",
+    "text": "Customers choose combined packages because they want the convenience of a full inside-and-out service and the value of handling the vehicle more completely in one appointment. It is a practical option for customers who want a bigger improvement in the overall condition of the vehicle.",
+    "html": "<p><strong>Customers choose combined packages because they want the convenience of a full inside-and-out service and the value of handling the vehicle more completely in one appointment. It is a practical option for customers who want a bigger improvement in the overall condition of the vehicle.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED2",
+   "ABOUT_DESCRIPTION_RENDERED2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "menu-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "MENU_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Combined Packages"
+   },
+   "MENU_CATEGORY_LEVEL1DETA": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Level 1 Detail Package Our \"Level 1 Detail Package\" includes the \"Level 1 Interior Detail\" along with the \"Level 1 Exterior Wash\". This package is ideal if you are looking for an in-depth, complete vehicle detail. Compact $280 Midsized $320 Oversized $360 *SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<div><div><div><div><h3>Level 1 Detail Package</h3></div><div><p>Our \"Level 1 Detail Package\" includes the \"Level 1 Interior Detail\" along with the \"Level 1 Exterior Wash\". This package is ideal if you are looking for an in-depth, complete vehicle detail. </p></div></div><div><div><div><div><div><h4>Compact</h4><div>$280</div></div></div></div></div><div><div><div><div><h4>Midsized</h4><div>$320</div></div></div></div></div><div><div><div><div><h4>Oversized</h4><div>$360</div></div><div><div><div><p>*SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*</p></div></div></div></div></div></div></div></div></div><hr/>"
+   },
+   "MENU_SECTION_TITLE_0": {
+    "tag": "h3",
+    "ux": "HeadingMiddle",
+    "text": "Level 1 Detail Package"
+   },
+   "MENU_SECTION_DESCRIPTION_0": {
+    "tag": "p",
+    "ux": "Details",
+    "text": "Our \"Level 1 Detail Package\" includes the \"Level 1 Interior Detail\" along with the \"Level 1 Exterior Wash\". This package is ideal if you are looking for an in-depth, complete vehicle detail."
+   },
+   "MENU_ITEM_CONTAINER_0": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Compact $280 Midsized $320 Oversized $360 *SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<div><div><div><div><h4>Compact</h4><div>$280</div></div></div></div></div><div><div><div><div><h4>Midsized</h4><div>$320</div></div></div></div></div><div><div><div><div><h4>Oversized</h4><div>$360</div></div><div><div><div><p>*SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*</p></div></div></div></div></div></div>"
+   },
+   "MENU_ITEM_COMPACT": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Compact $280"
+   },
+   "MENU_SECTION0_ITEM0_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Compact"
+   },
+   "MENU_SECTION0_ITEM0_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$280"
+   },
+   "MENU_ITEM_MIDSIZED": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Midsized $320"
+   },
+   "MENU_SECTION0_ITEM1_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Midsized"
+   },
+   "MENU_SECTION0_ITEM1_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$320"
+   },
+   "MENU_ITEM_OVERSIZED": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Oversized $360 *SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<div><div><h4>Oversized</h4><div>$360</div></div><div><div><div><p>*SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*</p></div></div></div></div>"
+   },
+   "MENU_SECTION0_ITEM2_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Oversized"
+   },
+   "MENU_SECTION0_ITEM2_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$360"
+   },
+   "MENU_SECTION0_ITEM2_DESC": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "*SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<p>*SAVE $40 ON ANY VEHICLE WITH THIS PACKAGE*</p>"
+   },
+   "MENU_CATEGORY_LEVEL2DETA": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Level 2 Detail Package Our \"Level 2 Detail Package\" includes the \"Level 2 Interior Detail\", along with the \"Level 2 Exterior Wash\". This package is excellent if you are looking for a complete overhaul of your vehicle. Compact $450 Midsized $520 Oversized $590 *SAVE $70 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<div><div><div><div><h3>Level 2 Detail Package</h3></div><div><p>Our \"Level 2 Detail Package\" includes the \"Level 2 Interior Detail\", along with the \"Level 2 Exterior Wash\". This package is excellent if you are looking for a complete overhaul of your vehicle. </p></div></div><div><div><div><div><div><h4>Compact </h4><div>$450</div></div></div></div></div><div><div><div><div><h4>Midsized</h4><div>$520</div></div></div></div></div><div><div><div><div><h4>Oversized</h4><div>$590</div></div><div><div><div><p>*SAVE $70 ON ANY VEHICLE WITH THIS PACKAGE*</p></div></div></div></div></div></div></div></div></div>"
+   },
+   "MENU_SECTION_TITLE_1": {
+    "tag": "h3",
+    "ux": "HeadingMiddle",
+    "text": "Level 2 Detail Package"
+   },
+   "MENU_SECTION_DESCRIPTION_1": {
+    "tag": "p",
+    "ux": "Details",
+    "text": "Our \"Level 2 Detail Package\" includes the \"Level 2 Interior Detail\", along with the \"Level 2 Exterior Wash\". This package is excellent if you are looking for a complete overhaul of your vehicle."
+   },
+   "MENU_ITEM_CONTAINER_1": {
+    "tag": "div",
+    "ux": "Block",
+    "text": "Compact $450 Midsized $520 Oversized $590 *SAVE $70 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<div><div><div><div><h4>Compact </h4><div>$450</div></div></div></div></div><div><div><div><div><h4>Midsized</h4><div>$520</div></div></div></div></div><div><div><div><div><h4>Oversized</h4><div>$590</div></div><div><div><div><p>*SAVE $70 ON ANY VEHICLE WITH THIS PACKAGE*</p></div></div></div></div></div></div>"
+   },
+   "MENU_SECTION1_ITEM0_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Compact"
+   },
+   "MENU_SECTION1_ITEM0_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$450"
+   },
+   "MENU_SECTION1_ITEM1_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Midsized"
+   },
+   "MENU_SECTION1_ITEM1_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$520"
+   },
+   "MENU_SECTION1_ITEM2_TITLE": {
+    "tag": "h4",
+    "ux": "HeadingMinor",
+    "text": "Oversized"
+   },
+   "MENU_SECTION1_ITEM2_PRICE": {
+    "tag": "div",
+    "ux": "PriceMajor",
+    "text": "$590"
+   },
+   "MENU_SECTION1_ITEM2_DESC": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "*SAVE $70 ON ANY VEHICLE WITH THIS PACKAGE*",
+    "html": "<p>*SAVE $70 ON ANY VEHICLE WITH THIS PACKAGE*</p>"
+   }
+  },
+  "order": [
+   "MENU_SECTION_TITLE_RENDERED",
+   "MENU_CATEGORY_LEVEL1DETA",
+   "MENU_SECTION_TITLE_0",
+   "MENU_SECTION_DESCRIPTION_0",
+   "MENU_ITEM_CONTAINER_0",
+   "MENU_ITEM_COMPACT",
+   "MENU_SECTION0_ITEM0_TITLE",
+   "MENU_SECTION0_ITEM0_PRICE",
+   "MENU_ITEM_MIDSIZED",
+   "MENU_SECTION0_ITEM1_TITLE",
+   "MENU_SECTION0_ITEM1_PRICE",
+   "MENU_ITEM_OVERSIZED",
+   "MENU_SECTION0_ITEM2_TITLE",
+   "MENU_SECTION0_ITEM2_PRICE",
+   "MENU_SECTION0_ITEM2_DESC",
+   "MENU_CATEGORY_LEVEL2DETA",
+   "MENU_SECTION_TITLE_1",
+   "MENU_SECTION_DESCRIPTION_1",
+   "MENU_ITEM_CONTAINER_1",
+   "MENU_SECTION1_ITEM0_TITLE",
+   "MENU_SECTION1_ITEM0_PRICE",
+   "MENU_SECTION1_ITEM1_TITLE",
+   "MENU_SECTION1_ITEM1_PRICE",
+   "MENU_SECTION1_ITEM2_TITLE",
+   "MENU_SECTION1_ITEM2_PRICE",
+   "MENU_SECTION1_ITEM2_DESC"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "about-9",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Important to Know Before Booking"
+   },
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Combined packages are best for customers who want a more complete detail in one visit. Results depend on the starting condition of the vehicle, and heavier neglect may require choosing the service level that matches the real condition of both the interior and exterior. If you are unsure which package fits your vehicle best, contact Moon Auto Detailing before booking.",
+    "html": "<p><strong>Combined packages are best for customers who want a more complete detail in one visit. Results depend on the starting condition of the vehicle, and heavier neglect may require choosing the service level that matches the real condition of both the interior and exterior. If you are unsure which package fits your vehicle best, contact Moon Auto Detailing before booking.</strong></p>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+    "crop": [
+     39.36,
+     0.0,
+     100.0,
+     28.13
+    ],
+    "rs": [
+     600,
+     300
+    ],
+    "alt": "Moon Auto Detailing trailer and blue canopy set up beside a silver Honda CR-V",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "52f57bc7-0c2-t3936"
+   }
+  ]
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What is a combined package?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "A combined package includes both interior and exterior service in one appointment for customers who want a more complete full-vehicle detail.",
+    "html": "<p><strong>A combined package includes both interior and exterior service in one appointment for customers who want a more complete full-vehicle detail.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Why choose a combined package instead of separate services?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Combined packages are a more convenient option for customers who want the inside and outside of the vehicle handled together in one visit.",
+    "html": "<p><strong>Combined packages are a more convenient option for customers who want the inside and outside of the vehicle handled together in one visit.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do you provide full detailing at my location?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing is mobile, so combined package appointments are scheduled at your home or location within the service area.",
+    "html": "<p><strong>Yes. Moon Auto Detailing is mobile, so combined package appointments are scheduled at your home or location within the service area.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_3": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "How do I know which combined package to choose?"
+   },
+   "FAQ_ANSWER_RENDERED_3": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Choose the package that best matches the actual condition of the vehicle. If you are unsure, contact Moon Auto Detailing before booking.",
+    "html": "<p><strong>Choose the package that best matches the actual condition of the vehicle. If you are unsure, contact Moon Auto Detailing before booking.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2",
+   "FAQ_QUESTION_RENDERED_3",
+   "FAQ_ANSWER_RENDERED_3"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-7",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Need Full Detailing at Your Location?"
+   },
+   "CONTENT_MEDIA_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Book a combined detailing package with Moon Auto Detailing and get a complete reset for your vehicle"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_HEADLINE2_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book Now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ }
+]

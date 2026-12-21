@@ -1,0 +1,238 @@
+[
+ {
+  "type": "about-2",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "ABOUT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "About Moon Auto Detailing | Mobile Detailer"
+   },
+   "ABOUT_IMAGE_RENDERED0": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED0": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "A Local Mobile Detailing Business Serving Columbia County"
+   },
+   "ABOUT_DESCRIPTION_RENDERED0": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing is a mobile auto detailing business based in Valatie, NY who serves drivers in; Valatie, Kinderhook, Ghent, Chatham, Delmar, Bethlehem, Selkirk and Columbia County. We help drivers keep their vehicles cleaner, better maintained, and easier to stay on top of by bringing professional detailing services directly to their home or location. Instead of dealing with the inconvenience of dropping off your car and waiting around, you can book a service that fits your schedule and your needs.",
+    "html": "<p><strong>Moon Auto Detailing is a mobile auto detailing business based in Valatie, NY who serves drivers in; Valatie, Kinderhook, Ghent, Chatham, Delmar, Bethlehem, Selkirk and Columbia County. We help drivers keep their vehicles cleaner, better maintained, and easier to stay on top of by bringing professional detailing services directly to their home or location. Instead of dealing with the inconvenience of dropping off your car and waiting around, you can book a service that fits your schedule and your needs.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED1": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED1": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "What We Do"
+   },
+   "ABOUT_DESCRIPTION_RENDERED1": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "We specialize in interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service. Our work is built around real-world vehicle needs, whether that means cleaning out a neglected interior, removing winter salt and grime, maintaining a newer vehicle, or keeping a daily driver in better shape over time.",
+    "html": "<p><strong>We specialize in interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service. Our work is built around real-world vehicle needs, whether that means cleaning out a neglected interior, removing winter salt and grime, maintaining a newer vehicle, or keeping a daily driver in better shape over time.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED2": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED2": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Who We Serve"
+   },
+   "ABOUT_DESCRIPTION_RENDERED2": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing serves drivers across the Capital Region specifically in: Valatie, Kinderhook, Chatham, Ghent, Delmar, Selkirk, Bethlehem and Columbia County. We work with customers who want a cleaner vehicle without wasting time, as well as customers who want ongoing maintenance instead of waiting until the condition becomes harder and more expensive to fix.",
+    "html": "<p><strong>Moon Auto Detailing serves drivers across the Capital Region specifically in: Valatie, Kinderhook, Chatham, Ghent, Delmar, Selkirk, Bethlehem and Columbia County. We work with customers who want a cleaner vehicle without wasting time, as well as customers who want ongoing maintenance instead of waiting until the condition becomes harder and more expensive to fix.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED3": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED3": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Why Mobile Detailing"
+   },
+   "ABOUT_DESCRIPTION_RENDERED3": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Mobile detailing is built around convenience. It gives customers a more practical way to take care of their vehicle without rearranging their day for a shop visit. Our goal is to make the process simple: clear service options, easy booking, professional communication, and strong results at your location.",
+    "html": "<p><strong>Mobile detailing is built around convenience. It gives customers a more practical way to take care of their vehicle without rearranging their day for a shop visit. Our goal is to make the process simple: clear service options, easy booking, professional communication, and strong results at your location.</strong></p>"
+   },
+   "ABOUT_IMAGE_RENDERED4": {
+    "tag": "img",
+    "ux": "Image",
+    "text": ""
+   },
+   "ABOUT_HEADLINE_RENDERED4": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Why Customers Choose Moon Auto Detailing"
+   },
+   "ABOUT_DESCRIPTION_RENDERED4": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Mobile appointments at your location Interior, exterior, and maintenance options Online booking Strong customer feedback and repeat business",
+    "html": "<ul><li><strong>Mobile appointments at your location</strong> </li><li><strong>Interior, exterior, and maintenance options</strong> </li><li><strong>Online booking</strong> </li><li><strong>Strong customer feedback and repeat business</strong></li></ul>"
+   }
+  },
+  "order": [
+   "ABOUT_SECTION_TITLE_RENDERED",
+   "ABOUT_IMAGE_RENDERED0",
+   "ABOUT_HEADLINE_RENDERED0",
+   "ABOUT_DESCRIPTION_RENDERED0",
+   "ABOUT_IMAGE_RENDERED1",
+   "ABOUT_HEADLINE_RENDERED1",
+   "ABOUT_DESCRIPTION_RENDERED1",
+   "ABOUT_IMAGE_RENDERED2",
+   "ABOUT_HEADLINE_RENDERED2",
+   "ABOUT_DESCRIPTION_RENDERED2",
+   "ABOUT_IMAGE_RENDERED3",
+   "ABOUT_HEADLINE_RENDERED3",
+   "ABOUT_DESCRIPTION_RENDERED3",
+   "ABOUT_IMAGE_RENDERED4",
+   "ABOUT_HEADLINE_RENDERED4",
+   "ABOUT_DESCRIPTION_RENDERED4"
+  ],
+  "buttons": [],
+  "images": [
+   {
+    "file": "52F57BC7-0C2C-4FF5-8D5E-4E1D54FD8367.jpg",
+    "crop": [
+     27.5,
+     0.0,
+     100.0,
+     56.25
+    ],
+    "rs": [
+     600,
+     600
+    ],
+    "alt": "A silver Honda SUV with a blue canopy and cleaning equipment trailer in a parking lot.",
+    "aid": "ABOUT_IMAGE_RENDERED0",
+    "name": "52f57bc7-0c2-t2750"
+   },
+   {
+    "file": "IMG_3896.jpeg",
+    "crop": [
+     17.39,
+     0.0,
+     100.0,
+     75.0
+    ],
+    "rs": [
+     600,
+     600
+    ],
+    "alt": "Interior of a car with protective steering wheel cover and leather seats.",
+    "aid": "ABOUT_IMAGE_RENDERED1",
+    "name": "img-3896-t1739"
+   },
+   {
+    "file": "Screenshot%202026-03-15%20at%205.54.24%E2%80%AFPM.png",
+    "crop": [
+     20.5,
+     0.0,
+     100.0,
+     58.99
+    ],
+    "rs": [
+     600,
+     600
+    ],
+    "alt": "Close-up of a sleek silver car headlight and grille on asphalt.",
+    "aid": "ABOUT_IMAGE_RENDERED2",
+    "name": "screenshot-2-t2050"
+   },
+   {
+    "file": "IMG_3277.jpeg",
+    "crop": [
+     12.48,
+     0.0,
+     100.0,
+     75.05
+    ],
+    "rs": [
+     600,
+     600
+    ],
+    "alt": "Shiny red sports car parked on a driveway in a suburban neighborhood.",
+    "aid": "ABOUT_IMAGE_RENDERED3",
+    "name": "img-3277-t1248"
+   },
+   {
+    "file": "IMG_1244.jpeg",
+    "crop": [
+     12.5,
+     0.0,
+     100.0,
+     75.0
+    ],
+    "rs": [
+     600,
+     600
+    ],
+    "alt": "Interior view of a Toyota vehicle showcasing the steering wheel and dashboard.",
+    "aid": "ABOUT_IMAGE_RENDERED4",
+    "name": "img-1244-t1250"
+   }
+  ]
+ },
+ {
+  "type": "reviews-1",
+  "bg": null,
+  "fields": {
+   "SECTION_BACKGROUND": {
+    "tag": "div",
+    "ux": "Background",
+    "text": "Reviews from Happy Customers"
+   },
+   "REVIEWS_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionBannerHeading",
+    "text": "Reviews from Happy Customers"
+   }
+  },
+  "order": [
+   "SECTION_BACKGROUND",
+   "REVIEWS_SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Book in your mobile detail here!"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now!",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

@@ -1,0 +1,181 @@
+[
+ {
+  "type": "content-11",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Mobile Auto Detailing in Selkirk, NY"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing provides professional mobile detailing services in Selkirk, NY with appointments available directly at your home or location. We help drivers maintain cleaner interiors, cleaner exteriors, and better overall vehicle condition without needing to travel to a detailing shop.",
+    "html": "<p><strong>Moon Auto Detailing provides professional mobile detailing services in Selkirk, NY with appointments available directly at your home or location. We help drivers maintain cleaner interiors, cleaner exteriors, and better overall vehicle condition without needing to travel to a detailing shop.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-11",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Professional Mobile Detailing in Selkirk"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Vehicles in Selkirk deal with daily commuting, changing weather, road salt, dust, and regular wear throughout the year. Our detailing services are designed to help restore and maintain your vehicle whether you need a deep interior cleaning, a full detail, or recurring maintenance service. Our mobile setup allows customers to book professional detailing while staying at home, working remotely, or handling their normal schedule.",
+    "html": "<p><strong>Vehicles in Selkirk deal with daily commuting, changing weather, road salt, dust, and regular wear throughout the year. Our detailing services are designed to help restore and maintain your vehicle whether you need a deep interior cleaning, a full detail, or recurring maintenance service.</strong></p><p><strong>Our mobile setup allows customers to book professional detailing while staying at home, working remotely, or handling their normal schedule.</strong></p>"
+   },
+   "CONTENT_MEDIA_HEADLINE2_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentCardHeading",
+    "text": "Popular Detailing Services in Selkirk"
+   },
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Customers in Selkirk commonly book us for interior detailing, full detailing packages, exterior washes, and recurring maintenance service. We are built for busy drivers who want a cleaner vehicle and a process that is straightforward from booking to completion.",
+    "html": "<p><strong>Customers in Selkirk commonly book us for interior detailing, full detailing packages, exterior washes, and recurring maintenance service. We are built for busy drivers who want a cleaner vehicle and a process that is straightforward from booking to completion.</strong></p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "See our Services",
+    "href": "/combined-packages-1"
+   }
+  },
+  "order": [
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_MEDIA_HEADLINE2_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION2_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "See our Services",
+    "href": "/combined-packages-1",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "A Better Fit for Busy Drivers"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Mobile detailing is often the best option for people who do not want to lose time driving to a shop, waiting around, or arranging extra transportation. Moon Auto Detailing is designed to remove that friction while still providing the kind of hands-on detailing service customers expect. For East Greenbush drivers, that convenience can make it much easier to keep the vehicle in better shape year-round.",
+    "html": "<p><strong>Mobile detailing is often the best option for people who do not want to lose time driving to a shop, waiting around, or arranging extra transportation. Moon Auto Detailing is designed to remove that friction while still providing the kind of hands-on detailing service customers expect. For East Greenbush drivers, that convenience can make it much easier to keep the vehicle in better shape year-round.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do you travel to Selkirk for detailing appointments?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing serves Selkirk as part of our mobile service area.",
+    "html": "<p><strong>Yes. Moon Auto Detailing serves Selkirk as part of our mobile service area.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "What services can I book in Selkirk?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service.",
+    "html": "<p><strong>We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Is Moon Auto Detailing mobile?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. We are a mobile detailing business, which means we come to your location for scheduled appointments.",
+    "html": "<p><strong>Yes. We are a mobile detailing business, which means we come to your location for scheduled appointments.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Need mobile detailing in Selkirk"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]

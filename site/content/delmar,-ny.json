@@ -1,0 +1,168 @@
+[
+ {
+  "type": "content-11",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h1",
+    "ux": "SectionHeading",
+    "text": "Mobile Auto Detailing in Delmar, NY"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Moon Auto Detailing provides professional mobile detailing services in Delmar, NY for drivers who want their vehicle properly maintained without interrupting their schedule. We bring interior detailing, exterior washes, full detailing packages, paint correction, and recurring maintenance services directly to your home or driveway throughout Delmar and the surrounding Bethlehem area.",
+    "html": "<p><strong>Moon Auto Detailing provides professional mobile detailing services in Delmar, NY for drivers who want their vehicle properly maintained without interrupting their schedule. We bring interior detailing, exterior washes, full detailing packages, paint correction, and recurring maintenance services directly to your home or driveway throughout Delmar and the surrounding Bethlehem area.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "content-11",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "CONTENT_MEDIA_HEADLINE1_RENDERED": {
+    "tag": "h4",
+    "ux": "ContentHeading",
+    "text": "Built for Busy Delmar Drivers"
+   },
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentText",
+    "text": "Many Delmar drivers commute daily, manage multiple family vehicles, or simply do not have time to sit at a detailing shop for hours. Our mobile setup allows you to schedule professional detailing at your home while you continue with your day. From routine maintenance details to deeper interior restorations after winter salt, pet hair, spills, or heavy use, our services are designed around convenience, consistency, and long-term vehicle care.",
+    "html": "<p><strong>Many Delmar drivers commute daily, manage multiple family vehicles, or simply do not have time to sit at a detailing shop for hours. Our mobile setup allows you to schedule professional detailing at your home while you continue with your day.</strong></p><p><strong>From routine maintenance details to deeper interior restorations after winter salt, pet hair, spills, or heavy use, our services are designed around convenience, consistency, and long-term vehicle care.</strong></p>"
+   },
+   "CONTENT_CTA_BTN_RENDERED": {
+    "tag": "a",
+    "ux": "ContentCardButton",
+    "text": "See our Services",
+    "href": "/combined-packages-1"
+   }
+  },
+  "order": [
+   "CONTENT_MEDIA_HEADLINE1_RENDERED",
+   "CONTENT_MEDIA_DESCRIPTION1_RENDERED",
+   "CONTENT_CTA_BTN_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "See our Services",
+    "href": "/combined-packages-1",
+    "aid": "CONTENT_CTA_BTN_RENDERED"
+   }
+  ],
+  "images": []
+ },
+ {
+  "type": "content-3",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "CONTENT_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Convenient Service With Straightforward Booking"
+   },
+   "CONTENT_DESCRIPTION1_RENDERED": {
+    "tag": "div",
+    "ux": "ContentCardText",
+    "text": "Moon Auto Detailing serves Delmar as part of our local mobile detailing service area. Our goal is to keep the process simple: choose the service that fits your vehicle, request an appointment online, and get professional detailing at your location. Whether you need a full detail, interior detailing, or recurring monthly upkeep, we make vehicle care easier to fit into real life.",
+    "html": "<p><strong>Moon Auto Detailing serves Delmar as part of our local mobile detailing service area. Our goal is to keep the process simple: choose the service that fits your vehicle, request an appointment online, and get professional detailing at your location. Whether you need a full detail, interior detailing, or recurring monthly upkeep, we make vehicle care easier to fit into real life.</strong></p>"
+   }
+  },
+  "order": [
+   "CONTENT_SECTION_TITLE_RENDERED",
+   "CONTENT_DESCRIPTION1_RENDERED"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "faq-1",
+  "bg": "rgb(246, 246, 246)",
+  "fields": {
+   "FAQ_SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "SectionHeading",
+    "text": "Frequently Asked Questions"
+   },
+   "FAQ_SECTION_DESCRIPTION_RENDERED": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Please reach us at moonautodetailing@gmail.com if you cannot find an answer to your question.",
+    "html": "<p>Please reach us at <a href=\"mailto:moonautodetailing@gmail.com\">moonautodetailing@gmail.com</a> if you cannot find an answer to your question.</p>"
+   },
+   "FAQ_QUESTION_RENDERED_0": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do you offer mobile detailing in Delmar, NY?"
+   },
+   "FAQ_ANSWER_RENDERED_0": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. Moon Auto Detailing serves Delmar and nearby areas with mobile detailing appointments.",
+    "html": "<p><strong>Yes. Moon Auto Detailing serves Delmar and nearby areas with mobile detailing appointments.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_1": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Can I schedule interior or full detailing in Delmar?"
+   },
+   "FAQ_ANSWER_RENDERED_1": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "Yes. We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service in Delmar.",
+    "html": "<p><strong>Yes. We offer interior detailing, exterior washes, full detailing packages, paint correction, and monthly detailing service in Delmar.</strong></p>"
+   },
+   "FAQ_QUESTION_RENDERED_2": {
+    "tag": "span",
+    "ux": "HeadingProduct",
+    "text": "Do I need to bring my vehicle anywhere?"
+   },
+   "FAQ_ANSWER_RENDERED_2": {
+    "tag": "div",
+    "ux": "Text",
+    "text": "No. Moon Auto Detailing is mobile, so we come to your location for the appointment.",
+    "html": "<p><strong>No. Moon Auto Detailing is mobile, so we come to your location for the appointment.</strong></p>"
+   }
+  },
+  "order": [
+   "FAQ_SECTION_TITLE_RENDERED",
+   "FAQ_SECTION_DESCRIPTION_RENDERED",
+   "FAQ_QUESTION_RENDERED_0",
+   "FAQ_ANSWER_RENDERED_0",
+   "FAQ_QUESTION_RENDERED_1",
+   "FAQ_ANSWER_RENDERED_1",
+   "FAQ_QUESTION_RENDERED_2",
+   "FAQ_ANSWER_RENDERED_2"
+  ],
+  "buttons": [],
+  "images": []
+ },
+ {
+  "type": "buttons-1",
+  "bg": "rgb(255, 255, 255)",
+  "fields": {
+   "SECTION_TITLE_RENDERED": {
+    "tag": "h2",
+    "ux": "HeadingMajor",
+    "text": "Book Mobile Detailing in Delmar"
+   }
+  },
+  "order": [
+   "SECTION_TITLE_RENDERED"
+  ],
+  "buttons": [
+   {
+    "text": "Book now",
+    "href": "https://moonautodetailingbooking.com/",
+    "aid": null
+   }
+  ],
+  "images": []
+ }
+]
