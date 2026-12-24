@@ -258,9 +258,9 @@ form.mini { margin-top: 8px; padding-top: 4px; }
 <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
 
 <script type="module">
+import { renderEquipment, equipmentNotice } from "/equipment.js";
 import { icon } from "/ui-icons.js";
 import { photoGuide } from "/photo-guides.js";
-import { renderEquipment, equipmentNotice } from "/equipment.js";
 document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon, 22); });
 // Crew app. All data comes from /api/staff-* with the x-staff-session header; the token
 // lives in localStorage so the crew stays signed in on their phone (12-hour sessions).
@@ -638,17 +638,23 @@ async function renderDay() {
       <button class="btn small" id="nextDay" type="button" aria-label="Next day">${icon("chevronRight", 16)}</button>
     </div>
     <div id="clockCard"></div>
-    <div id="equipmentNotice"></div>
-    <div id="dayBody"><div class="empty">Loading jobs…</div></div>
-    <button class="btn block" id="openEquipment" type="button" style="margin-top:12px;">${icon("wrench", 18)} Equipment: report or log</button>`;
-  app.querySelector("#openEquipment").onclick = () => setTab("equipment");
-  equipmentNotice(app.querySelector("#equipmentNotice"), { request: staffFetch });
+    <div id="dayBody"><div class="empty">Loading jobs…</div></div>`;
   loadClock();
   const go = (n) => { state.date = addDays(date || state.today, n); renderDay(); };
   app.querySelector("#prevDay").onclick = () => go(-1);
   app.querySelector("#nextDay").onclick = () => go(1);
+  mountEquipment();
   daySig = "";
   await loadDayJobs();
+}
+
+// Around the job list: what must not be used today, and the way into the equipment log.
+function mountEquipment() {
+  const body = app.querySelector("#dayBody");
+  body.insertAdjacentHTML("beforebegin", `<div id="equipmentNotice"></div>`);
+  body.insertAdjacentHTML("afterend", `<button class="btn block" id="openEquipment" type="button" style="margin-top:12px;">${icon("wrench", 18)} Equipment: report or log</button>`);
+  app.querySelector("#openEquipment").onclick = () => setTab("equipment");
+  equipmentNotice(app.querySelector("#equipmentNotice"), { request: staffFetch });
 }
 
 let daySig = "";

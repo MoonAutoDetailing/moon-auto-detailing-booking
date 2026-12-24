@@ -1,11 +1,11 @@
+import { summarize } from "../_equipment.js";
+import { loadEquipment } from "../_equipmentData.js";
 import verifyAdmin from "../_verifyAdmin.js";
 import { serviceClient } from "../_staffAuth.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { payWeek } from "../_timeclock.js";
 import { addDays } from "../_schedule.js";
 import { reviewDenied } from "../_expenses.js";
-import { summarize } from "../_equipment.js";
-import { loadEquipment } from "../_equipmentData.js";
 
 const H = 3600000;
 

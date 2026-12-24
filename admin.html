@@ -4971,13 +4971,13 @@ function renderView(viewName) {
     return;
   }
 
-  if (viewName === "book-customer") {
-    renderBookCustomerView();
+  if (viewName === "equipment") {
+    renderEquipment(viewContainer, { request: adminFetch, notify: (m, bad) => showAdminBanner(m, bad ? "error" : "success") });
     return;
   }
 
-  if (viewName === "equipment") {
-    renderEquipment(viewContainer, { request: adminFetch, notify: (m, bad) => showAdminBanner(m, bad ? "error" : "success") });
+  if (viewName === "book-customer") {
+    renderBookCustomerView();
     return;
   }
 
