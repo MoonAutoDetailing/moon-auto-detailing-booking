@@ -11,7 +11,10 @@ const UNIQUE = {
   subscription_cycle_bookings: [
     { cols: ["cycle_id"], where: (r) => r.released_at == null },
     { cols: ["booking_id"], where: (r) => r.released_at == null }
-  ]
+  ],
+  incident_reports: [{ cols: ["client_key"] }],
+  incident_private: [{ cols: ["incident_id"] }],
+  incident_photos: [{ cols: ["storage_path"] }]
 };
 
 const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));

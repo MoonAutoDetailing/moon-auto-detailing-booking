@@ -4,6 +4,7 @@ import { todayNY } from "../_subscriptions/lifecycle.js";
 import { payWeek } from "../_timeclock.js";
 import { addDays } from "../_schedule.js";
 import { reviewDenied } from "../_expenses.js";
+import { canReview, isInjury, isNotSetUp, isUnread } from "../_incidents.js";
 
 const H = 3600000;
 
@@ -11,6 +12,15 @@ const H = 3600000;
 export function attentionItems(c, { isOwner }) {
   const items = [];
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  if (c.incidentsNew) {
+    items.push({ key: "incidents", icon: "alert", view: "incidents", tone: "bad",
+      title: `${plural(c.incidentsNew, "new incident report", "new incident reports")} to read`,
+      detail: c.incidentInjury ? "Someone was hurt or exposed. Read it now." : "Read it today and decide what happens next" });
+  }
+  if (c.incidentsDue) {
+    items.push({ key: "incidents-due", icon: "alert", view: "incidents", tone: "warn",
+      title: `${plural(c.incidentsDue, "incident follow-up", "incident follow-ups")} due`, detail: "Check the fix, then update the incident" });
+  }
   if (c.forgotClockOut.length) {
     items.push({ key: "clock", icon: "clock", view: "timeclock", tone: "bad",
       title: `${plural(c.forgotClockOut.length, "person", "people")} still clocked in after 12+ hours`,
@@ -85,6 +95,7 @@ export default async function handler(req, res) {
       { data: staffRoles, error: e8 },
       { data: lastWeekExpenses, error: e9 },
       { data: lastReport, error: e10 },
+      { data: incidents, error: e11 },
     ] = await Promise.all([
       sb.from("time_entries").select("clock_in_at, staff:staff_id ( full_name )").is("clock_out_at", null).is("voided_at", null),
       // Same rule as the Bookings → Not completed list: confirmed, ended over an hour ago.
@@ -97,14 +108,21 @@ export default async function handler(req, res) {
       sb.from("staff").select("id, role"),
       sb.from("expenses").select("amount, status").gte("created_at", lastWeek.startISO).lt("created_at", lastWeek.endISO),
       sb.from("expense_reports").select("week_start").eq("week_start", lastWeek.weekStart).maybeSingle(),
+      sb.from("incident_reports").select("types, status, follow_up_on, reported_by, owner_read_at").neq("status", "closed"),
     ]);
     for (const e of [e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]) if (e) throw e;
+    if (e11 && !isNotSetUp(e11)) throw e11; // incident tables not in this database yet: nothing to show
     const roleOf = new Map((staffRoles || []).map((s) => [s.id, s]));
     const counted = (lastWeekExpenses || []).filter((x) => x.status !== "rejected");
 
     const first = (n) => String(n || "Someone").split(" ")[0];
     const payrollHours = (lastWeekEntries || []).reduce((t, x) => t + ((x.clock_out_at ? Date.parse(x.clock_out_at) : now) - Date.parse(x.clock_in_at)) / H, 0);
+    const myIncidents = (incidents || []).filter((i) => canReview(actor, roleOf.get(i.reported_by)));
+    const newIncidents = myIncidents.filter((i) => isUnread(actor, i));
     const counts = {
+      incidentsNew: newIncidents.length,
+      incidentInjury: newIncidents.some(isInjury),
+      incidentsDue: myIncidents.filter((i) => i.follow_up_on && i.follow_up_on <= today).length,
       forgotClockOut: (open || []).filter((o) => now - Date.parse(o.clock_in_at) > 12 * H).map((o) => first(o.staff?.full_name)),
       onClock: (open || []).filter((o) => now - Date.parse(o.clock_in_at) <= 12 * H).map((o) => first(o.staff?.full_name)),
       overdueJobs: (overdue || []).length,
