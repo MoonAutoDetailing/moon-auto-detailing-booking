@@ -4,7 +4,7 @@ import { todayNY } from "../_subscriptions/lifecycle.js";
 import { isIsoDate } from "../_jobs.js";
 import { payWeek } from "../_timeclock.js";
 import { payrollCsv, managerLaborView } from "../_payroll.js";
-import { loadPayroll, loadWeekJobMoney } from "../_payrollData.js";
+import { loadPayroll, loadWeekJobMoney, paidTipJobs } from "../_payrollData.js";
 
 const RUN_COLS = "id, week_start, week_end, status, approved_by, approved_at, paid_by, paid_at, notes, crew_approved_by, crew_approved_at";
 const METHODS = ["Direct deposit", "Check", "Cash", "Venmo", "PayPal", "Zelle", "Payroll service", "Other"];
@@ -85,10 +85,9 @@ export default async function handler(req, res) {
     const current = async () => {
       if (run && run.status !== "draft") {
         // The pay is frozen, but tips nobody was given stay listed until someone settles them.
-        const [lines, now] = await Promise.all([frozenLines(sb, run.id), loadPayroll(sb, week, { excludeRunId: run.id })]);
-        const shared = new Set(lines.flatMap((l) => (l.details?.tip_jobs || []).map((t) => t.booking_id)));
-        const open = (tips) => tips.filter((t) => !shared.has(t.booking_id));
-        return { lines, unassigned_tips: open(now.unassigned_tips), held_tips: open(now.held_tips), totals: sumLines(lines), live: false };
+        const lines = await frozenLines(sb, run.id);
+        const { unassigned_tips, held_tips } = await loadPayroll(sb, week, { excludeRunId: run.id, paidTips: paidTipJobs(lines) });
+        return { lines, unassigned_tips, held_tips, totals: sumLines(lines), live: false };
       }
       const r = await loadPayroll(sb, week, { excludeRunId: run?.id || null });
       return { ...r, live: true };

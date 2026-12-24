@@ -131,3 +131,23 @@ test("my pay: a held tip is not in the estimate and the person is told", async (
   assert.equal(body.last_week.tips, 10);
   assert.equal(body.last_week.tips_on_hold, 1);
 });
+
+test("a held tip stays listed when the manager later becomes an employee", async () => {
+  await post({ action: "approve" });
+  sb.tables.staff.find((s) => s.id === "mo").role = "employee";
+  const { body } = await get(payroll);
+  assert.deepEqual(body.held_tips.map((t) => [t.booking_id, t.tip]), [["j2", 36]]);
+  assert.equal(body.totals.tips, 20);
+});
+
+test("my pay: a tip already inside a frozen week isn't reported as on hold", async () => {
+  sb.tables.payroll_lines = [{
+    id: "l1", staff_id: "ann", tips: 28, total: 136.65, details: { tip_jobs: [{ booking_id: "j1", share: 10 }, { booking_id: "j2", share: 18 }] },
+    run: { week_start: week.weekStart, week_end: week.weekEnd, status: "approved", paid_at: null },
+  }];
+  actor = { id: "ann", role: "employee" };
+  const { body } = await get(staffPay);
+  assert.equal(body.last_week.tips, 28);
+  assert.equal(body.last_week.tips_on_hold, 0);
+  assert.equal("details" in body.last_week, false);
+});

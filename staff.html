@@ -1206,7 +1206,7 @@ async function loadPay() {
       const hours = Number(w.regular_hours) + Number(w.overtime_hours);
       const tag = w.status === "paid" ? '<span class="chip ok">Paid</span>' : w.status === "approved" ? '<span class="chip info">Approved</span>' : '<span class="chip">Estimate</span>';
       return `<div class="item"><div class="grow"><strong>${title}</strong> <span class="muted">${esc(fmtD(w.start))}–${esc(fmtD(w.end))}</span><br>
-        <span class="muted">${hours.toFixed(2)} hrs${Number(w.overtime_hours) ? ` (${Number(w.overtime_hours).toFixed(2)} overtime)` : ""}${Number(w.tips) ? ` · tips ${money(w.tips)}` : ""}${Number(w.reimbursements) ? ` · pay-backs ${money(w.reimbursements)}` : ""}</span>${w.tips_on_hold ? `<br><span class="muted">Tips from ${w.tips_on_hold} job${w.tips_on_hold === 1 ? "" : "s"} not included yet: a manager or the owner was on the job, so the owner settles them.</span>` : ""}</div>
+        <span class="muted">${hours.toFixed(2)} hrs${Number(w.overtime_hours) ? ` (${Number(w.overtime_hours).toFixed(2)} overtime)` : ""}${Number(w.tips) ? ` · tips ${money(w.tips)}` : ""}${Number(w.reimbursements) ? ` · pay-backs ${money(w.reimbursements)}` : ""}</span>${w.tips_on_hold ? `<br><span class="muted">Tips from ${w.tips_on_hold} job${w.tips_on_hold === 1 ? "" : "s"} not included yet. The owner settles them.</span>` : ""}</div>
         <div style="text-align:right;"><strong style="font-size:18px;">${money(w.total)}</strong><br>${tag}</div></div>`;
     };
     el.innerHTML = `

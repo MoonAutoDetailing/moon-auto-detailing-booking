@@ -2,14 +2,14 @@ import { requireRole, ROLES, serviceClient, sendAuthError } from "../_staffAuth.
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { payWeek } from "../_timeclock.js";
 import { addDays } from "../_schedule.js";
-import { loadPayroll } from "../_payrollData.js";
+import { loadPayroll, paidTipJobs } from "../_payrollData.js";
 
 const blank = { regular_hours: 0, overtime_hours: 0, regular_pay: 0, overtime_pay: 0, tips: 0, reimbursements: 0, total: 0, hourly_rate: null, warnings: [] };
 
 /**
  * GET → the signed-in person's pay: this week so far and last week (estimates until
  * approved), plus approved/paid weeks from payroll. tips_on_hold counts jobs whose tip isn't in
- * these numbers because a manager or the owner was on the job; the owner settles those.
+ * these numbers (a manager or the owner was on the job); the owner settles those.
  */
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
@@ -25,18 +25,17 @@ export default async function handler(req, res) {
   try {
     const thisWeek = payWeek(todayNY());
     const lastWeek = payWeek(addDays(thisWeek.weekStart, -7));
-    const estimate = async (week) => {
-      const r = await loadPayroll(sb, week, { staffId: staff.id });
+    const estimate = async (week, paidTips = null) => {
+      const r = await loadPayroll(sb, week, { staffId: staff.id, paidTips });
       const { details, staff_id, full_name, ...line } = r.lines.find((l) => l.staff_id === staff.id) || blank;
       return { start: week.weekStart, end: week.weekEnd, ...blank, ...line, tips_on_hold: r.held_tips.length };
     };
 
-    const [current, previous, { data: history, error }] = await Promise.all([
+    const [current, { data: history, error }] = await Promise.all([
       estimate(thisWeek),
-      estimate(lastWeek),
       sb
         .from("payroll_lines")
-        .select("regular_hours, overtime_hours, regular_pay, overtime_pay, tips, reimbursements, total, payment_method, run:run_id ( week_start, week_end, status, paid_at )")
+        .select("regular_hours, overtime_hours, regular_pay, overtime_pay, tips, reimbursements, total, payment_method, details, run:run_id ( week_start, week_end, status, paid_at )")
         .eq("staff_id", staff.id)
         .order("created_at", { ascending: false })
         .limit(12),
@@ -45,7 +44,7 @@ export default async function handler(req, res) {
 
     const paidWeeks = (history || [])
       .filter((h) => h.run)
-      .map(({ run, ...h }) => ({
+      .map(({ run, details, ...h }) => ({
         start: run.week_start,
         end: run.week_end,
         status: run.status,
@@ -54,6 +53,8 @@ export default async function handler(req, res) {
       }))
       .sort((a, b) => (a.start < b.start ? 1 : -1));
     const lastWeekFrozen = paidWeeks.find((w) => w.start === lastWeek.weekStart);
+    const frozenLine = (history || []).find((h) => h.run?.week_start === lastWeek.weekStart);
+    const previous = await estimate(lastWeek, frozenLine ? paidTipJobs([frozenLine]) : null);
 
     return res.status(200).json({
       rate: staff.hourly_rate != null ? Number(staff.hourly_rate) : null,

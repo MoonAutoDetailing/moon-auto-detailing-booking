@@ -26,9 +26,10 @@ export function splitCents(totalCents, n) {
  * @param entries     time_entries rows (voided ones are ignored)
  * @param tipJobs     [{ booking_id, tip, staff_ids: [...] }] completed jobs in the week
  * @param reimbursements [{ id, staff_id, amount }]
+ * @param holdAllTips  true for tips left out of an already approved week: list them, never split them
  * @returns { lines, unassigned_tips, held_tips, totals }
  */
-export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbursements = [], settings = clockSettings(), now = new Date() }) {
+export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbursements = [], holdAllTips = false, settings = clockSettings(), now = new Date() }) {
   const byStaff = new Map();
   const line = (id) => {
     if (!byStaff.has(id)) byStaff.set(id, { hoursEntries: [], tipCents: 0, tipJobs: [], reimbCents: 0, expenseIds: [] });
@@ -49,7 +50,7 @@ export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbu
       continue;
     }
     // Anyone whose role isn't clearly "employee" stops the automatic split.
-    if (people.some((id) => names.get(id)?.role !== "employee")) {
+    if (holdAllTips || people.some((id) => names.get(id)?.role !== "employee")) {
       held.push({
         booking_id: j.booking_id,
         scheduled_start: j.scheduled_start || null,

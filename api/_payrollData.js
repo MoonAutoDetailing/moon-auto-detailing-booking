@@ -5,7 +5,14 @@ import { computePayroll } from "./_payroll.js";
 
 const TEST_NOTE = /^\s*TEST ACCOUNT/i; // owner's QA bookings never count
 
-export async function loadPayroll(sb, week, { staffId = null, now = new Date(), excludeRunId = null } = {}) {
+/** Bookings whose tip is already shared out in these frozen payroll lines. */
+export const paidTipJobs = (lines) => new Set(lines.flatMap((l) => (l.details?.tip_jobs || []).map((t) => t.booking_id)));
+
+/**
+ * paidTips: for an approved or paid week, the paidTipJobs() of its frozen lines. Every other
+ * tip is then reported as held or unassigned, whatever people's roles are today.
+ */
+export async function loadPayroll(sb, week, { staffId = null, now = new Date(), excludeRunId = null, paidTips = null } = {}) {
   let entriesQ = sb
     .from("time_entries")
     .select("id, staff_id, clock_in_at, clock_out_at, verify_method, voided_at")
@@ -53,9 +60,10 @@ export async function loadPayroll(sb, week, { staffId = null, now = new Date(), 
       tip: (b.job_payments || []).reduce((t, p) => t + Number(p.tip_amount || 0), 0),
       staff_ids: (b.booking_staff || []).map((x) => x.staff_id),
     }));
+  if (paidTips) tipJobs = tipJobs.filter((j) => !paidTips.has(j.booking_id));
   if (staffId) tipJobs = tipJobs.filter((j) => j.staff_ids.includes(staffId));
 
-  return computePayroll({ week, staff: staff || [], entries: inWeek, tipJobs, reimbursements, now });
+  return computePayroll({ week, staff: staff || [], entries: inWeek, tipJobs, reimbursements, holdAllTips: !!paidTips, now });
 }
 
 /** What the week's completed jobs collected and its approved direct costs (for job profit). */
