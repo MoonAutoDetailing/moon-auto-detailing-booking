@@ -2,13 +2,14 @@ import verifyAdmin from "../_verifyAdmin.js";
 import { serviceClient, parseBody } from "../_staffAuth.js";
 import { PHOTO_BUCKET } from "../_jobs.js";
 import { parseReview, reviewDenied } from "../_expenses.js";
+import { purchaseDenied } from "../_authority.js";
 
 const COLS =
   "id, expense_date, vendor, category, expense_type, description, amount, payment_method, reimburse, receipt_path, status, submitted_by_staff_id, created_at";
 
 /**
  * Expense approvals (owner / manager), following the hierarchy in reviewDenied():
- * managers approve employees' receipts; the owner approves everything, including managers'.
+ * managers approve employees' receipts up to $200; the owner approves everything, including managers'.
  * GET → { pending: [...] } the expenses this person may review, with receipt links
  * PATCH { id, status: "approved"|"rejected", category?, expense_type?, payment_method?, amount?, note? }
  */
@@ -29,7 +30,7 @@ export default async function handler(req, res) {
     if (req.method === "GET") {
       const { data, error } = await sb.from("expenses").select(COLS).eq("status", "pending").order("created_at");
       if (error) throw error;
-      const rows = (data || []).filter((r) => !reviewDenied(actor, byId.get(r.submitted_by_staff_id)));
+      const rows = (data || []).filter((r) => !reviewDenied(actor, byId.get(r.submitted_by_staff_id), r.amount));
       const paths = rows.map((r) => r.receipt_path).filter(Boolean);
       let urls = new Map();
       if (paths.length) {
@@ -50,14 +51,16 @@ export default async function handler(req, res) {
     if (req.method === "PATCH") {
       const body = parseBody(req);
       if (!body.id) return res.status(400).json({ error: "Missing id" });
-      const { data: existing, error: exErr } = await sb.from("expenses").select("id, submitted_by_staff_id").eq("id", body.id).maybeSingle();
+      const { data: existing, error: exErr } = await sb.from("expenses").select("id, submitted_by_staff_id, amount").eq("id", body.id).maybeSingle();
       if (exErr) throw exErr;
       if (!existing) return res.status(404).json({ error: "Expense not found" });
-      const denied = reviewDenied(actor, byId.get(existing.submitted_by_staff_id));
+      const denied = reviewDenied(actor, byId.get(existing.submitted_by_staff_id), existing.amount);
       if (denied) return res.status(403).json({ error: denied });
 
       const { error, update } = parseReview(body, actor.name ? `${actor.name} (${actor.id})` : actor.id);
       if (error) return res.status(400).json({ error });
+      const overLimit = purchaseDenied(actor, update.amount);
+      if (overLimit) return res.status(403).json({ error: overLimit });
       if (actor.role === "owner") {
         update.owner_reviewed_at = update.reviewed_at;
         update.owner_reviewed_by = update.reviewed_by;

@@ -3751,8 +3751,9 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               code: appliedDiscountCode,
-              // Codes come off the service and its add-ons.
-              base_price: base_price + add_ons_total,
+              // Codes come off the service, not its add-ons.
+              base_price,
+              add_ons_total,
               travel_fee,
               subscription_mode: SUBSCRIPTION_MODE
             })
@@ -4122,13 +4123,13 @@ if (!isBookingWithinBusinessRules(startLocal, endLocal)) {
         document.getElementById("discountFeedback").style.color = "#b00020";
         return;
       }
-      const base_price = (selectedVariant?.price ?? 0) + addOnTotal();
+      const base_price = selectedVariant?.price ?? 0;
       const dayKey = selectedStartISO ? new Date(selectedStartISO).toDateString() : "";
       const travel_fee = (dayKey && metaByDay[dayKey]?.[selectedStartISO]?.travel_fee) ?? 0;
       const res = await fetch("/api/validate-discount-code", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, base_price, travel_fee, subscription_mode: SUBSCRIPTION_MODE })
+        body: JSON.stringify({ code, base_price, add_ons_total: addOnTotal(), travel_fee, subscription_mode: SUBSCRIPTION_MODE })
       });
       const data = await res.json();
       const feedback = document.getElementById("discountFeedback");

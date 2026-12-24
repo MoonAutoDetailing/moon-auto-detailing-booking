@@ -90,7 +90,7 @@ export default async function handler(req, res) {
       // Same rule as the Bookings → Not completed list: confirmed, ended over an hour ago.
       sb.from("bookings").select("id").eq("status", "confirmed").lt("scheduled_end", new Date(now - H).toISOString()),
       sb.from("time_off_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
-      sb.from("expenses").select("id, submitted_by_staff_id").eq("status", "pending"),
+      sb.from("expenses").select("id, submitted_by_staff_id, amount").eq("status", "pending"),
       sb.from("time_entries").select("clock_in_at, clock_out_at").is("voided_at", null).gte("clock_in_at", lastWeek.startISO).lt("clock_in_at", lastWeek.endISO),
       sb.from("payroll_runs").select("status, crew_approved_at").eq("week_start", lastWeek.weekStart).maybeSingle(),
       sb.from("shifts").select("id", { count: "exact", head: true }).eq("published", false).gte("shift_date", today).lte("shift_date", nextWeekEnd),
@@ -109,7 +109,7 @@ export default async function handler(req, res) {
       onClock: (open || []).filter((o) => now - Date.parse(o.clock_in_at) <= 12 * H).map((o) => first(o.staff?.full_name)),
       overdueJobs: (overdue || []).length,
       timeOff: timeOff || 0,
-      expenses: (pendingExpenses || []).filter((x) => !reviewDenied(actor, roleOf.get(x.submitted_by_staff_id))).length,
+      expenses: (pendingExpenses || []).filter((x) => !reviewDenied(actor, roleOf.get(x.submitted_by_staff_id), x.amount)).length,
       expenseReport: !lastReport && counted.length
         ? { count: counted.length, total: counted.reduce((t, x) => t + Math.round(Number(x.amount) * 100), 0) / 100 }
         : null,

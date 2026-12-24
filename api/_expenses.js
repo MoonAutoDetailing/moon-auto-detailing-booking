@@ -1,3 +1,5 @@
+import { purchaseDenied } from "./_authority.js";
+
 // Expense rules shared by the admin page and the crew app: allowed values (they mirror the
 // database check constraints), what the crew may choose, and receipt file paths.
 
@@ -85,16 +87,17 @@ export function parseCrewExpense(body, { today, staffId }) {
 
 /**
  * Who may approve or reject whose expense (simple hierarchy): the owner reviews anyone's;
- * a manager reviews employees' only — never their own or another manager's.
+ * a manager reviews employees' only — never their own or another manager's — and only up to
+ * the manager purchase limit (amount).
  * Returns null when allowed, otherwise the reason.
  */
-export function reviewDenied(actor, submitter) {
+export function reviewDenied(actor, submitter, amount) {
   if (actor.role === "owner") return null;
   if (actor.role !== "manager") return "Only managers and the owner review expenses";
   if (!submitter || submitter.role !== "employee" || submitter.id === actor.id) {
     return "The owner reviews managers' own expenses";
   }
-  return null;
+  return purchaseDenied(actor, amount);
 }
 
 /**

@@ -156,10 +156,10 @@ test("request photos must be in this draft's folder and really uploaded", async 
   assert.deepEqual(none, { ok: true, rows: [] });
 });
 
-test("admin re-price: add-ons and their discount move; travel fee stays", async () => {
-  // Service $200 + travel $30, 10% code. Booked with $50 of add-ons: discount 25, total 255.
+test("admin re-price: add-ons move; the discount is on the service only; travel fee stays", async () => {
+  // Service $200 + travel $30, 10% code. Booked with $50 of add-ons: discount 20, total 260.
   const sb = createFakeSupabase({
-    bookings: [{ id: "b1", base_price: 200, travel_fee: 30, discount_percent: 10, discount_amount: 25, add_ons_total: 50, total_price: 255 }],
+    bookings: [{ id: "b1", base_price: 200, travel_fee: 30, discount_percent: 10, discount_amount: 20, add_ons_total: 50, total_price: 260 }],
     booking_add_ons: [
       { id: "l1", booking_id: "b1", add_on_key: "pet_hair", price: 50, minutes: 20, created_at: "1" },
       { id: "l2", booking_id: "b1", add_on_key: "mold_removal", price: 80, minutes: 30, created_at: "2" } // quote just set to $80
@@ -167,8 +167,8 @@ test("admin re-price: add-ons and their discount move; travel fee stays", async 
   });
   const out = await recalcBookingAddOnTotals(sb, "b1");
   assert.equal(out.add_ons_total, 130);
-  assert.equal(out.discount_amount, 33); // 10% of 330
-  assert.equal(out.total_price, 327);    // 200 + 130 - 33 + 30
+  assert.equal(out.discount_amount, 20); // 10% of 200
+  assert.equal(out.total_price, 340);    // 200 + 130 - 20 + 30
   assert.equal(out.add_ons_minutes, 50);
   assert.equal(out.add_ons_quote_pending, false);
 });

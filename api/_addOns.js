@@ -161,7 +161,7 @@ export function addOnTextLines(lines, catalog = []) {
 /**
  * Re-derives add_ons_total / add_ons_minutes / add_ons_quote_pending and the booking total
  * from its booking_add_ons rows. Travel fee, pushback fee and any admin price override are
- * kept as they are: only the add-on part (and the discount on it) moves.
+ * kept as they are: only the add-on part moves. A discount is on the service, never add-ons.
  * Returns the updated pricing fields.
  */
 export async function recalcBookingAddOnTotals(sb, bookingId) {
@@ -181,7 +181,7 @@ export async function recalcBookingAddOnTotals(sb, bookingId) {
   const pct = booking.discount_percent != null ? Number(booking.discount_percent) : null;
   const oldAddOns = Number(booking.add_ons_total || 0);
   const oldDiscount = Number(booking.discount_amount || 0);
-  const newDiscount = pct != null ? round2((base + newAddOns) * (pct / 100)) : 0;
+  const newDiscount = pct != null ? round2(base * (pct / 100)) : 0;
   const oldTotal = Number(booking.total_price ?? base + oldAddOns);
   const total = round2(oldTotal - oldAddOns + oldDiscount + newAddOns - newDiscount);
 

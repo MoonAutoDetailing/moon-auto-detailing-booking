@@ -5,6 +5,7 @@ import { confirmBookingCore } from "../_confirmBookingCore.js";
 import { sendBookingCreatedEmailCore } from "../_email/sendBookingCreatedEmail.js";
 import { reconcileCustomerLifecycle, syncCrmProfileStage } from "../_crmWorkflow.js";
 import { getServiceClient } from "../_supabase.js";
+import { customPriceDenied } from "../_authority.js";
 
 const FORBIDDEN_FIELDS = [
   "discount_code",
@@ -55,8 +56,9 @@ function parseAdminPriceOverride(body) {
 }
 
 export default async function handler(req, res) {
+  let actor;
   try {
-    await verifyAdmin(req);
+    ({ admin: actor } = await verifyAdmin(req));
   } catch (err) {
     return res.status(401).json({ error: "Unauthorized" });
   }
@@ -99,6 +101,17 @@ export default async function handler(req, res) {
     if (vehicleErr) throw vehicleErr;
     if (!vehicle || vehicle.customer_id !== customerId) {
       return res.status(400).json({ ok: false, error: "Vehicle does not belong to customer" });
+    }
+
+    if (priceOverrideResult.override) {
+      const { data: listed, error: listErr } = await supabase
+        .from("service_variants")
+        .select("price")
+        .eq("id", req.body?.service_variant_id)
+        .maybeSingle();
+      if (listErr) throw listErr;
+      const denied = customPriceDenied(actor, priceOverrideResult.override.base_price, listed?.price);
+      if (denied) return res.status(403).json({ ok: false, message: denied });
     }
 
     const {
@@ -145,6 +158,9 @@ export default async function handler(req, res) {
     }
 
     const booking = { ...result.booking, customer_id: customerId };
+    if (priceOverrideResult.override) {
+      console.log("ADMIN_CUSTOM_PRICE", { bookingId: booking.id, base_price: priceOverrideResult.override.base_price, by: actor?.id || null });
+    }
     await syncCrmProfileStage(supabase, customerId, {
       lifecycle_stage: "booked",
       status: "active"
