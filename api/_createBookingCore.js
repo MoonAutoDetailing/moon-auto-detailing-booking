@@ -233,7 +233,7 @@ export async function createBookingCore({
 
   const pushbackFee = memberCycle ? pushbackFeeFor(memberCycle.cycle, base_price) : null;
 
-  // Discount codes come off the service and its add-ons; the travel fee is never discounted.
+  // Discount codes come off the service only; add-ons and the travel fee are never discounted.
   const serviceSubtotal = Math.round((base_price + addOns.total) * 100) / 100;
   let total_price = serviceSubtotal + travel_fee + (pushbackFee?.pushback_fee_amount || 0);
   let discount_code = null;
@@ -265,7 +265,7 @@ export async function createBookingCore({
         }
       };
     }
-    const applied = applyDiscountToPricing(serviceSubtotal, travel_fee, discount.percent_off);
+    const applied = applyDiscountToPricing(base_price, travel_fee, discount.percent_off, addOns.total);
     discount_code = discount.code;
     discount_percent = discount.percent_off;
     discount_amount = applied.discount_amount;

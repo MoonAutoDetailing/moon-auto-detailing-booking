@@ -1,11 +1,13 @@
 import verifyAdmin from "../_verifyAdmin.js";
 import { serviceClient, parseBody } from "../_staffAuth.js";
 import { loadAddOnCatalog, ADD_ON_COLUMNS } from "../_addOns.js";
+import { addOnPriceDenied } from "../_authority.js";
 
 /**
  * The add-on catalog editor.
  * GET  → { add_ons: [...all, including switched off], services: ["Exterior Detail:1", ...] }
  * POST { add_on: { id?, ...fields } } → { add_on } — creates (no id) or updates one add-on.
+ * Only the owner creates add-ons or changes their prices; managers edit the rest.
  * An add-on can only be switched on once its minutes are set (also enforced in the database).
  */
 
@@ -108,12 +110,19 @@ export default async function handler(req, res) {
     if (!row.photos_required) row.photos_min = 0;
     if (row.active && !minutesReady(row)) return bad(res, "Set the minutes for this add-on before switching it on.");
 
+    let existing = null;
+    if (input.id) {
+      const { data, error } = await sb.from("add_ons").select(ADD_ON_COLUMNS).eq("id", input.id).maybeSingle();
+      if (error) throw error;
+      if (!data) return res.status(404).json({ error: "Add-on not found" });
+      existing = data;
+    }
+    const denied = addOnPriceDenied(admin?.admin, existing, row);
+    if (denied) return res.status(403).json({ error: denied });
+
     let saved;
     if (input.id) {
-      if (row.requires_key) {
-        const { data: self } = await sb.from("add_ons").select("key").eq("id", input.id).maybeSingle();
-        if (self?.key === row.requires_key) return bad(res, "An add-on can't require itself.");
-      }
+      if (row.requires_key && existing.key === row.requires_key) return bad(res, "An add-on can't require itself.");
       const { data, error } = await sb.from("add_ons").update(row).eq("id", input.id).select(ADD_ON_COLUMNS).maybeSingle();
       if (error) throw error;
       if (!data) return res.status(404).json({ error: "Add-on not found" });

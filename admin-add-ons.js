@@ -85,13 +85,14 @@ function priceSummary(a) {
 
 /* =========================== Setup → Add-ons =========================== */
 
-export function renderAddOnsView(container, { adminFetch, icon, esc = escDefault, banner }) {
+// canPrice: only the owner creates add-ons or changes their prices (the server enforces it).
+export function renderAddOnsView(container, { adminFetch, icon, esc = escDefault, banner, canPrice = false }) {
   injectStyle();
   const wrapper = document.createElement("div");
   wrapper.className = "ux-page";
   wrapper.innerHTML = `
     <p class="ux-footnote" style="font-size:14px;">Add-ons show to customers only on the packages you tick, and only once they're switched on.
-      An add-on can't be switched on until its minutes are set, because the availability engine needs them to size the time slot.</p>
+      An add-on can't be switched on until its minutes are set, because the availability engine needs them to size the time slot.${canPrice ? "" : " Prices are set by the owner."}</p>
     <div data-list class="ux-page"><div class="ux-empty">Loading…</div></div>`;
   container.appendChild(wrapper);
   const listEl = wrapper.querySelector("[data-list]");
@@ -156,6 +157,7 @@ export function renderAddOnsView(container, { adminFetch, icon, esc = escDefault
       f.querySelectorAll("[data-show]").forEach((el) => { el.style.display = el.dataset.show.split(" ").includes(t) ? "" : "none"; });
       f.querySelectorAll("[data-photos]").forEach((el) => { el.style.display = f.elements.photos_required.checked ? "" : "none"; });
     };
+    if (!canPrice) for (const k of ["pricing_type", "unit_price", ...SIZES.map((s) => `price_${s}`)]) f.elements[k].disabled = true;
     f.elements.pricing_type.onchange = sync;
     f.elements.photos_required.onchange = sync;
     sync();
@@ -226,6 +228,7 @@ export function renderAddOnsView(container, { adminFetch, icon, esc = escDefault
         listEl.appendChild(h);
         items.forEach((a) => listEl.appendChild(row(a)));
       }
+      if (!canPrice) return;
       const add = document.createElement("details");
       add.className = "ux-more";
       add.innerHTML = "<summary>New add-on</summary>";

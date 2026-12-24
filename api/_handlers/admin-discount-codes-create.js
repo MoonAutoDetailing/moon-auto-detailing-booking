@@ -2,11 +2,13 @@ import verifyAdmin from "../_verifyAdmin.js";
 import { normalizeDiscountCode } from "../_discountCode.js";
 import { parseAdminDatetimeAsNewYork } from "../../lib/discountAdminDate.js";
 import { getServiceClient } from "../_supabase.js";
+import { discountDenied } from "../_authority.js";
 
-/** POST: create discount code. Body: code, percent_off, starts_at, ends_at. */
+/** POST: create discount code. Body: code, percent_off, starts_at, ends_at. Managers: up to 40%. */
 export default async function handler(req, res) {
+  let actor;
   try {
-    await verifyAdmin(req);
+    ({ admin: actor } = await verifyAdmin(req));
   } catch (err) {
     return res.status(401).json({ error: "Unauthorized" });
   }
@@ -27,6 +29,8 @@ export default async function handler(req, res) {
     if (!Number.isFinite(percentOff) || percentOff <= 0 || percentOff > 100) {
       return res.status(400).json({ error: "Percent off must be a number between 0 and 100." });
     }
+    const denied = discountDenied(actor, percentOff);
+    if (denied) return res.status(403).json({ error: denied });
     if (!startsAt || !endsAt) {
       return res.status(400).json({ error: "Both starts_at and ends_at are required." });
     }
@@ -73,6 +77,7 @@ export default async function handler(req, res) {
       if (error.code === "23505") return res.status(400).json({ error: "A discount code with this value already exists." });
       throw error;
     }
+    console.log("DISCOUNT_CODE_CREATED", { id: row.id, percent_off: percentOff, by: actor?.id || null });
     return res.status(200).json({ ok: true, discount_code: row });
   } catch (err) {
     console.error("admin-discount-codes-create error:", err);

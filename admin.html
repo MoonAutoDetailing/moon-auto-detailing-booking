@@ -2441,6 +2441,8 @@ function getAdminStaff() {
 function adminRole() {
   return getAdminStaff()?.role || "owner";
 }
+// Mirrors MANAGER_MAX_DISCOUNT_PERCENT in api/_authority.js, which is what enforces it.
+const MANAGER_MAX_DISCOUNT = 40;
 const OWNER_ONLY_VIEWS = ["business", "bookkeeping", "expense-report"];
 
 // Re-reads the signed-in person so a role change applies on the next page load.
@@ -4279,6 +4281,7 @@ function renderBookCustomerView() {
           </div>
         </div>
         <p class="admin-book-muted" style="margin:8px 0 0;">Replaces the service price for this booking (travel fee is still added). Use for ceramic coatings, quotes and special jobs.</p>
+        <p id="bookPriceLimit" class="admin-book-muted" style="margin:4px 0 0;" hidden></p>
         </details>
       </div>
 
@@ -4426,11 +4429,20 @@ function renderBookCustomerView() {
     el.innerHTML = `<strong>Start:</strong> ${adminBookEscapeHtml(formatDateTime(start))}<br><strong>Estimated end:</strong> ${adminBookEscapeHtml(formatDateTime(end))}`;
   }
 
+  // Managers: the lowest custom price for the picked service (the server enforces it).
+  function updatePriceLimitHint() {
+    const el = $("bookPriceLimit");
+    const list = Number(state.service?.price);
+    el.hidden = adminRole() === "owner" || !(list > 0);
+    if (!el.hidden) el.textContent = `Lowest price you can set for this service: $${(Math.ceil(Math.round(list * 100) * (100 - MANAGER_MAX_DISCOUNT) / 100) / 100).toFixed(2)} (${MANAGER_MAX_DISCOUNT}% off). The owner has to book anything lower.`;
+  }
+
   function updateCustomPricingFields() {
     const enabled = $("bookUseCustomPrice")?.checked === true;
     $("bookCustomPriceFields").hidden = !enabled;
     $("bookCustomBasePrice").required = enabled;
     $("bookCustomBasePrice").disabled = !enabled;
+    updatePriceLimitHint();
   }
 
   function updateSummaries() {
@@ -4465,6 +4477,7 @@ function renderBookCustomerView() {
       <div><strong>Time:</strong> ${adminBookEscapeHtml(selectedTime ? `${formatDateTime(selectedTime.start)} to ${formatDateTime(selectedTime.end)}` : "—")}</div>
     `;
     updateManualTimeSummary();
+    updatePriceLimitHint();
   }
 
   function setCustomerMode(mode) {
@@ -4975,7 +4988,7 @@ function renderView(viewName) {
   }
 
   if (viewName === "add-ons") {
-    renderAddOnsView(viewContainer, { adminFetch, icon, esc: adminBookEscapeHtml, banner: showAdminBanner });
+    renderAddOnsView(viewContainer, { adminFetch, icon, esc: adminBookEscapeHtml, banner: showAdminBanner, canPrice: adminRole() === "owner" });
     return;
   }
 
@@ -6955,7 +6968,7 @@ function renderView(viewName) {
     const pctInput = document.createElement("input");
     pctInput.type = "number";
     pctInput.min = "1";
-    pctInput.max = "100";
+    pctInput.max = adminRole() === "owner" ? "100" : String(MANAGER_MAX_DISCOUNT);
     pctInput.placeholder = "% off";
     pctInput.name = "percent_off";
     pctInput.style.padding = "8px 12px";
@@ -6996,6 +7009,11 @@ function renderView(viewName) {
     form.appendChild(labelled("Ends", endInput));
     form.appendChild(submitBtn);
     createSection.appendChild(form);
+    const codeNote = document.createElement("p");
+    codeNote.className = "ux-footnote";
+    codeNote.textContent = "Codes come off the detail only, not add-ons or travel." +
+      (adminRole() === "owner" ? "" : ` You can give up to ${MANAGER_MAX_DISCOUNT}% off; the owner creates anything bigger.`);
+    createSection.appendChild(codeNote);
     wrapper.appendChild(createSection);
 
     function buildDiscountCodeSection(title, items) {

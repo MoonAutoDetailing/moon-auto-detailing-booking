@@ -4,7 +4,8 @@ import { applyDiscountToPricing } from "../../lib/discount.js";
 import { getServiceClient } from "../_supabase.js";
 
 /**
- * POST: { code, base_price, travel_fee, subscription_mode }.
+ * POST: { code, base_price, add_ons_total?, travel_fee, subscription_mode }.
+ * The code comes off base_price (the service) only, not the add-ons.
  * Returns preview-safe pricing; does not trust client discount amount or total.
  */
 export default async function handler(req, res) {
@@ -26,6 +27,7 @@ export default async function handler(req, res) {
     const codeRaw = body.code;
     const basePrice = Number(body.base_price);
     const travelFee = Number(body.travel_fee);
+    const addOnsTotal = Number(body.add_ons_total ?? 0);
     const subscriptionMode = body.subscription_mode === true || body.subscription_mode === "1";
 
     if (subscriptionMode) {
@@ -48,14 +50,15 @@ export default async function handler(req, res) {
       });
     }
 
-    if (!Number.isFinite(basePrice) || basePrice < 0 || !Number.isFinite(travelFee) || travelFee < 0) {
+    if (!Number.isFinite(basePrice) || basePrice < 0 || !Number.isFinite(travelFee) || travelFee < 0 || !Number.isFinite(addOnsTotal) || addOnsTotal < 0) {
       return res.status(200).json({ valid: false, reason: "invalid_inputs" });
     }
 
     const { base_price, travel_fee, discount_amount, total_price } = applyDiscountToPricing(
       basePrice,
       travelFee,
-      discount.percent_off
+      discount.percent_off,
+      addOnsTotal
     );
 
     return res.status(200).json({
