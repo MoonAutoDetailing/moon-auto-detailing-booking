@@ -81,9 +81,28 @@ export default async function handler(req, res) {
       return res.status(200).json({ path, upload_url: data.signedUrl });
     }
 
+    const CLOSED = "This report is closed. Talk to the owner.";
     const savePhotos = async (incidentId, paths) => {
       for (const storage_path of paths) {
         await insertOnce(sb.from("incident_photos").insert({ incident_id: incidentId, staff_id: staff.id, storage_path }));
+      }
+    };
+    /** Facts or photos added after the report was filed: recorded in its history. */
+    const addTo = async (incident, note, photos) => {
+      await savePhotos(incident.id, photos);
+      const { error: uErr } = await sb.from("incident_updates").insert({
+        incident_id: incident.id,
+        staff_id: staff.id,
+        author_name: staff.full_name,
+        note: note || `Added ${photos.length} photo${photos.length === 1 ? "" : "s"}`,
+        // What's added to an injury report may be about someone's health.
+        owner_only: isInjury(incident),
+      });
+      if (uErr) throw uErr;
+      // Back to unread for the owner: a hospital visit added later can start a reporting deadline.
+      if (staff.role !== "owner") {
+        const { error: rErr } = await sb.from("incident_reports").update({ owner_read_at: null }).eq("id", incident.id);
+        if (rErr) throw rErr;
       }
     };
 
@@ -102,7 +121,16 @@ export default async function handler(req, res) {
       if (sErr) throw sErr;
       // If the connection drops in here, sending again fills in whatever is missing.
       if (injury) await insertOnce(sb.from("incident_private").insert({ incident_id: saved.id, ...injury }));
-      await savePhotos(saved.id, photos);
+      const { data: have, error: hErr } = await sb.from("incident_photos").select("storage_path").eq("incident_id", saved.id);
+      if (hErr) throw hErr;
+      const missing = photos.filter((p) => !have.some((h) => h.storage_path === p));
+      if (missing.length) {
+        if (saved.status === "closed") return res.status(409).json({ error: CLOSED });
+        // Someone has already read or worked on it, so late photos count as an addition.
+        const handled = staff.role !== "owner" && (saved.status !== "new" || saved.owner_read_at);
+        if (handled) await addTo(saved, null, missing);
+        else await savePhotos(saved.id, missing);
+      }
       const alerted = !!saved.alerted_at || (await alertReviewers(sb, saved, staff));
       return res.status(201).json({ id: saved.id, number: saved.number, alerted });
     }
@@ -113,24 +141,10 @@ export default async function handler(req, res) {
         .from("incident_reports").select("*").eq("id", body.id).eq("reported_by", staff.id).maybeSingle();
       if (iErr) throw iErr;
       if (!incident) return res.status(404).json({ error: "Report not found" });
-      if (incident.status === "closed") return res.status(409).json({ error: "This report is closed. Talk to the owner." });
+      if (incident.status === "closed") return res.status(409).json({ error: CLOSED });
       const { error, note, photos } = parseAddition(body, staff.id);
       if (error) return res.status(400).json({ error });
-      await savePhotos(incident.id, photos);
-      const { error: uErr } = await sb.from("incident_updates").insert({
-        incident_id: incident.id,
-        staff_id: staff.id,
-        author_name: staff.full_name,
-        note: note || `Added ${photos.length} photo${photos.length === 1 ? "" : "s"}`,
-        // What's added to an injury report may be about someone's health.
-        owner_only: isInjury(incident),
-      });
-      if (uErr) throw uErr;
-      // Back to unread for the owner: a hospital visit added later can start a reporting deadline.
-      if (staff.role !== "owner") {
-        const { error: rErr } = await sb.from("incident_reports").update({ owner_read_at: null }).eq("id", incident.id);
-        if (rErr) throw rErr;
-      }
+      await addTo(incident, note, photos);
       return res.status(201).json({ ok: true });
     }
 

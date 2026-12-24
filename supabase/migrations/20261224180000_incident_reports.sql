@@ -98,10 +98,54 @@ revoke all on public.incident_reports, public.incident_private, public.incident_
 grant select, insert, update on public.incident_reports, public.incident_private to service_role;
 grant select, insert on public.incident_photos, public.incident_updates to service_role;
 
+-- Saves a follow-up in one transaction: the report, the owner's private fields and the history
+-- all go in, or none do. Returns false when someone else saved first (version moved on).
+create or replace function public.incident_follow_up(
+  p_id uuid, p_version integer, p_update jsonb, p_private jsonb, p_logs jsonb
+) returns boolean
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  r public.incident_reports;
+  p public.incident_private;
+begin
+  select * into r from public.incident_reports where id = p_id and version = p_version for update;
+  if not found then return false; end if;
+
+  r := jsonb_populate_record(r, p_update); -- fields not in p_update keep their value
+  update public.incident_reports set
+    status = r.status, severity = r.severity, instructions_used = r.instructions_used, root_cause = r.root_cause,
+    restriction = r.restriction, corrective_actions = r.corrective_actions, responsible = r.responsible,
+    follow_up_on = r.follow_up_on, return_criteria = r.return_criteria, closure_evidence = r.closure_evidence,
+    closed_at = r.closed_at, closed_by = r.closed_by, version = p_version + 1, updated_at = now()
+  where id = p_id;
+
+  if p_private is not null then
+    insert into public.incident_private (incident_id) values (p_id) on conflict (incident_id) do nothing;
+    select * into p from public.incident_private where incident_id = p_id;
+    p := jsonb_populate_record(p, p_private);
+    update public.incident_private set
+      carrier_notified_on = p.carrier_notified_on, osha_status = p.osha_status,
+      osha_reported_on = p.osha_reported_on, claim_notes = p.claim_notes, updated_at = now()
+    where incident_id = p_id;
+  end if;
+
+  insert into public.incident_updates (incident_id, staff_id, author_name, changes, owner_only)
+  select p_id, l.staff_id, l.author_name, l.changes, l.owner_only
+  from jsonb_to_recordset(p_logs) as l (staff_id uuid, author_name text, changes jsonb, owner_only boolean);
+  return true;
+end;
+$$;
+revoke all on function public.incident_follow_up(uuid, integer, jsonb, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public.incident_follow_up(uuid, integer, jsonb, jsonb, jsonb) to service_role;
+
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('incident-media', 'incident-media', false, 10485760, array['image/jpeg', 'image/png', 'image/webp', 'image/heic'])
 on conflict (id) do nothing;
 
--- To undo (only while there are no reports to keep): drop table public.incident_updates,
+-- To undo (only while there are no reports to keep): drop function
+-- public.incident_follow_up(uuid, integer, jsonb, jsonb, jsonb); drop table public.incident_updates,
 -- public.incident_photos, public.incident_private, public.incident_reports; then delete the
 -- empty incident-media bucket in Storage.

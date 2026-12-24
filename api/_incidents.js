@@ -228,8 +228,6 @@ export function parseFollowUp(body, { actor, incident, priv = null, now = new Da
       ...next,
       closed_at: closed ? now.toISOString() : null,
       closed_by: closed && isUuid(actor.id) ? actor.id : null,
-      version: incident.version + 1,
-      updated_at: now.toISOString(),
     },
     updatePrivate: Object.keys(nextPrivate).length ? nextPrivate : null,
     changes,
@@ -241,7 +239,7 @@ export function parseFollowUp(body, { actor, incident, priv = null, now = new Da
 /* ---------------- database helpers ---------------- */
 
 /** True when the incident tables aren't in this database yet (migration not applied). */
-export const isNotSetUp = (err) => ["42P01", "PGRST205"].includes(err?.code);
+export const isNotSetUp = (err) => ["42P01", "PGRST202", "PGRST205"].includes(err?.code);
 export const NOT_SET_UP = "Incident reporting isn't switched on yet. Call the owner or a manager now.";
 
 export async function signPhotos(sb, rows) {

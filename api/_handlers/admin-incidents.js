@@ -100,28 +100,19 @@ export default async function handler(req, res) {
       const { error, update, updatePrivate, changes, privateChanges } = parseFollowUp(body, { actor, incident: row, priv });
       if (error) return res.status(400).json({ error });
 
-      const { data: saved, error: uErr } = await sb
-        .from("incident_reports").update(update).eq("id", row.id).eq("version", row.version).select("*").maybeSingle();
-      if (uErr) throw uErr;
-      if (!saved) return res.status(409).json({ error: stale });
-
-      if (updatePrivate) {
-        const { error: pErr } = priv
-          ? await sb.from("incident_private").update({ ...updatePrivate, updated_at: update.updated_at }).eq("incident_id", row.id)
-          : await sb.from("incident_private").insert({ incident_id: row.id, ...updatePrivate });
-        if (pErr) throw pErr;
-      }
       const log = (ch, owner_only) => ({
-        incident_id: row.id, staff_id: isUuid(actor.id) ? actor.id : null, author_name: actor.name, changes: ch, owner_only,
+        staff_id: isUuid(actor.id) ? actor.id : null, author_name: actor.name, changes: ch, owner_only,
       });
       const logs = [];
       if (Object.keys(changes).length) logs.push(log(changes, false));
       if (Object.keys(privateChanges).length) logs.push(log(privateChanges, true));
-      if (logs.length) {
-        const { error: lErr } = await sb.from("incident_updates").insert(logs);
-        if (lErr) throw lErr;
-      }
-      return res.status(200).json({ incident: await detail(saved) });
+      // One transaction, so a report is never closed without its private fields and history.
+      const { data: saved, error: uErr } = await sb.rpc("incident_follow_up", {
+        p_id: row.id, p_version: row.version, p_update: update, p_private: updatePrivate, p_logs: logs,
+      });
+      if (uErr) throw uErr;
+      if (!saved) return res.status(409).json({ error: stale });
+      return res.status(200).json({ incident: await detail(await load(row.id)) });
     }
 
     return res.status(405).json({ error: "Method not allowed" });

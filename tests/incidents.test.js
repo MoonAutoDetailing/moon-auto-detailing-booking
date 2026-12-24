@@ -21,11 +21,12 @@ const PEOPLE = {
 };
 const JOB = id(6);
 
-let sb, emails, emailWorks, missingTables;
+let sb, emails, emailWorks, missingTables, rpcFails;
 beforeEach(() => {
   emails = [];
   emailWorks = true;
   missingTables = false;
+  rpcFails = false;
   const fake = createFakeSupabase({ staff: Object.values(PEOPLE), bookings: [{ id: JOB, scheduled_start: "2026-12-24T15:00:00Z", customers: { full_name: "Casey Customer" }, vehicles: { vehicle_make: "Honda" } }] });
   let number = 0;
   sb = {
@@ -38,6 +39,22 @@ beforeEach(() => {
         q.insert = (row) => insert({ number: ++number, status: "new", version: 1, ...row }); // database defaults
       }
       return q;
+    },
+    // Same contract as the database function: everything is saved, or nothing.
+    async rpc(name, { p_id, p_version, p_update, p_private, p_logs }) {
+      assert.equal(name, "incident_follow_up");
+      if (rpcFails) return { data: null, error: { message: "db down" } };
+      const row = fake.tables.incident_reports.find((r) => r.id === p_id && r.version === p_version);
+      if (!row) return { data: false, error: null };
+      Object.assign(row, p_update, { version: p_version + 1 });
+      if (p_private) {
+        const all = (fake.tables.incident_private ||= []);
+        let priv = all.find((x) => x.incident_id === p_id);
+        if (!priv) all.push((priv = { incident_id: p_id }));
+        Object.assign(priv, p_private);
+      }
+      for (const l of p_logs) await fake.from("incident_updates").insert({ incident_id: p_id, ...l });
+      return { data: true, error: null };
     },
     storage: {
       from: (bucket) => ({
@@ -163,6 +180,34 @@ test("sending the same report again saves it once, fills gaps and alerts once", 
   assert.equal(sb.tables.incident_private.length, 1);
   assert.equal(sb.tables.incident_photos.length, 1);
   assert.equal(emails.filter((e) => e.to === "owner@example.com").length, 1);
+});
+
+test("re-sending with new photos can't change a closed report, and shows up as an addition once it's been read", async () => {
+  const body = { ...base, client_key: key(), photos: [photoOf("emp")] };
+  const send = (photos) => call(staffIncidents, "emp", "POST", { body: { ...body, photos } });
+  const r = (await send(body.photos)).body;
+  await open("owner", r.id);
+  assert.equal((await send(body.photos)).statusCode, 201, "an unchanged retry adds nothing");
+  assert.equal((sb.tables.incident_updates || []).length, 0);
+  const two = [...body.photos, photoOf("emp")];
+  assert.equal((await send(two)).statusCode, 201);
+  assert.equal(sb.tables.incident_updates.length, 1);
+  assert.equal((await call(adminIncidents, "owner", "GET")).body.incidents[0].unread, true);
+
+  await save("owner", { id: r.id, version: 1, severity: "S1", root_cause: "a", corrective_actions: "b", closure_evidence: "c", status: "closed" });
+  assert.equal((await send(two)).statusCode, 201);
+  assert.equal((await send([...two, photoOf("emp")])).statusCode, 409);
+  assert.equal(sb.tables.incident_photos.length, 2);
+});
+
+test("a failed save leaves the report open and can be retried as is", async () => {
+  const r = await file("emp", injury);
+  const body = { id: r.id, version: 1, severity: "S1", root_cause: "a", corrective_actions: "b", closure_evidence: "c", private: { osha_status: "not_required" }, status: "closed" };
+  rpcFails = true;
+  assert.equal((await save("owner", body)).statusCode, 500);
+  assert.equal((await open("owner", r.id)).body.incident.status, "new");
+  rpcFails = false;
+  assert.equal((await save("owner", body)).body.incident.status, "closed");
 });
 
 test("the alert email says nothing about who, where or what; a failed one is reported honestly", async () => {
