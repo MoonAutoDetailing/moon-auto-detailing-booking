@@ -37,10 +37,10 @@ export function attentionItems(c, { isOwner }) {
   }
   if (c.payrollOwnerNeeded && isOwner) {
     items.push({ key: "payroll", icon: "payroll", view: "payroll", tone: "info",
-      title: "Last week's payroll needs your approval", detail: "The crew's pay is signed off; managers' pay is yours to approve" });
+      title: "Last week's payroll needs your approval", detail: "The crew's hours are signed off; the pay is yours to approve" });
   } else if (c.payrollReady) {
     items.push({ key: "payroll", icon: "payroll", view: "payroll", tone: "info",
-      title: "Last week's payroll is ready to approve", detail: `${c.payrollHours.toFixed(1)} hours clocked` });
+      title: isOwner ? "Last week's payroll is ready to approve" : "Last week's hours are ready to sign off", detail: `${c.payrollHours.toFixed(1)} hours clocked` });
   }
   if (c.drafts) {
     items.push({ key: "drafts", icon: "send", view: "schedule", tone: "info",
@@ -113,7 +113,7 @@ export default async function handler(req, res) {
       expenseReport: !lastReport && counted.length
         ? { count: counted.length, total: counted.reduce((t, x) => t + Math.round(Number(x.amount) * 100), 0) / 100 }
         : null,
-      // A manager's sign-off covers the crew; the owner finishes weeks that include managers' pay.
+      // A manager signs off the hours; the owner approves the pay.
       payrollReady: payrollHours > 0 && (!lastRun || (lastRun.status === "draft" && !lastRun.crew_approved_at)),
       payrollOwnerNeeded: !!lastRun && lastRun.status === "draft" && !!lastRun.crew_approved_at,
       payrollHours,

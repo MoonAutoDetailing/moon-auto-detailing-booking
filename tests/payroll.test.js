@@ -2,16 +2,18 @@
 // CSV, and the business summary.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { splitCents, computePayroll, payrollCsv, summarizeBusiness } from "../api/_payroll.js";
+import { splitCents, computePayroll, payrollCsv, summarizeBusiness, managerLaborView } from "../api/_payroll.js";
 import { payWeek } from "../api/_timeclock.js";
 
 const week = payWeek("2026-11-11"); // Mon Nov 9 – Sun Nov 15
 const settings = { weeklyOvertimeHours: 40, overtimeMultiplier: 1.5, radiusM: 400 };
 const now = new Date("2026-11-20T00:00:00Z");
 const staff = [
-  { id: "ann", full_name: "Ann Lee", hourly_rate: 20 },
-  { id: "bob", full_name: "Bob Ray", hourly_rate: "18.50" },
-  { id: "cy", full_name: "Cy Park", hourly_rate: null },
+  { id: "ann", full_name: "Ann Lee", hourly_rate: 20, role: "employee" },
+  { id: "bob", full_name: "Bob Ray", hourly_rate: "18.50", role: "employee" },
+  { id: "cy", full_name: "Cy Park", hourly_rate: null, role: "employee" },
+  { id: "mo", full_name: "Mo Diaz", hourly_rate: 30, role: "manager" },
+  { id: "ow", full_name: "Ola West", hourly_rate: 40, role: "owner" },
 ];
 // Each day 13:00–22:00 UTC = 9 hours.
 const shift = (who, day, hours = 9, extra = {}) => {
@@ -60,6 +62,40 @@ test("tips split evenly between the crew on each job; unassigned tips are report
   assert.equal(Math.round((ann.tips + bob.tips) * 100), 3501);
   assert.deepEqual(ann.details.tip_jobs, [{ booking_id: "b1", share: 12.5 }, { booking_id: "b2", share: 5.01 }]);
   assert.deepEqual(r.unassigned_tips, [{ booking_id: "b3", tip: 15 }]);
+});
+
+test("a tip on a job with a manager, the owner or an unknown person is held, never split", () => {
+  const r = computePayroll({
+    week, staff, settings, now,
+    tipJobs: [
+      { booking_id: "m", tip: 30, staff_ids: ["mo", "ann"], scheduled_start: "2026-11-10T14:00:00Z" },
+      { booking_id: "o", tip: 12.5, staff_ids: ["ow"] },
+      { booking_id: "u", tip: 8, staff_ids: ["ann", "gone"] },
+      { booking_id: "ok", tip: 10, staff_ids: ["ann", "bob"] },
+    ],
+  });
+  assert.deepEqual(r.held_tips.map((t) => [t.booking_id, t.tip, t.people]), [
+    ["m", 30, ["Ann Lee", "Mo Diaz"]], ["o", 12.5, ["Ola West"]], ["u", 8, ["Ann Lee", "Former staff"]],
+  ]);
+  assert.deepEqual(r.lines.map((l) => [l.staff_id, l.tips]), [["ann", 5], ["bob", 5]]);
+  assert.equal(r.totals.tips, 10);
+});
+
+test("manager labor view: totals only, after approval, and never when it would expose one person", () => {
+  const line = (staff_id, regular_pay, overtime_pay = 0) => ({ staff_id, regular_pay, overtime_pay, tips: 99, reimbursements: 99 });
+  const lines = [line("ann", 100), line("bob", 80, 20), line("mo", 50)];
+  const extra = {
+    jobs: [{ amount_collected: 600 }],
+    directCosts: [{ expense_type: "Direct Cost", amount: 40 }, { expense_type: "Operating Expense", amount: 500 }],
+  };
+  assert.deepEqual(managerLaborView({ lines, approved: true, viewerId: "mo", ...extra }), {
+    available: true, labor_cost: 250, collected: 600, direct_costs: 40, estimated_job_profit: 310,
+  });
+  const hidden = [
+    managerLaborView({ lines, approved: false, viewerId: "mo", ...extra }),
+    managerLaborView({ lines: [lines[0], lines[2], line("cy", 0)], approved: true, viewerId: "mo", ...extra }),
+  ];
+  for (const v of hidden) assert.deepEqual(Object.keys(v), ["available", "reason"]);
 });
 
 test("pay-backs are added and listed; warnings for missing rate and open entries", () => {

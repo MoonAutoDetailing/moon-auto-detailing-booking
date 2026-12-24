@@ -1,5 +1,5 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { serviceClient, parseBody, canManageWorkOf } from "../_staffAuth.js";
+import { serviceClient, parseBody, canManageWorkOf, staffForViewer } from "../_staffAuth.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { isIsoDate } from "../_jobs.js";
 import { payWeek, summarizeWeek, parseEntryEdit } from "../_timeclock.js";
@@ -11,7 +11,7 @@ const COLS =
 /**
  * Time clock (owner / manager).
  * GET    ?week=YYYY-MM-DD → that Monday–Sunday: per-person entries, totals, overtime and flags,
- *        plus who is on the clock right now.
+ *        plus who is on the clock right now. Pay rates are included for the owner only.
  * POST   { staff_id, clock_in_at, clock_out_at?, notes?, reason } → add a missed entry
  * PATCH  { id, clock_in_at?, clock_out_at?, notes?, reason } → correct an entry
  * DELETE ?id&reason → void an entry (kept for history)
@@ -63,7 +63,7 @@ export default async function handler(req, res) {
           const mine = inWeek.filter((e) => e.staff_id === s.id);
           if (!s.active && !mine.length) return null;
           return {
-            staff: { id: s.id, full_name: s.full_name, role: s.role, hourly_rate: s.hourly_rate },
+            staff: staffForViewer(actor, { id: s.id, full_name: s.full_name, role: s.role, hourly_rate: s.hourly_rate }),
             can_edit: canManageWorkOf(actor, s),
             summary: summarizeWeek(mine, week),
             entries: mine.map((e) => ({ ...e, verified_by_name: names.get(e.verified_by) || null, edits: editCounts.get(e.id) || 0 })),

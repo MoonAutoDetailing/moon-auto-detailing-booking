@@ -31,7 +31,7 @@ export async function loadPayroll(sb, week, { staffId = null, now = new Date(), 
       entriesQ,
       sb
         .from("bookings")
-        .select("id, customer_notes, job_payments ( tip_amount ), booking_staff ( staff_id )")
+        .select("id, scheduled_start, customer_notes, job_payments ( tip_amount ), booking_staff ( staff_id )")
         .eq("status", "completed")
         .gte("scheduled_start", week.startISO)
         .lt("scheduled_start", week.endISO),
@@ -49,10 +49,37 @@ export async function loadPayroll(sb, week, { staffId = null, now = new Date(), 
     .filter((b) => !TEST_NOTE.test(b.customer_notes || ""))
     .map((b) => ({
       booking_id: b.id,
+      scheduled_start: b.scheduled_start,
       tip: (b.job_payments || []).reduce((t, p) => t + Number(p.tip_amount || 0), 0),
       staff_ids: (b.booking_staff || []).map((x) => x.staff_id),
     }));
   if (staffId) tipJobs = tipJobs.filter((j) => j.staff_ids.includes(staffId));
 
   return computePayroll({ week, staff: staff || [], entries: inWeek, tipJobs, reimbursements, now });
+}
+
+/** What the week's completed jobs collected and its approved direct costs (for job profit). */
+export async function loadWeekJobMoney(sb, week) {
+  const [{ data: jobs, error: jErr }, { data: directCosts, error: eErr }] = await Promise.all([
+    sb
+      .from("bookings")
+      .select("id, customer_notes, job_payments ( amount_collected )")
+      .eq("status", "completed")
+      .gte("scheduled_start", week.startISO)
+      .lt("scheduled_start", week.endISO),
+    sb
+      .from("expenses")
+      .select("expense_type, amount")
+      .eq("status", "approved")
+      .eq("expense_type", "Direct Cost")
+      .gte("expense_date", week.weekStart)
+      .lte("expense_date", week.weekEnd),
+  ]);
+  for (const e of [jErr, eErr]) if (e) throw e;
+  return {
+    jobs: (jobs || [])
+      .filter((b) => !TEST_NOTE.test(b.customer_notes || ""))
+      .map((b) => ({ amount_collected: (b.job_payments || []).reduce((t, p) => t + Number(p.amount_collected || 0), 0) })),
+    directCosts: directCosts || [],
+  };
 }

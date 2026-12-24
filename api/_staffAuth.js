@@ -87,6 +87,18 @@ export function canManageWorkOf(actor, target) {
   return actor?.role === "manager" && target?.role === "employee" && target.id !== actor.id;
 }
 
+/** Only the owner sees anyone's individual pay rate or pay in the admin (IMP-036). */
+export function canSeePay(actor) {
+  return actor?.role === "owner";
+}
+
+/** A staff row as this person may see it: hourly_rate is removed unless they may see pay. */
+export function staffForViewer(actor, row) {
+  if (canSeePay(actor) || !row) return row;
+  const { hourly_rate, ...rest } = row;
+  return rest;
+}
+
 /* ---------------- tokens ---------------- */
 
 function sign(data, secret) {

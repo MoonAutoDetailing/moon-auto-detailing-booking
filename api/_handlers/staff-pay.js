@@ -8,7 +8,8 @@ const blank = { regular_hours: 0, overtime_hours: 0, regular_pay: 0, overtime_pa
 
 /**
  * GET → the signed-in person's pay: this week so far and last week (estimates until
- * approved), plus approved/paid weeks from payroll.
+ * approved), plus approved/paid weeks from payroll. tips_on_hold counts jobs whose tip isn't in
+ * these numbers because a manager or the owner was on the job; the owner settles those.
  */
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
@@ -27,7 +28,7 @@ export default async function handler(req, res) {
     const estimate = async (week) => {
       const r = await loadPayroll(sb, week, { staffId: staff.id });
       const { details, staff_id, full_name, ...line } = r.lines.find((l) => l.staff_id === staff.id) || blank;
-      return { start: week.weekStart, end: week.weekEnd, ...blank, ...line };
+      return { start: week.weekStart, end: week.weekEnd, ...blank, ...line, tips_on_hold: r.held_tips.length };
     };
 
     const [current, previous, { data: history, error }] = await Promise.all([
@@ -57,7 +58,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       rate: staff.hourly_rate != null ? Number(staff.hourly_rate) : null,
       this_week: current,
-      last_week: lastWeekFrozen || { ...previous, status: "estimate" },
+      last_week: lastWeekFrozen ? { ...lastWeekFrozen, tips_on_hold: previous.tips_on_hold } : { ...previous, status: "estimate" },
       history: paidWeeks,
     });
   } catch (err) {

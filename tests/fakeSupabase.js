@@ -53,6 +53,7 @@ export function createFakeSupabase(seed = {}) {
     neq(c, v) { this.filters.push((r) => r[c] !== v); return this; }
     in(c, vs) { this.filters.push((r) => vs.includes(r[c])); return this; }
     is(c, v) { this.filters.push((r) => (v === null ? r[c] == null : r[c] === v)); return this; }
+    not(c, op, v) { if (op !== "is" || v !== null) throw new Error("unsupported not()"); this.filters.push((r) => r[c] != null); return this; }
     gt(c, v) { this.filters.push((r) => r[c] != null && r[c] > v); return this; }
     gte(c, v) { this.filters.push((r) => r[c] != null && r[c] >= v); return this; }
     lt(c, v) { this.filters.push((r) => r[c] != null && r[c] < v); return this; }

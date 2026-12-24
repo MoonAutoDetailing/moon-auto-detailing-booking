@@ -1,7 +1,9 @@
 // Weekly payroll math. Pure: the handler loads the week's data and passes it in.
 //
 // Pay per person = hourly rate × regular hours + rate × overtime multiplier × overtime hours
-//                + tips (each job's tip split evenly between the people who worked it)
+//                + tips (split evenly when only employees are recorded on the job; if a manager
+//                  or the owner is recorded, nobody gets an automatic share: the whole tip is
+//                  listed in held_tips for the owner to settle)
 //                + pay-backs (approved own-money expenses not yet reimbursed).
 // Money is handled in cents so splits and totals always add up exactly.
 
@@ -20,11 +22,11 @@ export function splitCents(totalCents, n) {
 
 /**
  * @param week        payWeek() result
- * @param staff       [{ id, full_name, hourly_rate, active }]
+ * @param staff       [{ id, full_name, hourly_rate, role, active }]
  * @param entries     time_entries rows (voided ones are ignored)
  * @param tipJobs     [{ booking_id, tip, staff_ids: [...] }] completed jobs in the week
  * @param reimbursements [{ id, staff_id, amount }]
- * @returns { lines, unassigned_tips, totals }
+ * @returns { lines, unassigned_tips, held_tips, totals }
  */
 export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbursements = [], settings = clockSettings(), now = new Date() }) {
   const byStaff = new Map();
@@ -35,13 +37,25 @@ export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbu
 
   for (const e of entries) if (!e.voided_at) line(e.staff_id).hoursEntries.push(e);
 
+  const names = new Map(staff.map((s) => [s.id, s]));
   const unassigned = [];
+  const held = [];
   for (const j of tipJobs) {
     const tip = cents(j.tip);
     if (tip <= 0) continue;
     const people = [...new Set(j.staff_ids || [])].sort();
     if (!people.length) {
       unassigned.push({ booking_id: j.booking_id, tip: dollars(tip) });
+      continue;
+    }
+    // Anyone whose role isn't clearly "employee" stops the automatic split.
+    if (people.some((id) => names.get(id)?.role !== "employee")) {
+      held.push({
+        booking_id: j.booking_id,
+        scheduled_start: j.scheduled_start || null,
+        tip: dollars(tip),
+        people: people.map((id) => names.get(id)?.full_name || "Former staff"),
+      });
       continue;
     }
     splitCents(tip, people.length).forEach((share, i) => {
@@ -57,7 +71,6 @@ export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbu
     l.expenseIds.push(r.id);
   }
 
-  const names = new Map(staff.map((s) => [s.id, s]));
   const lines = [...byStaff.entries()].map(([staffId, l]) => {
     const person = names.get(staffId) || { full_name: "Former staff", hourly_rate: null };
     const summary = summarizeWeek(l.hoursEntries, week, { now, settings });
@@ -93,6 +106,7 @@ export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbu
   return {
     lines,
     unassigned_tips: unassigned,
+    held_tips: held,
     totals: {
       hours: Math.round(lines.reduce((t, l) => t + l.regular_hours + l.overtime_hours, 0) * 100) / 100,
       wages: dollars(lines.reduce((t, l) => t + cents(l.regular_pay) + cents(l.overtime_pay), 0)),
@@ -101,6 +115,27 @@ export function computePayroll({ week, staff, entries = [], tipJobs = [], reimbu
       total: sum("total"),
     },
   };
+}
+
+/**
+ * What a manager may see of a week's pay: total labor cost and the estimated profit on its
+ * jobs (collected − labor − direct costs), never a person's rate or pay. The figures are left
+ * out, with a reason, until the owner has approved the week (so correcting a time entry can't
+ * be used to work out a rate) and when fewer than two people other than the viewer were paid
+ * wages (the total would give away one person's pay).
+ */
+export function managerLaborView({ lines = [], approved, viewerId, jobs = [], directCosts = [] }) {
+  if (!approved) return { available: false, reason: "Labor cost appears once the owner approves this week's payroll." };
+  const wages = (l) => cents(l.regular_pay) + cents(l.overtime_pay);
+  if (lines.filter((l) => l.staff_id !== viewerId && wages(l) > 0).length < 2) {
+    return { available: false, reason: "Too few people worked this week to show a total without revealing someone's pay." };
+  }
+  const s = summarizeBusiness({
+    jobs,
+    expenses: directCosts.filter((e) => e.expense_type === "Direct Cost"),
+    laborCost: dollars(lines.reduce((t, l) => t + wages(l), 0)),
+  });
+  return { available: true, labor_cost: s.labor, collected: s.revenue, direct_costs: s.expenses, estimated_job_profit: s.profit };
 }
 
 /** CSV for the accountant / payroll service. */

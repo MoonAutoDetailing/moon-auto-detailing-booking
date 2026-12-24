@@ -3022,7 +3022,7 @@ function showPaymentModal(b, opts) {
     }
     const workedBy = [...crewBox.querySelectorAll("input[type=checkbox]:checked")].map((c) => c.value);
     if (tip > 0 && !workedBy.length && crewBox.querySelector("input[type=checkbox]")) {
-      errorEl.textContent = "Pick who worked this job so the tip goes into their pay.";
+      errorEl.textContent = "Pick who worked this job so the tip is recorded with the right people.";
       errorEl.classList.add("show");
       return;
     }
@@ -3062,7 +3062,8 @@ function showPaymentModal(b, opts) {
 }
 
 
-// Active team for the "Who worked this job" checkboxes; tips are split between the people ticked.
+// Active team for the "Who worked this job" checkboxes; payroll splits tips between them
+// only when everyone ticked is an employee.
 let paymentCrewCache = null;
 async function loadPaymentCrew(box) {
   box.innerHTML = `<span class="pmt-crew-note">Loading team…</span>`;
@@ -5533,7 +5534,7 @@ function renderView(viewName) {
           <div class="ux-stats">
             ${stat("Collected", $(t.collected), `${t.jobs} job${t.jobs === 1 ? "" : "s"} done`)}
             ${d.week.start >= d.this_week ? stat("Still to collect", $(t.still_to_collect), `${t.jobs_remaining} job${t.jobs_remaining === 1 ? "" : "s"} left`) : stat("Average ticket", $(t.average_ticket))}
-            ${t.short ? stat("Under job price", $(t.short), "follow up", true) : stat("Tips to crew", $(t.tips))}
+            ${t.short ? stat("Under job price", $(t.short), "follow up", true) : stat("Tips recorded", $(t.tips))}
           </div>
           ${methods.length ? `<div class="ux-chips">${methods.map(([m, v]) => `<span class="ux-chip">${esc(m)} <strong>${$(v)}</strong></span>`).join("")}</div>` : ""}
           <div class="ux-table-wrap">
@@ -5583,7 +5584,58 @@ function renderView(viewName) {
       return d;
     }
 
+    // Managers: hours to sign off, plus total labor cost and job profit. The server sends no
+    // individual pay for this view.
+    function renderManager(d) {
+      const isCurrentWeek = d.week.start >= d.this_week;
+      const signed = !!d.run.crew_approved_at;
+      const draft = d.run.status === "draft";
+      const L = d.labor;
+      wrapper.className = "ux-page";
+      wrapper.innerHTML = "";
+      wrapper.appendChild(uxPager({
+        label: uxWeekLabel(d.week.start, d.week.end),
+        onPrev: () => { weekDate = uxShiftDate(d.week.start, -7); load(); },
+        onNext: () => { weekDate = uxShiftDate(d.week.start, 7); load(); },
+        onReset: () => { weekDate = null; load(); },
+        resetLabel: "Last week"
+      }));
+      wrapper.insertAdjacentHTML("beforeend", `
+        <section class="ux-card">
+          <div class="ux-card-head">
+            <div><h3>${draft ? (signed ? "Hours signed off" : "Hours to sign off") : d.run.status === "paid" ? "Paid" : "Approved by the owner"}</h3>
+              <small>${!draft ? "" : signed ? `Signed off by ${esc(String(d.run.crew_approved_by || "").replace(/ \(.*\)$/, ""))}. The owner approves the pay.` : isCurrentWeek ? "This week isn't over yet." : "Check the hours and warnings, then sign off. The owner approves the pay."}</small></div>
+            <div class="ux-card-figure">${h(d.people.reduce((t, p) => t + p.regular_hours + p.overtime_hours, 0))}<span>hours</span></div>
+          </div>
+          ${draft && !signed ? `<div class="ux-form-actions"><button type="button" class="ux-btn ux-btn-primary" data-signoff ${isCurrentWeek || !d.people.length ? "disabled" : ""}>Sign off hours</button></div>` : ""}
+        </section>
+        ${L.available ? `<div class="ux-stats">
+          <div class="ux-stat"><span>Labor cost</span><strong>${$(L.labor_cost)}</strong><span>everyone, total</span></div>
+          <div class="ux-stat"><span>Collected</span><strong>${$(L.collected)}</strong><span>completed jobs</span></div>
+          <div class="ux-stat"><span>Job profit (est.)</span><strong>${L.estimated_job_profit < 0 ? "-" : ""}${$(Math.abs(L.estimated_job_profit))}</strong><span>after ${$(L.direct_costs)} direct costs</span></div>
+        </div>` : `<p class="ux-footnote">${esc(L.reason)}</p>`}
+        <div class="ux-table-wrap">
+          <table class="ux-table">
+            <thead><tr><th>Name</th><th>Reg. hrs</th><th>OT hrs</th></tr></thead>
+            <tbody>${d.people.length ? d.people.map(p => `
+              <tr>
+                <td>${esc(p.full_name)}${p.warnings.length ? `<div class="ux-flags" style="margin:4px 0 0;font-size:12px;">${p.warnings.map(w => `<div>${icon("alert", 13)} ${esc(w)}</div>`).join("")}</div>` : ""}</td>
+                <td data-label="Regular hours">${h(p.regular_hours)}</td>
+                <td data-label="Overtime hours" class="${p.overtime_hours ? "ux-warn-text" : ""}">${h(p.overtime_hours)}</td>
+              </tr>`).join("") : `<tr><td>No hours this week.</td></tr>`}</tbody>
+          </table>
+        </div>
+        ${d.recent.length ? `<div><div class="ux-list-title">Recent weeks</div><div class="ux-chips">${d.recent.map(r => `<button type="button" class="ux-chip" data-week="${esc(r.week_start)}">${esc(fmtD(r.week_start))} · ${esc(r.status)}</button>`).join("")}</div></div>` : ""}
+        <p class="ux-footnote">Job profit is an estimate: collected minus labor and direct costs. It leaves out overhead and taxes. Individual pay is visible to the owner only.</p>`);
+      wrapper.querySelectorAll("[data-week]").forEach(b => (b.onclick = () => { weekDate = b.dataset.week; load(); }));
+      wrapper.querySelector("[data-signoff]")?.addEventListener("click", async () => {
+        try { await call("POST", "/api/admin-payroll", { week: d.week.start, action: "approve" }); showAdminBanner("Hours signed off. The owner approves the pay.", "success"); load(); }
+        catch (err) { showAdminBanner(err.message, "error"); }
+      });
+    }
+
     function render(d) {
+      if (d.view === "manager") return renderManager(d);
       const st = STATUS[d.run.status] || STATUS.draft;
       const isCurrentWeek = d.week.start >= d.this_week;
       const shift = (n) => { const x = new Date(d.week.start + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -5603,23 +5655,18 @@ function renderView(viewName) {
           <div class="ux-card-head">
             <div><h3><span class="ux-pill ${statusTone} plain">${esc(st[0])}</span></h3>
               <small>${d.run.approved_at ? `Approved ${esc(new Date(d.run.approved_at).toLocaleDateString())} by ${esc(String(d.run.approved_by || "").replace(/ \(.*\)$/, ""))}` : isCurrentWeek ? "This week isn't over — numbers update live." : "Check hours and warnings, then approve."}${d.run.paid_at ? ` · Paid ${esc(new Date(d.run.paid_at).toLocaleDateString())}${d.lines[0]?.payment_method ? " via " + esc(d.lines[0].payment_method) : ""}` : ""}</small>
-              ${d.run.status === "draft" && d.run.crew_approved_at ? `<small style="display:block;" class="ux-ok-text">Crew pay signed off by ${esc(String(d.run.crew_approved_by || "").replace(/ \(.*\)$/, ""))}${d.can_finish ? " — approve to finish" : " — waiting for the owner to approve managers' pay"}</small>` : ""}
-              ${d.run.status === "draft" && !d.can_finish && !d.run.crew_approved_at ? `<small style="display:block;">Managers' pay is approved by the owner — you sign off the crew.</small>` : ""}</div>
+              ${d.run.status === "draft" && d.run.crew_approved_at ? `<small style="display:block;" class="ux-ok-text">Hours signed off by ${esc(String(d.run.crew_approved_by || "").replace(/ \(.*\)$/, ""))} — approve to finish</small>` : ""}</div>
             <div class="ux-card-figure">${$(d.totals.total)}<span>total to pay</span></div>
           </div>
           <div class="ux-form-actions">
             ${d.run.status === "draft"
-              ? (d.can_finish
-                ? `<button type="button" class="ux-btn ux-btn-primary" data-approve ${isCurrentWeek || !d.lines.length ? "disabled" : ""}>Approve payroll</button>`
-                : d.run.crew_approved_at
-                  ? `<button type="button" class="ux-btn" disabled>Waiting for the owner</button>`
-                  : `<button type="button" class="ux-btn ux-btn-primary" data-approve ${isCurrentWeek || !d.lines.length ? "disabled" : ""}>Sign off crew pay</button>`)
+              ? `<button type="button" class="ux-btn ux-btn-primary" data-approve ${isCurrentWeek || !d.lines.length ? "disabled" : ""}>Approve payroll</button>`
               : ""}
             ${d.run.status === "approved" ? (paidArmed
               ? `<select data-method aria-label="How the crew was paid">${d.payment_methods.map(m => `<option>${esc(m)}</option>`).join("")}</select>
                  <button type="button" class="ux-btn ux-btn-primary" data-paid-yes>Confirm paid ${$(d.totals.total)}</button>
                  <button type="button" class="ux-btn" data-paid-no>Cancel</button>`
-              : `<button type="button" class="ux-btn ux-btn-primary" data-paid>Mark as paid</button>${d.can_finish ? `<button type="button" class="ux-btn" data-reopen>Reopen</button>` : ""}`) : ""}
+              : `<button type="button" class="ux-btn ux-btn-primary" data-paid>Mark as paid</button><button type="button" class="ux-btn" data-reopen>Reopen</button>`) : ""}
             <button type="button" class="ux-btn ux-btn-quiet" data-csv ${d.lines.length ? "" : "disabled"}>Download CSV</button>
           </div>
         </section>
@@ -5629,12 +5676,13 @@ function renderView(viewName) {
           <div class="ux-stat"><span>Tips + pay-backs</span><strong>${$(Number(d.totals.tips) + Number(d.totals.reimbursements))}</strong></div>
         </div>
         ${d.unassigned_tips?.length ? `<div class="ux-banner">${icon("alert", 18)}<span>${$(d.unassigned_tips.reduce((t, x) => t + x.tip, 0))} in tips from ${d.unassigned_tips.length} job${d.unassigned_tips.length === 1 ? "" : "s"} completed from the admin page have no crew recorded, so they aren't in anyone's pay.</span></div>` : ""}
+        ${d.held_tips?.length ? `<div class="ux-banner">${icon("alert", 18)}<span><strong>${$(d.held_tips.reduce((t, x) => t + x.tip, 0))} in tips to settle.</strong> A manager or the owner is recorded on ${d.held_tips.length === 1 ? "this job" : "these jobs"}, so the tip was not split and is not in anyone's pay. Decide who it goes to and pay it separately:${d.held_tips.map(x => `<br>${x.scheduled_start ? esc(new Date(x.scheduled_start).toLocaleDateString([], { timeZone: "America/New_York", month: "short", day: "numeric" })) + " · " : ""}${$(x.tip)} · ${esc(x.people.join(", "))}`).join("")}</span></div>` : ""}
         <div class="ux-table-wrap">
           <table class="ux-table">
             <thead><tr><th>Name</th><th>Rate</th><th>Reg. hrs</th><th>OT hrs</th><th>Wages</th><th>Tips</th><th>Pay-backs</th><th>Total</th></tr></thead>
             <tbody>${d.lines.length ? d.lines.map(l => `
               <tr>
-                <td>${esc(l.full_name)}${!d.can_finish && l.role && l.role !== "employee" ? ` <span class="ux-pill plain">Owner approves</span>` : ""}${l.warnings.length ? `<div class="ux-flags" style="margin:4px 0 0;font-size:12px;">${l.warnings.map(w => `<div>${icon("alert", 13)} ${esc(w)}</div>`).join("")}</div>` : ""}</td>
+                <td>${esc(l.full_name)}${l.warnings.length ? `<div class="ux-flags" style="margin:4px 0 0;font-size:12px;">${l.warnings.map(w => `<div>${icon("alert", 13)} ${esc(w)}</div>`).join("")}</div>` : ""}</td>
                 <td data-label="Rate">${l.hourly_rate != null ? $(l.hourly_rate) : "—"}</td>
                 <td data-label="Regular hours">${h(l.regular_hours)}</td>
                 <td data-label="Overtime hours" class="${l.overtime_hours ? "ux-warn-text" : ""}">${h(l.overtime_hours)}</td>
@@ -5646,7 +5694,7 @@ function renderView(viewName) {
           </table>
         </div>
         ${d.recent.length ? `<div><div class="ux-list-title">Recent weeks</div><div class="ux-chips">${d.recent.map(r => `<button type="button" class="ux-chip" data-week="${esc(r.week_start)}">${esc(fmtD(r.week_start))} · ${esc(r.status)}</button>`).join("")}</div></div>` : ""}
-        <p class="ux-footnote">Wages = time clock hours × hourly rate, 1.5× over 40 hours. Tips are split evenly between the crew who worked each job. Pay-backs are approved "own money" expenses. This page records payroll — it doesn't send money.</p>`);
+        <p class="ux-footnote">Wages = time clock hours × hourly rate, 1.5× over 40 hours. Tips are split evenly between the employees on each job; if a manager or the owner is recorded on it, the tip is listed above for you to settle. Pay-backs are approved "own money" expenses. This page records payroll — it doesn't send money.</p>`);
       wrapper.querySelectorAll("[data-week]").forEach(b => (b.onclick = () => { weekDate = b.dataset.week; load(); }));
       wrapper.querySelector("[data-csv]").onclick = async () => {
         try {
@@ -5665,7 +5713,7 @@ function renderView(viewName) {
         catch (err) { showAdminBanner(err.message, "error"); }
       };
       wrapper.querySelector("[data-approve]")?.addEventListener("click", () =>
-        act({ action: "approve" }, d.can_finish ? "Payroll approved. Numbers are frozen." : "Crew pay signed off. The owner approves the managers' pay."));
+        act({ action: "approve" }, "Payroll approved. Numbers are frozen."));
       wrapper.querySelector("[data-reopen]")?.addEventListener("click", () => act({ action: "reopen" }, "Back to draft."));
       wrapper.querySelector("[data-paid]")?.addEventListener("click", () => { paidArmed = true; render(d); });
       wrapper.querySelector("[data-paid-no]")?.addEventListener("click", () => { paidArmed = false; render(d); });
@@ -5755,7 +5803,7 @@ function renderView(viewName) {
             ${tile("Jobs completed", c.jobs, `avg ticket ${$(c.average_ticket)}`)}
             ${tile("Labor (est.)", $(c.labor), `${c.hours} hrs · ${c.hours_per_job} hrs/job`)}
             ${tile("Expenses", $(c.expenses), c.asset_purchases ? `+ ${$(c.asset_purchases)} equipment` : "")}
-            ${tile("Tips to crew", $(c.tips), "not counted as revenue")}
+            ${tile("Tips recorded", $(c.tips), "not counted as revenue")}
           </div>
           <div style="padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);position:relative;">
             <div style="font-weight:700;margin-bottom:6px;">Revenue · last ${d.series.length} ${period === "week" ? "weeks" : "months"}</div>
@@ -6479,7 +6527,7 @@ function renderView(viewName) {
       card.innerHTML = `
         <header class="ux-card-head">
           <div><h3>${esc(p.staff.full_name)}${s.open ? ' <span class="ux-pill completed plain">On the clock</span>' : ""}</h3>
-            <small>${est != null ? `≈ $${est.toFixed(2)} before tips` : "No pay rate set"}</small></div>
+            ${adminRole() === "owner" ? `<small>${est != null ? `≈ $${est.toFixed(2)} before tips` : "No pay rate set"}</small>` : ""}</div>
           <div class="ux-card-figure">${s.hours.toFixed(2)}<span>hrs${s.overtimeHours ? ` · ${s.overtimeHours.toFixed(2)} OT` : ""}</span></div>
         </header>
         ${s.flags.length ? `<div class="ux-flags">${s.flags.map(f => `<div>${icon("alert", 14)} ${esc(f.message)}</div>`).join("")}</div>` : ""}
@@ -6532,7 +6580,7 @@ function renderView(viewName) {
             <div class="ux-list-item ux-tone-ok"><span class="ux-list-icon">${icon("clock", 20)}</span><span class="ux-list-label"><strong>${esc(o.full_name)}</strong><small>since ${esc(fmtTime(o.clock_in_at))}${o.verify_method === "pin" ? " · approved with PIN" : ""}</small></span></div>`).join("")}</div>` : ""}`);
         if (!d.people.length) wrapper.insertAdjacentHTML("beforeend", '<div class="ux-empty">No team members yet — add them under Team.</div>');
         d.people.forEach(p => wrapper.appendChild(personCard(p)));
-        wrapper.insertAdjacentHTML("beforeend", '<p class="ux-footnote">Weeks run Monday–Sunday. Estimates use each person\'s hourly rate with 1.5× over 40 hours; tips and pay-backs are added in Payroll.</p>');
+        wrapper.insertAdjacentHTML("beforeend", `<p class="ux-footnote">Weeks run Monday–Sunday.${adminRole() === "owner" ? " Estimates use each person's hourly rate with 1.5× over 40 hours; tips and pay-backs are added in Payroll." : ""}</p>`);
       } catch (err) {
         wrapper.innerHTML = `<div class="ux-empty ux-bad-text">${esc(err.message)}</div>`;
       }

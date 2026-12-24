@@ -1,10 +1,10 @@
 import verifyAdmin from "../_verifyAdmin.js";
-import { serviceClient, parseBody } from "../_staffAuth.js";
+import { serviceClient, parseBody, canSeePay } from "../_staffAuth.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
 import { isIsoDate } from "../_jobs.js";
 import { payWeek } from "../_timeclock.js";
-import { payrollCsv } from "../_payroll.js";
-import { loadPayroll } from "../_payrollData.js";
+import { payrollCsv, managerLaborView } from "../_payroll.js";
+import { loadPayroll, loadWeekJobMoney } from "../_payrollData.js";
 
 const RUN_COLS = "id, week_start, week_end, status, approved_by, approved_at, paid_by, paid_at, notes, crew_approved_by, crew_approved_at";
 const METHODS = ["Direct deposit", "Check", "Cash", "Venmo", "PayPal", "Zelle", "Payroll service", "Other"];
@@ -38,16 +38,20 @@ const sumLines = (lines) => {
 };
 
 /**
- * Weekly payroll (owner / manager).
+ * Weekly payroll. Everything with individual pay in it is for the owner; managers get a
+ * different, smaller answer and may only sign off hours.
+ *
+ * Owner:
  * GET ?week=YYYY-MM-DD[&format=csv] → the week's run: live numbers while draft, frozen once
  *     approved/paid; plus recent runs.
  * POST { action: "approve", week } → freezes the numbers and reserves the pay-backs
  * POST { action: "reopen", week }  → back to draft (approved runs only)
  * POST { action: "paid", week, payment_method } → locks the run; pay-backs marked reimbursed
  *
- * Hierarchy: a manager approves employees' pay. When the week also has a manager's (or the
- * owner's) pay, the manager's approve is a sign-off on the crew (crew_approved_*) and the
- * owner finishes the approval; only the owner can reopen such a week.
+ * Manager:
+ * GET ?week → { view: "manager", people (hours only), labor (totals, see managerLaborView), run, recent }
+ * POST { action: "approve", week } → signs off the crew's hours (crew_approved_*); the owner
+ *     approves the pay. Everything else is refused.
  */
 export default async function handler(req, res) {
   let actor;
@@ -65,6 +69,11 @@ export default async function handler(req, res) {
     // Default to the most recent finished week — that's the one you pay.
     const week = payWeek(isIsoDate(weekArg) ? weekArg : lastWeek());
 
+    const seesPay = canSeePay(actor);
+    if (!seesPay && (req.query?.format === "csv" || (req.method === "POST" && body.action !== "approve"))) {
+      return res.status(403).json({ error: "Owner only" });
+    }
+
     const [{ data: run, error: runErr }, { data: staffRows, error: stErr }] = await Promise.all([
       sb.from("payroll_runs").select(RUN_COLS).eq("week_start", week.weekStart).maybeSingle(),
       sb.from("staff").select("id, role"),
@@ -72,14 +81,14 @@ export default async function handler(req, res) {
     if (runErr) throw runErr;
     if (stErr) throw stErr;
     const roleOf = new Map((staffRows || []).map((s) => [s.id, s.role]));
-    const isOwner = actor.role === "owner";
-    // True when any line is someone the actor can't approve pay for (a manager or the owner).
-    const needsOwner = (lines) => lines.some((l) => roleOf.get(l.staff_id) !== "employee");
 
     const current = async () => {
       if (run && run.status !== "draft") {
-        const lines = await frozenLines(sb, run.id);
-        return { lines, unassigned_tips: [], totals: sumLines(lines), live: false };
+        // The pay is frozen, but tips nobody was given stay listed until someone settles them.
+        const [lines, now] = await Promise.all([frozenLines(sb, run.id), loadPayroll(sb, week, { excludeRunId: run.id })]);
+        const shared = new Set(lines.flatMap((l) => (l.details?.tip_jobs || []).map((t) => t.booking_id)));
+        const open = (tips) => tips.filter((t) => !shared.has(t.booking_id));
+        return { lines, unassigned_tips: open(now.unassigned_tips), held_tips: open(now.held_tips), totals: sumLines(lines), live: false };
       }
       const r = await loadPayroll(sb, week, { excludeRunId: run?.id || null });
       return { ...r, live: true };
@@ -87,6 +96,7 @@ export default async function handler(req, res) {
 
     if (req.method === "GET") {
       const result = await current();
+      if (!seesPay) return res.status(200).json(await managerWeek(sb, { week, run, result, roleOf, actor }));
       if (req.query?.format === "csv") {
         const csv = payrollCsv({ week_start: week.weekStart, week_end: week.weekEnd, status: run?.status || "draft" }, result.lines);
         res.setHeader("Content-Type", "text/csv; charset=utf-8");
@@ -95,15 +105,12 @@ export default async function handler(req, res) {
       }
       const { data: recent, error: recErr } = await sb.from("payroll_runs").select(RUN_COLS).order("week_start", { ascending: false }).limit(8);
       if (recErr) throw recErr;
-      const ownerNeeded = needsOwner(result.lines);
       return res.status(200).json({
         week: { start: week.weekStart, end: week.weekEnd },
         this_week: payWeek(todayNY()).weekStart,
         run: run || { status: "draft", week_start: week.weekStart, week_end: week.weekEnd },
         ...result,
         lines: result.lines.map((l) => ({ ...l, role: roleOf.get(l.staff_id) || null })),
-        needs_owner: ownerNeeded,
-        can_finish: isOwner || !ownerNeeded,
         payment_methods: METHODS,
         recent: recent || [],
       });
@@ -121,9 +128,9 @@ export default async function handler(req, res) {
         return res.status(409).json({ error: `Fix open clock-ins first: ${blocking.map((l) => l.full_name).join(", ")}` });
       }
 
-      // A manager signs off the crew; weeks with a manager's pay are finished by the owner.
-      if (!isOwner && needsOwner(result.lines)) {
-        if (run?.crew_approved_at) return res.status(409).json({ error: "You've already signed off the crew; the owner approves the managers' pay" });
+      // A manager signs off the hours; the owner approves the pay.
+      if (!seesPay) {
+        if (run?.crew_approved_at) return res.status(409).json({ error: "The crew's hours are already signed off; the owner approves the pay" });
         if (run) {
           const { error } = await sb.from("payroll_runs").update({ crew_approved_by: who, crew_approved_at: now, updated_at: now }).eq("id", run.id).eq("status", "draft");
           if (error) throw error;
@@ -184,9 +191,6 @@ export default async function handler(req, res) {
 
     if (body.action === "reopen") {
       if (!run || run.status !== "approved") return res.status(409).json({ error: "Only an approved, unpaid week can be reopened" });
-      if (!isOwner && needsOwner(await frozenLines(sb, run.id))) {
-        return res.status(403).json({ error: "This week includes a manager's pay; only the owner can reopen it" });
-      }
       const { error } = await sb
         .from("payroll_runs")
         .update({ status: "draft", approved_by: null, approved_at: null, crew_approved_by: null, crew_approved_at: null, updated_at: now })
@@ -214,6 +218,33 @@ export default async function handler(req, res) {
     console.error("admin-payroll error:", err);
     return res.status(500).json({ error: "Server error" });
   }
+}
+
+/** The manager's version of a week: built field by field so no pay figure can slip through. */
+async function managerWeek(sb, { week, run, result, roleOf, actor }) {
+  const approved = !!run && run.status !== "draft";
+  const [money, { data: recent, error }] = await Promise.all([
+    approved ? loadWeekJobMoney(sb, week) : { jobs: [], directCosts: [] },
+    sb.from("payroll_runs").select("week_start, status").order("week_start", { ascending: false }).limit(8),
+  ]);
+  if (error) throw error;
+  return {
+    view: "manager",
+    week: { start: week.weekStart, end: week.weekEnd },
+    this_week: payWeek(todayNY()).weekStart,
+    run: { status: run?.status || "draft", crew_approved_by: run?.crew_approved_by || null, crew_approved_at: run?.crew_approved_at || null },
+    people: result.lines
+      .filter((l) => l.regular_hours + l.overtime_hours > 0)
+      .map((l) => ({
+        full_name: l.full_name,
+        role: roleOf.get(l.staff_id) || null,
+        regular_hours: l.regular_hours,
+        overtime_hours: l.overtime_hours,
+        warnings: l.warnings.filter((w) => !/hourly rate/i.test(w)),
+      })),
+    labor: managerLaborView({ lines: result.lines, approved, viewerId: actor.id, ...money }),
+    recent: (recent || []).map((r) => ({ week_start: r.week_start, status: r.status })),
+  };
 }
 
 function lastWeek() {
