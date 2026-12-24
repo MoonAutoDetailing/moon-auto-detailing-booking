@@ -260,6 +260,7 @@ form.mini { margin-top: 8px; padding-top: 4px; }
 <script type="module">
 import { icon } from "/ui-icons.js";
 import { photoGuide } from "/photo-guides.js";
+import { createIncidentReports } from "/crew-incidents.js";
 document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon, 22); });
 // Crew app. All data comes from /api/staff-* with the x-staff-session header; the token
 // lives in localStorage so the crew stays signed in on their phone (12-hour sessions).
@@ -377,9 +378,10 @@ function sheetNotice(message, { okLabel = "OK" } = {}) {
   });
 }
 
-function setTab(tab) {
+function setTab(tab, before) {
   state.tab = tab;
   state.job = null;
+  before?.();
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   render();
 }
@@ -393,7 +395,17 @@ function render() {
   if (state.tab === "availability") return renderAvailability();
   if (state.tab === "expenses") return renderExpenses();
   if (state.tab === "book") return renderBook();
+  if (state.tab === "incident") return incidents.render();
   return renderAccount();
+}
+
+/* ---------------- Incident reports ---------------- */
+// Opened from the Jobs screen or from a job (then the job is filled in and Back returns to it).
+
+const incidents = createIncidentReports({ app, api, toast, icon, esc, timeOf, compressImage, putToSignedUrl });
+const incidentButton = `<button class="btn block" type="button" data-incident style="margin:0 0 12px;">${icon("alert", 18)} Report an incident or injury</button>`;
+function openIncident(job = null) {
+  setTab("incident", () => incidents.open({ job, onBack: () => { setTab("today"); if (job) openJob(job.id); } }));
 }
 
 /* ---------------- Book a customer ---------------- */
@@ -616,8 +628,9 @@ async function renderDay() {
   // In the admin's Me tab the jobs live on Today/Bookings (Start job opens them here), so
   // this tab is just the leader's own clock.
   if (EMBED) {
-    app.innerHTML = `<div id="clockCard"></div>
+    app.innerHTML = `<div id="clockCard"></div>${incidentButton}
       <p class="muted" style="margin:10px 2px 0;font-size:13px;">Your jobs are on Today and Bookings — use <b>Start job</b> on a booking for the photos and checklist.</p>`;
+    app.querySelector("[data-incident]").onclick = () => openIncident();
     loadClock();
     return;
   }
@@ -629,9 +642,11 @@ async function renderDay() {
       <button class="btn small" id="nextDay" type="button" aria-label="Next day">${icon("chevronRight", 16)}</button>
     </div>
     <div id="clockCard"></div>
+    ${incidentButton}
     <div id="dayBody"><div class="empty">Loading jobs…</div></div>`;
   loadClock();
   const go = (n) => { state.date = addDays(date || state.today, n); renderDay(); };
+  app.querySelector("[data-incident]").onclick = () => openIncident();
   app.querySelector("#prevDay").onclick = () => go(-1);
   app.querySelector("#nextDay").onclick = () => go(1);
   daySig = "";
@@ -1365,6 +1380,7 @@ function renderJob() {
       ? shotSection(J, "before", "1 · Before photos", "Before you touch the car. Tap each angle and match the sketch.")
       : photoSection(J, "before", "1 · Before photos", `Before you touch the car: all four sides plus the interior${J.min_photos.before ? ` (at least ${J.min_photos.before})` : ""}.`)}
     ${photoSection(J, "issue", "Damage / issues (if any)", "Scratches, dents, stains or anything already wrong — protects you and the business.")}
+    ${incidentButton}
     <div class="panel">
       <h3>2 · Checklist <span class="count">${J.checklist.filter((s) => J.checked[s.id]).length}/${J.checklist.length}</span></h3>
       ${checklistHtml || '<p class="muted" style="margin:0;">No checklist for this service.</p>'}
@@ -1400,6 +1416,7 @@ function renderJob() {
     state.job = null;
     render();
   };
+  app.querySelector("[data-incident]").onclick = () => openIncident(j);
   app.querySelector("#startBtn")?.addEventListener("click", startJob);
   app.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => pickPhotos(b.dataset.add)));
   app.querySelectorAll("[data-shot]").forEach((b) => (b.onclick = () => pickPhotos(b.dataset.kind, b.dataset.shot)));
