@@ -79,9 +79,21 @@ export function serviceState(equipment, log) {
   return { status, usable: status === "in_service", holds, defects };
 }
 
-/** Metered entries, oldest first, by the day they describe. */
+/** Oldest first by the day an entry describes, then by when it was first logged. */
+const byDay = (a, b) => (a.entry_date === b.entry_date ? byCreated(a, b) : a.entry_date < b.entry_date ? -1 : 1);
+
+/**
+ * Metered entries, oldest first. run_hours is the machine's total: a replaced or reset meter
+ * starts again from a low number, so what the old meter had reached (`offset`) is added on.
+ */
 function readings(log) {
-  return log.filter((e) => e.meter_hours != null).sort((a, b) => (a.entry_date === b.entry_date ? byCreated(a, b) : a.entry_date < b.entry_date ? -1 : 1));
+  let offset = 0;
+  let previous = null;
+  return log.filter((e) => e.meter_hours != null).sort(byDay).map((e) => {
+    if (e.meter_replaced && previous != null) offset += previous;
+    previous = e.meter_hours;
+    return { ...e, offset, run_hours: offset + e.meter_hours };
+  });
 }
 
 function seasonDate(year, mmdd) {
@@ -103,13 +115,17 @@ function nextSeason(from, mmdd) {
 export function scheduleState(schedule, equipment, log, today) {
   const done = log
     .filter((e) => e.kind === "service" && e.schedule_ids.includes(schedule.id))
-    .sort((a, b) => (a.entry_date === b.entry_date ? byCreated(a, b) : a.entry_date < b.entry_date ? -1 : 1));
+    .sort(byDay);
   const last = done[done.length - 1] || null;
-  const reading = readings(log).pop() || null;
+  const metered = readings(log);
+  const reading = metered[metered.length - 1] || null;
 
   const everyHours = num(last ? schedule.every_hours : schedule.initial_hours ?? schedule.every_hours);
   const everyDays = num(last ? schedule.every_days : schedule.initial_days ?? schedule.every_days);
-  const fromHours = last ? last.meter_hours : num(schedule.start_hours);
+  const startOffset = metered.filter((e) => e.entry_date <= schedule.start_on).pop()?.offset ?? 0;
+  const fromHours = last
+    ? metered.find((e) => e.id === last.id)?.run_hours ?? null
+    : schedule.start_hours == null ? null : startOffset + num(schedule.start_hours);
   const fromDate = last ? last.entry_date : schedule.start_on;
 
   const dueDates = [];
@@ -117,17 +133,18 @@ export function scheduleState(schedule, equipment, log, today) {
   if (schedule.season_day) dueDates.push(nextSeason(last ? plusDays(fromDate, SEASON_WINDOW_DAYS) : fromDate, schedule.season_day));
   const dueDate = dueDates.sort()[0] || null;
   const dueHours = everyHours != null && fromHours != null ? Math.round((fromHours + everyHours) * 10) / 10 : null;
+  const runHours = reading ? Math.round(reading.run_hours * 10) / 10 : null;
 
   let readingProblem = null;
   if (everyHours != null) {
     if (fromHours == null) readingProblem = last ? "The last service has no hour reading" : "No starting hour reading";
     else if (!reading) readingProblem = "No hour reading yet";
-    else if (reading.meter_hours < fromHours) readingProblem = "The latest reading is lower than at the last service";
+    else if (runHours < fromHours) readingProblem = "The latest reading is lower than at the last service";
     else if (daysBetween(reading.entry_date, today) > STALE_READING_DAYS) readingProblem = `No hour reading in ${STALE_READING_DAYS} days`;
   }
 
-  const overdue = (dueDate && dueDate < today) || (dueHours != null && reading && reading.meter_hours >= dueHours);
-  const soon = (dueDate && daysBetween(today, dueDate) <= DUE_SOON_DAYS) || (dueHours != null && reading && dueHours - reading.meter_hours <= DUE_SOON_HOURS);
+  const overdue = (dueDate && dueDate < today) || (dueHours != null && reading && runHours >= dueHours);
+  const soon = (dueDate && daysBetween(today, dueDate) <= DUE_SOON_DAYS) || (dueHours != null && reading && dueHours - runHours <= DUE_SOON_HOURS);
   const state = !schedule.active ? "not_active" : overdue ? "overdue" : readingProblem ? "needs_reading" : soon ? "due_soon" : "ok";
 
   return {
@@ -135,7 +152,8 @@ export function scheduleState(schedule, equipment, log, today) {
     last_done: last ? { entry_id: last.id, date: last.entry_date, hours: last.meter_hours } : null,
     // An interval nobody has checked against the manual shows no due date at all.
     due_date: schedule.active ? dueDate : null,
-    due_hours: schedule.active ? dueHours : null,
+    // In the numbers the current meter shows.
+    due_hours: schedule.active && dueHours != null ? Math.max(0, Math.round((dueHours - (reading?.offset ?? 0)) * 10) / 10) : null,
     reading_problem: schedule.active ? readingProblem : null,
   };
 }
@@ -259,6 +277,7 @@ export function parseLogEntry(body, { item, original = null, today, staff }) {
     staff_id: staff.id,
     performed_by: text(body.performed_by, 120),
     meter_hours: hours,
+    meter_replaced: hours != null && (body.meter_replaced === true || !!original?.meter_replaced),
     description: text(body.description),
     action_taken: text(body.action_taken),
     parts: text(body.parts),
@@ -303,12 +322,14 @@ export function parseLogEntry(body, { item, original = null, today, staff }) {
     }
   }
 
-  if (hours != null && body.meter_replaced !== true) {
+  if (hours != null) {
     const others = readings(item.log.filter((e) => e.id !== original?.id));
-    const before = others.filter((e) => e.entry_date <= date).pop();
-    const after = others.find((e) => e.entry_date > date);
-    if (before && hours < before.meter_hours) return { error: `The meter already read ${before.meter_hours} hours on ${before.entry_date}. Check the number`, meter_conflict: true };
-    if (after && hours > after.meter_hours) return { error: `The meter read only ${after.meter_hours} hours on ${after.entry_date}. Check the number`, meter_conflict: true };
+    // A correction keeps its place among the day's entries; a new entry goes after them.
+    const place = { entry_date: date, created_at: original?.created_at || "9999-12-31T00:00:00Z" };
+    const before = others.filter((e) => byDay(e, place) <= 0).pop();
+    const after = others.find((e) => byDay(e, place) > 0);
+    if (!entry.meter_replaced && before && hours < before.meter_hours) return { error: `The meter already read ${before.meter_hours} hours on ${before.entry_date}. Check the number`, meter_conflict: true };
+    if (after && !after.meter_replaced && hours > after.meter_hours) return { error: `The meter read only ${after.meter_hours} hours on ${after.entry_date}. Check the number` };
   }
   return { entry };
 }

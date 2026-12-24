@@ -195,11 +195,31 @@ test("services without hours are flagged; impossible readings are refused", asyn
   assert.equal(item.missing_readings.length, 0);
 
   assert.equal((await refused(409, EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 4 }, /already read 40/)).meter_conflict, true);
-  await refused(409, EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 50, entry_date: ago(3) }, /only 40/);
+  await refused(400, EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 50, entry_date: ago(3) }, /only 40/);
   await refused(400, EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: "abc" });
   await refused(400, EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 41, entry_date: "2999-01-01" });
   await refused(403, EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 1, meter_replaced: true });
   assert.equal((await ok(MANAGER, { action: "log", kind: "reading", id, meter_hours: 1, meter_replaced: true })).meter.hours, 1);
+});
+
+test("a replaced meter keeps counting the machine's total hours", () => {
+  const at = (id, entry_date, meter_hours, extra = {}) => ({ id, kind: "reading", entry_date, meter_hours, created_at: entry_date + "T12:00:00Z", ...extra });
+  const log = [at("a", "2026-01-01", 500, { kind: "service", schedule_ids: ["s"] }), at("b", "2026-01-05", 550), at("c", "2026-01-06", 0, { meter_replaced: true })];
+  const task = { id: "s", active: true, every_hours: 100, start_on: "2026-01-01" };
+  const state = (extra) => scheduleState(task, {}, effectiveLog([...log, ...extra]), "2026-01-12");
+  assert.equal(state([at("d", "2026-01-10", 20)]).state, "ok");
+  assert.equal(state([at("d", "2026-01-10", 20)]).due_hours, 50); // 600 total, as the new meter shows it
+  assert.equal(state([at("d", "2026-01-10", 60)]).state, "overdue");
+});
+
+test("an earlier reading can be corrected after a later one the same day", async () => {
+  const { id } = await released();
+  let item = await ok(EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 10 });
+  const entry_id = item.log.find((e) => e.kind === "reading").id;
+  await ok(EMPLOYEE, { action: "log", kind: "reading", id, meter_hours: 20 });
+  item = await ok(EMPLOYEE, { action: "correct", id, entry_id, meter_hours: 10, notes: "Before the job", correction_reason: "Added a note" });
+  assert.equal(item.meter.hours, 20);
+  await refused(400, EMPLOYEE, { action: "correct", id, entry_id, meter_hours: 25, correction_reason: "x" }, /only 20/);
 });
 
 test("receipts must be your own upload; serial numbers are hidden from employees", async () => {

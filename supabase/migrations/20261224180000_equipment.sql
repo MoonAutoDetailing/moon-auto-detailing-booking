@@ -70,6 +70,7 @@ create table if not exists public.equipment_log (
   staff_id uuid not null references public.staff (id),
   performed_by text,
   meter_hours numeric(8, 1) check (meter_hours >= 0),
+  meter_replaced boolean not null default false, -- this reading is the first on a new or reset meter
   description text,
   action_taken text,
   parts text,
