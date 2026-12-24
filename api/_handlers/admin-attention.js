@@ -115,11 +115,6 @@ export default async function handler(req, res) {
       sb.from("expense_reports").select("week_start").eq("week_start", lastWeek.weekStart).maybeSingle(),
     ]);
     for (const e of [e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]) if (e) throw e;
-    // Equipment must not take the rest of Today down with it.
-    const equipment = await loadEquipment(sb, today).then(summarize).catch((err) => {
-      console.error("admin-attention equipment error:", err);
-      return null;
-    });
     const roleOf = new Map((staffRoles || []).map((s) => [s.id, s]));
     const counted = (lastWeekExpenses || []).filter((x) => x.status !== "rejected");
 
@@ -139,8 +134,12 @@ export default async function handler(req, res) {
       payrollOwnerNeeded: !!lastRun && lastRun.status === "draft" && !!lastRun.crew_approved_at,
       payrollHours,
       drafts: drafts || 0,
-      equipment,
     };
+    // Equipment must not take the rest of Today down with it.
+    counts.equipment = await loadEquipment(sb, today).then(summarize).catch((err) => {
+      console.error("admin-attention equipment error:", err);
+      return null;
+    });
     return res.status(200).json({ items: attentionItems(counts, { isOwner: actor.role === "owner" }) });
   } catch (err) {
     console.error("admin-attention error:", err);
