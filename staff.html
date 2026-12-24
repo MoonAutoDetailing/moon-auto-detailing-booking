@@ -258,6 +258,7 @@ form.mini { margin-top: 8px; padding-top: 4px; }
 <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
 
 <script type="module">
+import { renderEquipment, equipmentNotice } from "/equipment.js";
 import { icon } from "/ui-icons.js";
 import { photoGuide } from "/photo-guides.js";
 document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon, 22); });
@@ -319,6 +320,13 @@ function signOut() {
   // Inside the admin, the admin page owns sign-in: reload it so it asks again.
   if (EMBED) { window.top.location.reload(); return; }
   window.location.replace("/staff-login.html?next=crew");
+}
+
+// fetch with the crew session, for modules that read the response themselves.
+async function staffFetch(url, options = {}) {
+  const res = await fetch(url, { ...options, headers: { ...(options.headers || {}), "x-staff-session": token } });
+  if (res.status === 401) { signOut(); throw new Error("Signed out"); }
+  return res;
 }
 
 async function api(url, options = {}) {
@@ -388,6 +396,7 @@ document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => setT
 function render() {
   window.scrollTo(0, 0);
   if (state.job) return renderJob();
+  if (state.tab === "equipment") return renderEquipment(app, { request: staffFetch, notify: toast, onBack: () => setTab("today") });
   if (state.tab === "today") return renderDay();
   if (state.tab === "schedule") return renderSchedule();
   if (state.tab === "availability") return renderAvailability();
@@ -634,8 +643,18 @@ async function renderDay() {
   const go = (n) => { state.date = addDays(date || state.today, n); renderDay(); };
   app.querySelector("#prevDay").onclick = () => go(-1);
   app.querySelector("#nextDay").onclick = () => go(1);
+  mountEquipment();
   daySig = "";
   await loadDayJobs();
+}
+
+// Around the job list: what must not be used today, and the way into the equipment log.
+function mountEquipment() {
+  const body = app.querySelector("#dayBody");
+  body.insertAdjacentHTML("beforebegin", `<div id="equipmentNotice"></div>`);
+  body.insertAdjacentHTML("afterend", `<button class="btn block" id="openEquipment" type="button" style="margin-top:12px;">${icon("wrench", 18)} Equipment: report or log</button>`);
+  app.querySelector("#openEquipment").onclick = () => setTab("equipment");
+  equipmentNotice(app.querySelector("#equipmentNotice"), { request: staffFetch });
 }
 
 let daySig = "";

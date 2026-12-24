@@ -111,6 +111,7 @@ const ROUTES = {
   "staff-book": () => import("./_handlers/staff-book.js"),
   "staff-clock": () => import("./_handlers/staff-clock.js"),
   "staff-complete-job": () => import("./_handlers/staff-complete-job.js"),
+  "staff-equipment": () => import("./_handlers/staff-equipment.js"),
   "staff-expenses": () => import("./_handlers/staff-expenses.js"),
   "staff-forgot-password": () => import("./_handlers/staff-forgot-password.js"),
   "staff-job": () => import("./_handlers/staff-job.js"),
