@@ -2385,6 +2385,7 @@ style="
 <div id="toastContainer"></div>
 <script type="module">
 import { icon } from "/ui-icons.js";
+import { renderEquipment } from "/equipment.js";
 import { renderAddOnsView, createAdminAddOnPicker, buildBookingAddOnsPanel } from "/admin-add-ons.js";
 // ================= ADMIN LOGIN UI =================
 document.body.classList.add("ux");
@@ -3822,6 +3823,7 @@ const NAV_GROUPS = [
     { key: "payroll", label: "Payroll", icon: "payroll" },
     { key: "revenue", label: "Weekly revenue", icon: "dollar" },
     { key: "expenses", label: "Expenses", icon: "receipt" },
+    { key: "equipment", label: "Equipment", icon: "wrench" },
     { key: "subscriptions", label: "Maintenance plans", icon: "repeat" }
   ] },
   { title: "Look up", items: [
@@ -4971,6 +4973,11 @@ function renderView(viewName) {
 
   if (viewName === "book-customer") {
     renderBookCustomerView();
+    return;
+  }
+
+  if (viewName === "equipment") {
+    renderEquipment(viewContainer, { request: adminFetch, notify: (m, bad) => showAdminBanner(m, bad ? "error" : "success") });
     return;
   }
 

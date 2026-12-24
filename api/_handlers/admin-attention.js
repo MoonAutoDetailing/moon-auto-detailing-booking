@@ -4,8 +4,23 @@ import { todayNY } from "../_subscriptions/lifecycle.js";
 import { payWeek } from "../_timeclock.js";
 import { addDays } from "../_schedule.js";
 import { reviewDenied } from "../_expenses.js";
+import { summarize } from "../_equipment.js";
+import { loadEquipment } from "../_equipmentData.js";
 
 const H = 3600000;
+
+/** Pure: equipment problems, overdue maintenance and missing hour readings (summarize() output). */
+export function equipmentAttention({ defects, on_hold, overdue, needs_reading }) {
+  const names = (list) => [...new Set(list.map((x) => x.name))].join(", ");
+  const row = (key, tone, title, detail) => ({ key, icon: "wrench", view: "equipment", tone, title, detail });
+  const items = [];
+  const minor = defects.filter((d) => !d.stops_use);
+  if (on_hold.length) items.push(row("equipment-hold", "bad", `Out of service: ${names(on_hold)}`, "Don't use until the owner returns it to service"));
+  if (minor.length) items.push(row("equipment-defects", "warn", `Equipment problems to look at: ${minor.length}`, names(minor)));
+  if (overdue.length) items.push(row("equipment-overdue", "warn", `Overdue maintenance: ${overdue.length}`, overdue.map((o) => `${o.name}: ${o.task}`).join(", ")));
+  if (needs_reading.length) items.push(row("equipment-reading", "info", "Hour readings missing", names(needs_reading)));
+  return items;
+}
 
 /** Pure: turns the raw counts into the Today screen's "Needs attention" list (most urgent first). */
 export function attentionItems(c, { isOwner }) {
@@ -21,6 +36,7 @@ export function attentionItems(c, { isOwner }) {
       title: `${plural(c.overdueJobs, "job", "jobs")} finished but not marked complete`,
       detail: "Complete them so payment and the customer email are recorded" });
   }
+  if (c.equipment) items.push(...equipmentAttention(c.equipment));
   if (c.timeOff) {
     items.push({ key: "timeoff", icon: "calendar", view: "schedule", tone: "warn",
       title: `${plural(c.timeOff, "time-off request", "time-off requests")} to review`, detail: "Approve or deny in Crew schedule" });
@@ -99,6 +115,11 @@ export default async function handler(req, res) {
       sb.from("expense_reports").select("week_start").eq("week_start", lastWeek.weekStart).maybeSingle(),
     ]);
     for (const e of [e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]) if (e) throw e;
+    // Equipment must not take the rest of Today down with it.
+    const equipment = await loadEquipment(sb, today).then(summarize).catch((err) => {
+      console.error("admin-attention equipment error:", err);
+      return null;
+    });
     const roleOf = new Map((staffRoles || []).map((s) => [s.id, s]));
     const counted = (lastWeekExpenses || []).filter((x) => x.status !== "rejected");
 
@@ -118,6 +139,7 @@ export default async function handler(req, res) {
       payrollOwnerNeeded: !!lastRun && lastRun.status === "draft" && !!lastRun.crew_approved_at,
       payrollHours,
       drafts: drafts || 0,
+      equipment,
     };
     return res.status(200).json({ items: attentionItems(counts, { isOwner: actor.role === "owner" }) });
   } catch (err) {
