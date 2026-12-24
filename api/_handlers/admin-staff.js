@@ -7,6 +7,7 @@ import {
   checkStaffChange,
   parseBody,
   STAFF_PUBLIC_COLUMNS,
+  staffForViewer,
 } from "../_staffAuth.js";
 import { syncSafely } from "../_teamCoverage.js";
 import { todayNY } from "../_subscriptions/lifecycle.js";
@@ -16,7 +17,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 /**
  * Team management (owner / manager).
- * GET   → { staff: [...] }
+ * GET   → { staff: [...] } (hourly_rate only when the owner asks, here and in every reply)
  * POST  { full_name, email, phone?, role, hourly_rate?, temp_password, pin? } → creates a login
  * PATCH { id, full_name?, email?, phone?, role?, hourly_rate?, active?, temp_password?, pin? }
  * A temp password forces the person to choose their own on next sign-in.
@@ -41,7 +42,7 @@ export default async function handler(req, res) {
         .order("active", { ascending: false })
         .order("full_name");
       if (error) throw error;
-      const staff = (data || []).map(({ pin_hash, ...s }) => ({ ...s, has_pin: !!pin_hash }));
+      const staff = (data || []).map(({ pin_hash, ...s }) => staffForViewer(actor, { ...s, has_pin: !!pin_hash }));
       return res.status(200).json({ staff, me: actor });
     }
 
@@ -82,7 +83,7 @@ export default async function handler(req, res) {
         if (error.code === "23505") return res.status(409).json({ error: "That email already has an account" });
         throw error;
       }
-      return res.status(201).json({ staff: data });
+      return res.status(201).json({ staff: staffForViewer(actor, data) });
     }
 
     if (req.method === "PATCH") {
@@ -154,7 +155,8 @@ export default async function handler(req, res) {
           console.error("PAY_RATE_CHANGE_EMAIL_FAILED", { staff_id: data.id, error: mailErr?.message || mailErr });
         }
       }
-      return res.status(200).json(payEmail ? { staff: data, pay_email: payEmail } : { staff: data });
+      const staff = staffForViewer(actor, data);
+      return res.status(200).json(payEmail ? { staff, pay_email: payEmail } : { staff });
     }
 
     return res.status(405).json({ error: "Method not allowed" });
